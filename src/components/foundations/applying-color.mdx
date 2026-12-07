@@ -1,0 +1,241 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+import {
+  BorderFigure,
+  BrandFigure,
+  EmphasisFigure,
+  FramingFigure,
+  OverlayFigure,
+  StatesFigure,
+  StatusFigure,
+  TextFigure,
+  ThemeFigure,
+} from './color-figures'
+import { ColorTokenTable } from './token-tables'
+
+<Meta title="Foundations/Colour/Applying colour" />
+
+# Applying colour
+
+Colour in the portal is used on purpose: to separate one layer from another, to say what can be
+pressed, and to carry meaning. A component never picks a hue. It names a **role**, and the role
+decides the colour in each theme.
+
+Every figure on this page is painted with the live tokens, and every table lists the class to
+copy. Click a token, a variable or a class to copy it.
+
+## App framing
+
+A page is framed by three kinds of background: the **canvas**, the **surfaces** on it, and the
+**fills** on those. Each sits one step above the last, so layers separate by colour alone and
+shadows are kept for things that float.
+
+### Canvas
+
+The canvas is the page itself, behind everything. Anything may sit on it. The sidebar is a
+surface of its own beside it.
+
+<FramingFigure level="canvas" />
+
+<ColorTokenTable caption="Canvas roles" names={['surface-canvas', 'sidebar']} />
+
+### Surfaces
+
+A surface groups related content: a card, a table, a dialog, a menu. `surface-raised` is the
+main one. `surface-subtle` is a quieter group inside it, and `surface-selected` marks the item
+that is open or chosen.
+
+<FramingFigure level="surface" />
+
+<ColorTokenTable
+  caption="Surface roles"
+  names={['surface-raised', 'surface-subtle', 'surface-selected', 'surface-disabled']}
+/>
+
+### Fills
+
+A fill is a small, strong area that draws the eye: a button, a tag, a status. Fills sit on a
+surface or on the canvas, and never on another fill.
+
+<FramingFigure level="fill" />
+
+<ColorTokenTable
+  caption="Fill roles"
+  names={['action', 'info', 'info-surface', 'chip-success', 'chip-urgent', 'inverse']}
+/>
+
+## Text and icons
+
+Text has a hierarchy of its own. Use the strongest role for what must be read, and a quieter
+one for what supports it. Every role below clears 4.5:1 on the surface it is meant for, except
+`foreground-disabled`, which is for controls that cannot be used and never for content.
+
+<TextFigure />
+
+<ColorTokenTable
+  caption="Text roles"
+  names={[
+    'foreground',
+    'foreground-secondary',
+    'foreground-tertiary',
+    'foreground-disabled',
+    'brand-ink',
+    'link',
+    'action-ink',
+  ]}
+/>
+
+<div className="sb-unstyled ds-callout">
+
+**A surface comes with its ink.** Every background role has a paired text role, usually named
+`…-foreground`: `bg-action` with `text-action-foreground`, `bg-brand` with
+`text-brand-foreground`. Use the pair. The
+[Contrast audit](?path=/story/foundations-colour-contrast-audit--light) checks every pair in both
+themes.
+
+</div>
+
+## Interaction states
+
+A state is a role of its own, never a lighter or more transparent copy of another. Each
+interactive colour has a default, a hover and a pressed role, one step apart, and one ink that
+stays readable on all three.
+
+<StatesFigure />
+
+In the light theme each step is deeper than the last. In the dark theme each step is brighter,
+because a deeper colour would sink into the dark surface.
+
+<StatesFigure theme="dark" />
+
+<ColorTokenTable
+  caption="State roles"
+  names={[
+    'action',
+    'action-hover',
+    'action-active',
+    'action-foreground',
+    'surface-hover',
+    'surface-active',
+  ]}
+/>
+
+## Borders and focus
+
+A boundary has states too. The focus ring is the same role everywhere, so a keyboard user sees
+one consistent indicator.
+
+<BorderFigure />
+
+<ColorTokenTable
+  caption="Border and focus roles"
+  names={['border', 'border-hover', 'border-active', 'focus-ring', 'destructive-border']}
+/>
+
+## Brand
+
+Bordeaux is the identity colour and Tangerine is the action colour. Keeping them apart is what
+lets a member tell "this is the brand" from "this can be pressed". Brand surfaces are for
+deliberate moments, such as the footer or a featured band, not for ordinary cards.
+
+Keep a layout to two or three colours. On a portal page that is the neutral surfaces, one brand
+colour and the action colour.
+
+<BrandFigure />
+
+<ColorTokenTable
+  caption="Brand roles"
+  names={[
+    'brand',
+    'brand-foreground',
+    'brand-ink',
+    'brand-subtle',
+    'brand-surface',
+    'brand-surface-foreground',
+  ]}
+/>
+
+## Status and meaning
+
+A status is a surface, its ink and an icon together. Colour never carries the message alone: a
+member who cannot tell red from green still reads the icon and the words.
+
+<StatusFigure />
+
+<ColorTokenTable
+  caption="Status roles"
+  names={[
+    'success-surface',
+    'success-strong',
+    'destructive-surface',
+    'destructive-strong',
+    'info-surface',
+    'info-foreground',
+    'promo',
+    'promo-foreground',
+  ]}
+/>
+
+### How loud should it be?
+
+The same meaning comes at two volumes. Use the quiet version for something that repeats, such
+as a status in every row of a table. Use the loud version for the one thing on the page that
+must be seen.
+
+<EmphasisFigure />
+
+## Overlays and scrims
+
+Two translucent roles sit over content. A **scrim** keeps text readable on a photo. An
+**overlay** dims the page behind a dialog or a sheet, so the layer in front is the only thing
+in focus.
+
+<OverlayFigure />
+
+<ColorTokenTable
+  caption="Overlay and scrim roles"
+  names={['scrim', 'scrim-foreground', 'overlay', 'overlay-foreground']}
+/>
+
+## Light and dark
+
+Nothing is restyled for the dark theme. Each role points at another value, and a component that
+names roles follows without a change. Bordeaux has no contrast against a dark canvas, so in dark
+Sky stands in for it everywhere.
+
+<ThemeFigure />
+
+<BrandFigure theme="dark" />
+
+## Do and don't
+
+<div className="sb-unstyled ds-do-dont">
+  <div className="ds-do">
+    <p className="ds-do-dont-label">Do</p>
+    <code>bg-surface-raised text-foreground</code>
+    <code>bg-action text-action-foreground hover:bg-action-hover</code>
+    <code>text-brand-ink</code>
+    <code>bg-success-surface text-success-strong</code>
+  </div>
+  <div className="ds-dont">
+    <p className="ds-do-dont-label">Don't</p>
+    <code>bg-white text-[#262c3c]</code>
+    <code>bg-action/90</code>
+    <code>text-brand</code>
+    <code>text-action</code>
+  </div>
+</div>
+
+- **Name a role, not a colour.** There is no class for a palette colour, by design.
+- **Use the pair.** A background role and its `-foreground` are checked together for contrast.
+- **A state is a role.** Never make a hover by lowering opacity.
+- **Brand colour as text is `brand-ink`**, and orange as text is `action-ink`. `brand` and
+  `action` are fills: as small text, `action` fails contrast on a dark card.
+- **Chart colours are for data marks only**, never for text or a text background.
+- **No coloured stripe on one edge** of a card or a callout. Meaning comes from a label, an icon
+  or the surface.
+
+<div className="sb-unstyled ds-callout">
+  <strong>Missing a role?</strong> Do not add a one-off colour. Raise it for design review: a new
+  role changes the system for every component at once.
+</div>

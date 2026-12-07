@@ -1,0 +1,317 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Getting Started/How tokens work" />
+
+# How tokens work
+
+A token is a named design decision: a colour, a text style, a space. Components never write a
+raw value. They use a token's name, so a change to the brand is made once, in one file, and
+every component follows.
+
+All tokens live in `tokens/theme.css`. Applications import that file and never copy
+its values.
+
+## From a value to a class
+
+Every colour passes through the same four steps. A component only ever touches the last one.
+
+<ol className="sb-unstyled ds-flow">
+  <li className="ds-flow-step">
+    <p className="ds-flow-label">1 · Value</p>
+    <div className="ds-flow-value">
+      <span className="ds-swatch" />
+      #542638
+    </div>
+    <p className="ds-flow-note">The raw colour from the brand palette.</p>
+  </li>
+  <li className="ds-flow-step">
+    <p className="ds-flow-label">2 · Palette</p>
+    <p className="ds-flow-value">--palette-bordeaux</p>
+    <p className="ds-flow-note">The value under its brand name. Private: no class reaches it.</p>
+  </li>
+  <li className="ds-flow-step">
+    <p className="ds-flow-label">3 · Role</p>
+    <p className="ds-flow-value">--brand</p>
+    <p className="ds-flow-note">What the colour is for. This is the layer a re-theme changes.</p>
+  </li>
+  <li className="ds-flow-step">
+    <p className="ds-flow-label">4 · Class</p>
+    <p className="ds-flow-value">bg-brand</p>
+    <p className="ds-flow-note">What you write in a component.</p>
+  </li>
+</ol>
+
+The palette is kept private on purpose. Because components only name roles, a second brand or a
+palette change is a change to which value a role points at, and no component is touched.
+
+## Reading a class name
+
+A class name is built from parts, always in the same order. Not every class uses every part.
+
+<div className="sb-unstyled ds-anatomy">
+  <div className="ds-anatomy-part">
+    <span>Variant</span>
+    <code>hover:</code>
+    <p>When it applies. Optional.</p>
+  </div>
+  <div className="ds-anatomy-part">
+    <span>Property</span>
+    <code>bg-</code>
+    <p>What is painted: background, text, border, ring.</p>
+  </div>
+  <div className="ds-anatomy-part">
+    <span>Role</span>
+    <code>action</code>
+    <p>What the colour is for.</p>
+  </div>
+  <div className="ds-anatomy-part">
+    <span>State or part</span>
+    <code>-hover</code>
+    <p>A state (hover, active) or the paired ink (foreground). Optional.</p>
+  </div>
+</div>
+
+So `hover:bg-action-hover` reads: on hover, paint the background with the action role's hover
+colour. Type and spacing follow the same idea with fewer parts: `text-heading-32` is the heading
+role at 32 pixels, and `p-card` is padding at the card's size.
+
+## The kinds of token
+
+<table className="sb-unstyled ds-table">
+  <thead>
+    <tr>
+      <th scope="col">Kind</th>
+      <th scope="col">Example classes</th>
+      <th scope="col">Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Identity colour</th>
+      <td>
+        <code>bg-brand</code>, <code>text-brand-foreground</code>, <code>bg-info-surface</code>
+      </td>
+      <td>For deliberate brand moments</td>
+    </tr>
+    <tr>
+      <th scope="row">Relational colour</th>
+      <td>
+        <code>bg-surface-raised</code>, <code>hover:bg-surface-hover</code>,{' '}
+        <code>border-border-hover</code>, <code>ring-focus-ring</code>
+      </td>
+      <td>For ordinary interface: canvas, surface, state, boundary</td>
+    </tr>
+    <tr>
+      <th scope="row">Type role</th>
+      <td>
+        <code>text-heading-32</code>, <code>text-copy-16</code>, <code>text-label-14</code>,{' '}
+        <code>text-button-14</code>
+      </td>
+      <td>Each is a complete recipe</td>
+    </tr>
+    <tr>
+      <th scope="row">Spacing and measure</th>
+      <td>
+        <code>gap-grid</code>, <code>p-card</code>, <code>px-page-inline</code>,{' '}
+        <code>max-w-reading</code>
+      </td>
+      <td>For spacing that repeats across pages</td>
+    </tr>
+    <tr>
+      <th scope="row">Radius and elevation</th>
+      <td>
+        <code>rounded-lg</code>, <code>shadow-card</code>
+      </td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
+
+### A type role is a complete recipe
+
+One class sets the family, size, line height, tracking and weight together. `text-heading-32`
+is Fraunces at 2rem with a 2.25rem line height, -0.03em tracking and weight 400. Headings use
+Fraunces; copy, labels and buttons use Inter.
+
+Pick the role whose recipe fits the text's purpose. Do not add a weight, tracking or leading
+class on top of it.
+
+## Using tokens in code
+
+<div className="sb-unstyled ds-do-dont">
+  <div className="ds-do">
+    <p className="ds-do-dont-label">Do</p>
+    <code>bg-surface-raised text-foreground</code>
+    <code>hover:bg-surface-hover</code>
+    <code>text-label-14</code>
+    <code>p-card gap-grid</code>
+  </div>
+  <div className="ds-dont">
+    <p className="ds-do-dont-label">Don't</p>
+    <code>bg-[#ffffff] text-[#262c3c]</code>
+    <code>hover:bg-primary/90</code>
+    <code>text-sm font-medium</code>
+    <code>style=&#123;&#123; color: '#542638' &#125;&#125;</code>
+  </div>
+</div>
+
+- **Name a role, never a palette colour.** `bg-palette-bordeaux` does not exist, by design.
+- **States are their own roles.** Hover, active and selected each have a named role with a
+  paired text colour. Do not derive a state by lowering opacity.
+- **Use complete type roles.** Tailwind's default scale (`text-sm`, `text-xl`) is not used.
+- **Do not let colour carry a message alone.** A status pairs its surface and ink with an icon
+  or a label.
+- **Arbitrary values need a reason.** A value in square brackets carries a comment saying why.
+
+<div className="sb-unstyled ds-callout">
+  <strong>Missing a token?</strong> Do not add a one-off value. Raise it for design review, because
+  a new role or a changed palette value changes the brand for every component at once. Choosing an
+  existing role, or laying out a page, needs no review.
+</div>
+
+## Where to look a token up
+
+Two sections answer two different questions. **Foundations** explains how a part of the system
+is meant to be used, with examples. **Tokens** is the reference: every token in a table, with
+the class to copy. Both read their values from the live token file, and their tests fail if a
+token is added, renamed or removed without the page keeping up. They are the reference, not
+`theme.css`.
+
+<table className="sb-unstyled ds-table">
+  <thead>
+    <tr>
+      <th scope="col">Question</th>
+      <th scope="col">Foundations: how to use it</th>
+      <th scope="col">Tokens: what to copy</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Colour</th>
+      <td>
+        <ul className="ds-link-list">
+          <li>
+            <a href="./?path=/docs/foundations-colour-palette--docs" target="_top">
+              Palette
+            </a>
+          </li>
+          <li>
+            <a href="./?path=/docs/foundations-colour-applying-colour--docs" target="_top">
+              Applying colour
+            </a>
+          </li>
+          <li>
+            <a href="./?path=/story/foundations-colour-contrast-audit--light" target="_top">
+              Contrast audit
+            </a>
+          </li>
+        </ul>
+      </td>
+      <td>
+        <ul className="ds-link-list">
+          <li>
+            <a href="./?path=/story/tokens-colour--background" target="_top">
+              Background
+            </a>
+          </li>
+          <li>
+            <a href="./?path=/story/tokens-colour--text" target="_top">
+              Text
+            </a>
+          </li>
+          <li>
+            <a href="./?path=/story/tokens-colour--border" target="_top">
+              Border
+            </a>
+          </li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Type</th>
+      <td>
+        <ul className="ds-link-list">
+          <li>
+            <a href="./?path=/docs/foundations-typography-applying-typography--docs" target="_top">
+              Applying typography
+            </a>
+          </li>
+          <li>
+            <a href="./?path=/story/foundations-typography-type-scale--overview" target="_top">
+              Type scale
+            </a>
+          </li>
+        </ul>
+      </td>
+      <td>
+        <ul className="ds-link-list">
+          <li>
+            <a href="./?path=/story/tokens-typography--roles" target="_top">
+              Type roles
+            </a>
+          </li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Space and layout</th>
+      <td>
+        <ul className="ds-link-list">
+          <li>
+            <a href="./?path=/docs/foundations-spacing-layout-applying-spacing--docs" target="_top">
+              Applying spacing
+            </a>
+          </li>
+          <li>
+            <a
+              href="./?path=/story/foundations-spacing-layout-layout-roles--overview"
+              target="_top"
+            >
+              Layout roles
+            </a>
+          </li>
+          <li>
+            <a href="./?path=/story/foundations-grids--overview" target="_top">
+              Grids
+            </a>
+          </li>
+        </ul>
+      </td>
+      <td>
+        <ul className="ds-link-list">
+          <li>
+            <a href="./?path=/story/tokens-spacing--roles" target="_top">
+              Spacing and measure
+            </a>
+          </li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Corners, elevation, motion</th>
+      <td></td>
+      <td>
+        <ul className="ds-link-list">
+          <li>
+            <a href="./?path=/story/tokens-shape-shadow-and-motion--roles" target="_top">
+              Shape, shadow and motion
+            </a>
+          </li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Identity</th>
+      <td>
+        <ul className="ds-link-list">
+          <li>
+            <a href="./?path=/story/foundations-logos--overview" target="_top">
+              Logos
+            </a>
+          </li>
+        </ul>
+      </td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>

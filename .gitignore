@@ -1,0 +1,11 @@
+node_modules/
+storybook-static/
+coverage/
+.next/
+*.tsbuildinfo
+.env*
+!.env.example
+.DS_Store
+.vitest-attachments/
+__screenshots__/
+debug-storybook.log

@@ -1,0 +1,118 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+import { IconColourFigure, IconNamingFigure, IconSizesFigure } from './icon-figures'
+
+<Meta title="Foundations/Icons/Using icons" />
+
+# Using icons
+
+The portal uses one icon family, [Lucide](https://lucide.dev), for every interface icon. One
+family means every icon shares the same 24px grid, the same 2px rounded stroke and the same
+visual weight, so an icon never looks like it came from somewhere else.
+
+## Why one family
+
+- **Consistency.** Icons from two sets differ in stroke, corner and proportion, and the eye
+  notices. A single set removes the question.
+- **Colour for free.** A Lucide icon is drawn in `currentColor`, so it takes the text role
+  around it, in both themes, with no icon colour to maintain.
+- **Only what is used is shipped.** Each icon is imported by name, so a page carries the icons it
+  shows and no others.
+- **It morphs.** The same icon data drives the morphing icons, so a moving icon and a still one
+  are the same drawing. See
+  [Morphing icons](?path=/docs/foundations-icons-morphing-icons--docs).
+
+```tsx
+import { MapPin } from 'lucide-react'
+```
+
+```tsx
+<MapPin className="size-4" aria-hidden="true" />
+```
+
+## Size
+
+An icon is sized with a `size-*` class to sit with the text beside it. A `Button` sizes its own
+icon, so an icon inside one usually needs no size class.
+
+<IconSizesFigure />
+
+## Colour
+
+An icon has no colour of its own. It inherits the text role of its container, so the rules of
+[Applying colour](?path=/docs/foundations-colour-applying-colour--docs) cover icons too: set the
+text role, and the icon follows.
+
+<IconColourFigure />
+
+## Naming
+
+Most icons sit beside a label that already says what they mean. Those are decorative and take
+`aria-hidden="true"`, so a screen reader does not read them twice. An icon that stands alone is
+the only name its control has, so the control takes an `aria-label`.
+
+<IconNamingFigure />
+
+## What is not a Lucide icon
+
+A few marks are artwork with their own rules, and each has one component so it is drawn the same
+way everywhere.
+
+<table className="sb-unstyled ds-table">
+  <thead>
+    <tr>
+      <th scope="col">Mark</th>
+      <th scope="col">Component</th>
+      <th scope="col">Why it is separate</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Product logo</th>
+      <td>
+        <code>Wordmark</code>, <code>Monogram</code>
+      </td>
+      <td>Placeholder brand marks, covered by the Logos page.</td>
+    </tr>
+    <tr>
+      <th scope="row">Social networks</th>
+      <td>
+        <code>SocialIcon</code>
+      </td>
+      <td>Lucide does not ship trademarked brand marks.</td>
+    </tr>
+    <tr>
+      <th scope="row">Country flags</th>
+      <td>
+        <code>CountryFlag</code>
+      </td>
+      <td>Flags are pictures, not glyphs, and keep their own colours.</td>
+    </tr>
+    <tr>
+      <th scope="row">Payment methods</th>
+      <td>
+        <code>PaymentMethodIcon</code>
+      </td>
+      <td>Card networks have their own marks; the rest fall back to a Lucide icon.</td>
+    </tr>
+    <tr>
+      <th scope="row">Partner badges</th>
+      <td>
+        <code>Badge</code>
+      </td>
+      <td>Program artwork, such as Partner of the Month.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Do and don't
+
+- **Use Lucide for every interface icon.** Do not add a second icon set, and do not paste an
+  SVG into a component.
+- **Keep the stroke as drawn.** Do not change `strokeWidth` to make an icon bolder or lighter;
+  pick a size or a text role. The one exception is the 12px remove mark on a `Tag`, drawn slightly
+  heavier so it stays legible at that size.
+- **Set the colour on the text, not the icon.** No hex, no palette class on an icon.
+- **Pair an icon with words.** An icon alone is for actions everyone knows, such as search,
+  close and menu, and it always has an `aria-label`.
+- **One icon, one meaning.** Use the icon the portal already uses for the same thing.

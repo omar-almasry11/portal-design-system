@@ -1,0 +1,75 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+import { PaletteTable } from './token-tables'
+
+<Meta title="Foundations/Colour/Palette" />
+
+# Colour palette
+
+The palette is the set of raw colours the portal is allowed to use. It has two parts: seven
+brand colours, and a small set of derivatives made for the product, where a brand colour alone
+would not be readable.
+
+Components never use a palette colour directly. Each colour reaches a page through a **role**,
+and the tables below show which roles point at it.
+
+## Brand palette
+
+The brand colours, with the tier and the uses allowed for each one.
+
+<PaletteTable group="brand" />
+
+<div className="sb-unstyled ds-callout">
+
+**Why there is no class.** A palette colour has a CSS variable and nothing else:
+`bg-palette-bordeaux` does not exist. A brand colour is not automatically readable as text or
+behind text, and it means different things in each theme. Roles carry that knowledge, so a
+component names a role. See [Applying colour](?path=/docs/foundations-colour-applying-colour--docs).
+
+</div>
+
+## Product derivatives
+
+A brand palette is often chosen for print and marketing, not for an interface. Tangerine, for
+example, is too light to hold white button text at 4.5:1. These derivatives extend the palette
+for accessible interaction, hierarchy and status. They are not new brand colours and are used
+only in the product.
+
+<PaletteTable group="derivatives" />
+
+## How a colour becomes a role
+
+<ol className="sb-unstyled ds-flow">
+  <li className="ds-flow-step">
+    <p className="ds-flow-label">1 · Palette</p>
+    <div className="ds-flow-value">
+      <span className="ds-swatch" />
+      Bordeaux
+    </div>
+    <p className="ds-flow-note">A colour from the brand palette.</p>
+  </li>
+  <li className="ds-flow-step">
+    <p className="ds-flow-label">2 · Role, light</p>
+    <p className="ds-flow-value">brand, brand-ink</p>
+    <p className="ds-flow-note">In light, Bordeaux is the brand surface and the brand ink.</p>
+  </li>
+  <li className="ds-flow-step">
+    <p className="ds-flow-label">3 · Role, dark</p>
+    <p className="ds-flow-value">brand, brand-ink → Sky</p>
+    <div className="ds-flow-note">
+      In dark the same roles point at Sky, which reads on a dark canvas.
+    </div>
+  </li>
+  <li className="ds-flow-step">
+    <p className="ds-flow-label">4 · Class</p>
+    <p className="ds-flow-value">text-brand-ink</p>
+    <p className="ds-flow-note">The component is the same in both themes.</p>
+  </li>
+</ol>
+
+## Changing the palette
+
+A palette value changes the brand for every component at once, so it goes through design review
+and is changed in one place, `tokens/theme.css`. The
+[Contrast audit](?path=/story/foundations-colour-contrast-audit--light) then re-checks every text
+and background pair in both themes.

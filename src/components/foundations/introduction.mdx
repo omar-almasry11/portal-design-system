@@ -1,0 +1,226 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Getting Started/Introduction" />
+
+<div className="sb-unstyled ds-hero">
+  <h1 className="ds-hero-title">One library for every portal page</h1>
+  <div className="ds-lead">
+    The Portal design system: a token-driven React library built with Next.js, Tailwind CSS 4, Radix
+    and Storybook. Every example here is the real component code, rendered live.
+  </div>
+</div>
+
+## How the system is layered
+
+Brand reaches a page through three layers. Each has its own home and its own owner, because a
+guideline, a value and a component change for different reasons.
+
+<table className="sb-unstyled ds-table">
+  <thead>
+    <tr>
+      <th scope="col">Layer</th>
+      <th scope="col">What it holds</th>
+      <th scope="col">Where it lives</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Guidelines</th>
+      <td>Logo usage, voice, photography, the reasons behind the rules</td>
+      <td>Figma, the living styleguide</td>
+    </tr>
+    <tr>
+      <th scope="row">Design tokens</th>
+      <td>Colours, type roles, spacing, radii, shadows, motion</td>
+      <td>
+        <code>tokens/theme.css</code>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Components</th>
+      <td>The building blocks, styled only from tokens</td>
+      <td>
+        <code>src/components</code>, shown in this Storybook
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+The rule that ties them together: brand is authored in Figma, tokens are the single point it is
+distributed from, and components consume tokens. No colour, size or space is ever written into
+a component by hand. [How tokens work](?path=/docs/getting-started-how-tokens-work--docs)
+explains the token layer and the classes it gives you.
+
+## Finding your way around
+
+The sidebar is ordered by what a thing is for, not by the folder its file sits in.
+
+<div className="sb-unstyled ds-grid">
+  <div className="ds-card">
+    <p className="ds-card-title">Getting Started</p>
+    <div className="ds-card-text">
+      How the system is put together and how to use it, its accessibility rules, the status of every
+      component and what changed recently.
+    </div>
+  </div>
+  <div className="ds-card">
+    <p className="ds-card-title">Foundations</p>
+    <div className="ds-card-text">
+      How colour, typography, spacing, grids and logos are meant to be used, with illustrated
+      examples.
+    </div>
+  </div>
+  <div className="ds-card">
+    <p className="ds-card-title">Tokens</p>
+    <div className="ds-card-text">
+      The reference: every token in a table, with its value and the class to copy.
+    </div>
+  </div>
+  <div className="ds-card">
+    <p className="ds-card-title">Components</p>
+    <div className="ds-card-text">
+      Ten purpose categories, from Action to Table &amp; List. One page per component you would
+      pick.
+    </div>
+  </div>
+  <div className="ds-card">
+    <p className="ds-card-title">Patterns</p>
+    <div className="ds-card-text">
+      Several components shown working together, such as a full set of form controls.
+    </div>
+  </div>
+  <div className="ds-card">
+    <p className="ds-card-title">Features</p>
+    <div className="ds-card-text">
+      Components that belong to one area of the portal: Admin, Blocks, Home, Partners, Profile.
+    </div>
+  </div>
+</div>
+
+### The component categories
+
+<table className="sb-unstyled ds-table">
+  <thead>
+    <tr>
+      <th scope="col">Category</th>
+      <th scope="col">What you find there</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Action</th>
+      <td>
+        Things a person presses: <code>Button</code>, <code>Toggle</code>, <code>ContactLink</code>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Container</th>
+      <td>
+        Surfaces that hold other content: <code>Card</code>, <code>SectionCard</code>,{' '}
+        <code>Accordion</code>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Content</th>
+      <td>
+        Ways to show a piece of information: <code>Avatar</code>, <code>Badge</code>,{' '}
+        <code>Tag</code>, <code>StatTile</code>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Feedback &amp; Status</th>
+      <td>
+        What the portal says back: <code>Banner</code>, <code>EmptyState</code>,{' '}
+        <code>Progress</code>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Form Controls</th>
+      <td>
+        Single inputs: <code>Input</code>, <code>Select</code>, <code>Checkbox</code>,{' '}
+        <code>Combobox</code>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Forms</th>
+      <td>
+        The form engine and its parts: <code>EntityForm</code>, <code>FieldRenderer</code>,{' '}
+        <code>FormActionBar</code>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Layout</th>
+      <td>
+        Page and grid structure: <code>PageShell</code>, <code>CardGrid</code>,{' '}
+        <code>BentoGrid</code>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Navigation</th>
+      <td>
+        Moving around the portal: <code>PortalSidebar</code>, <code>RouteTabs</code>,{' '}
+        <code>Breadcrumb</code>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Overlay</th>
+      <td>
+        Layers above the page: <code>Dialog</code>, <code>Tooltip</code>, <code>HoverCard</code>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Table &amp; List</th>
+      <td>
+        Sets of records: <code>DataTable</code>, <code>DataList</code>, <code>SearchFilterBar</code>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+## Finding a component
+
+A page is named after the component's exported name, exactly as you import it. If the code says
+`import { SectionCard }`, search for `SectionCard`.
+
+- **One page per component you would pick from the library.** A part that only works inside its
+  parent, such as `CardTitle` inside `Card`, is documented on the parent's page.
+- **A preset is a story, not a page.** Variants and ready-made configurations sit under the
+  component they belong to.
+- **French has its own stories.** A component's French version is a story on its page, named French.
+
+## Working rules
+
+<div className="sb-unstyled ds-grid">
+  <div className="ds-card">
+    <p className="ds-card-title">Use what exists</p>
+    <div className="ds-card-text">
+      Build pages from the library and match how existing pages use it. Check here before writing
+      any interface code.
+    </div>
+  </div>
+  <div className="ds-card">
+    <p className="ds-card-title">Variant before new</p>
+    <div className="ds-card-text">
+      When nothing fits exactly, extend an existing component with a variant. Add a new component
+      only when no existing one can do the job.
+    </div>
+  </div>
+  <div className="ds-card">
+    <p className="ds-card-title">Tokens only</p>
+    <div className="ds-card-text">
+      Colour, type and spacing come from token roles. If a role is missing, raise it for design
+      review instead of adding a one-off value.
+    </div>
+  </div>
+  <div className="ds-card">
+    <p className="ds-card-title">Earn a place</p>
+    <div className="ds-card-text">
+      A component joins the library with a story, token-only styling, visible focus and checked
+      contrast, and both languages considered.
+    </div>
+  </div>
+</div>
+
+<div className="sb-unstyled ds-callout">
+  This Storybook is the reference. Look a class or a component up here before you write one.
+</div>

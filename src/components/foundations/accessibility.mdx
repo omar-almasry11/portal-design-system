@@ -1,0 +1,89 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Getting Started/Accessibility" />
+
+# Accessibility
+
+The portal targets WCAG 2.2 level AA. The library carries as much of that as it can, so a page
+built from library components starts accessible and stays that way.
+
+## What the system does for you
+
+<table className="sb-unstyled ds-table">
+  <thead>
+    <tr>
+      <th scope="col">Need</th>
+      <th scope="col">How the system meets it</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Contrast</th>
+      <td>
+        Every background role has a paired text role, and the Contrast audit measures each pair in a
+        real browser, in light and in dark. A pair under 4.5:1 fails the test run.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Visible focus</th>
+      <td>
+        One role, <code>focus-ring</code>, draws the focus indicator on every interactive component,
+        so a keyboard user sees the same ring everywhere.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Keyboard</th>
+      <td>
+        Dialogs, menus, selects, tabs and tooltips are built on Radix primitives, which supply the
+        expected keys, focus trapping and focus return.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">States without colour</th>
+      <td>
+        A status is a surface, its text and an icon together. Colour never carries a message alone.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Dark theme</th>
+      <td>
+        Every colour role has a dark value. Components name roles, so they follow the theme with no
+        dark styles of their own.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Two languages</th>
+      <td>
+        Every string a member reads ships in English and French, including labels read only by a
+        screen reader.
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+## How it is checked
+
+- **In Storybook.** The Accessibility panel runs axe on every story. The story tests run the same
+  check in a real browser, in light and, with `STORYBOOK_THEME=dark`, in dark.
+- **In component tests.** A component's unit test runs axe on its rendered markup for the
+  semantic rules: names, roles, labels and structure.
+- **In the Contrast audit.** [Contrast audit](?path=/story/foundations-colour-contrast-audit--light)
+  calculates every text and background pair from the live tokens and fails if a role in the token
+  file is missing from it.
+
+Automated checks find only part of what can go wrong. The keyboard path, the focus order and what
+a screen reader says still need a person to try them on each page type.
+
+## What a component must do
+
+- **Use the right element.** A button is a `button`, a link is an `a`, a heading is a heading.
+- **Have a name.** An icon-only control takes an `aria-label`; a field takes a `Label`.
+- **Show focus.** Never remove the ring; use the `focus-ring` role.
+- **Work without a pointer.** Everything that can be clicked can be reached and used with the
+  keyboard.
+- **Say what went wrong in words.** An error names the field and the fix, and is linked to the
+  field it belongs to.
+- **Respect reduced motion.** Movement that is not needed to understand the page is switched off
+  with `motion-reduce:`.
+
+Each component's page states its own accessibility behaviour under **Accessibility**.

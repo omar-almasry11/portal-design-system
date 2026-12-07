@@ -1,0 +1,29 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+import { ComponentStatusSummary, ComponentStatusTable } from './component-status'
+
+<Meta title="Getting Started/Component status" />
+
+# Component status
+
+Every component in the library, with what its page covers today. The table is built from the
+story files themselves each time Storybook starts, so it is always current.
+
+<ComponentStatusSummary />
+
+## How to read it
+
+- **Stories** is the number of states the page shows: variants, loading, empty, error, disabled.
+- **Guidance** means the page opens with when to use the component, when not to, and its
+  accessibility behaviour.
+- **Interaction** means at least one story drives the component (clicks, types, opens) and
+  checks the result. These run in a real browser with the accessibility check.
+- **French** and **Dark** mean the page pins a story in French or in the dark theme.
+  Every story is also checked in dark by the test run, whether or not it has a dark story.
+
+"No" is not a defect on its own: a static component has nothing to drive, and a component with no
+text of its own needs no French story.
+
+## All components
+
+<ComponentStatusTable />

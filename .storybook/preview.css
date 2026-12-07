@@ -1,0 +1,1631 @@
+/* Documentation chrome is independent of the application tokens under inspection. */
+body,
+.sbdocs-wrapper,
+.sbdocs-preview {
+  background: var(--story-canvas);
+}
+
+/* In the dark theme a story sits on the portal's dark canvas, as it would in the app. */
+.dark body,
+.dark .sbdocs-preview {
+  background: var(--surface-canvas);
+}
+
+html:has(.foundation-page),
+body:has(.foundation-page),
+.sbdocs-wrapper:has(.foundation-page) {
+  background: var(--docs-canvas);
+  scrollbar-color: var(--docs-border) var(--docs-canvas);
+}
+
+html:has(.foundation-page)::-webkit-scrollbar-track,
+body:has(.foundation-page)::-webkit-scrollbar-track {
+  background: var(--docs-canvas);
+}
+
+html:has(.foundation-page)::-webkit-scrollbar-thumb,
+body:has(.foundation-page)::-webkit-scrollbar-thumb {
+  background: var(--docs-border);
+}
+
+.foundation-page {
+  color: var(--docs-text);
+  background: var(--docs-canvas);
+  color-scheme: light;
+  scrollbar-color: var(--docs-border) var(--docs-canvas);
+}
+
+.foundation-page :where(h1, h2, h3, h4) {
+  color: var(--docs-text);
+}
+
+.foundation-text {
+  color: var(--docs-text);
+}
+.foundation-muted {
+  color: var(--docs-muted);
+}
+.foundation-detail {
+  color: var(--docs-detail);
+}
+.foundation-accent {
+  color: var(--docs-accent);
+}
+.foundation-positive {
+  color: var(--docs-positive);
+}
+.foundation-negative {
+  color: var(--docs-negative);
+}
+.foundation-border {
+  border-color: var(--docs-border);
+}
+.foundation-divide > :not(:last-child) {
+  border-color: var(--docs-border);
+}
+
+.foundation-card {
+  color: var(--docs-text);
+  background: var(--docs-surface);
+  border-color: var(--docs-border);
+}
+
+.foundation-inset {
+  background: var(--docs-inset);
+}
+
+/* Token names and contrast labels must wrap even on a phone-sized canvas. */
+.foundation-page :where(code, dd, .foundation-detail) {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+/*
+ * Docs pages (autodocs and MDX). Storybook styles these itself; the rules below bring them in
+ * line with the Foundations pages: Fraunces for headings, the docs ink, and a quiet table header.
+ */
+.sbdocs-wrapper .sbdocs-content {
+  max-width: 60rem;
+}
+
+.sbdocs-content :is(h1, h2, h3):not(.sb-unstyled *, .sbdocs-preview *) {
+  font-family: var(--font-family-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--docs-text);
+}
+
+.sbdocs-content h1:not(.sb-unstyled *, .sbdocs-preview *) {
+  font-size: 2.5rem;
+  line-height: 2.75rem;
+}
+
+.sbdocs-content h2:not(.sb-unstyled *, .sbdocs-preview *) {
+  margin-top: 3rem;
+  padding-bottom: 0.5rem;
+  font-size: 1.75rem;
+  line-height: 2.25rem;
+  border-bottom: 1px solid var(--docs-border);
+}
+
+.sbdocs-content h3:not(.sb-unstyled *, .sbdocs-preview *) {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+
+.sbdocs-content :is(p, li):not(.sb-unstyled *, .sbdocs-preview *) {
+  color: var(--docs-text);
+  font-size: 1rem;
+  line-height: 1.625rem;
+}
+
+.sbdocs-content a:not(.sb-unstyled *, .sbdocs-preview *) {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Reference tables on the written pages. */
+.ds-table {
+  width: 100%;
+  margin: 1.5rem 0;
+  border: 1px solid var(--docs-border);
+  border-radius: 0.625rem;
+  border-spacing: 0;
+  border-collapse: separate;
+  overflow: hidden;
+  color: var(--docs-text);
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+}
+
+.ds-table :is(th, td) {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  vertical-align: top;
+  border-top: 1px solid var(--docs-border);
+}
+
+.ds-table thead th {
+  background: var(--docs-inset);
+  border-top: 0;
+  font-weight: 600;
+}
+
+.ds-table tbody th {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ds-table td {
+  color: var(--docs-muted);
+}
+
+.ds-table code {
+  color: var(--docs-text);
+  font-family: var(--font-family-mono);
+  font-size: 0.8125rem;
+}
+
+.ds-table a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/*
+ * Building blocks for the written pages under Getting Started. Plain CSS on the docs tokens, so
+ * they never borrow, or get mistaken for, an application component.
+ */
+.ds-hero {
+  padding: 2.5rem 0 2rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--docs-border);
+}
+
+.ds-hero-title {
+  margin: 0;
+  color: var(--docs-text);
+  font-family: var(--font-family-display);
+  font-size: clamp(2.25rem, 5vw, 3rem);
+  line-height: 1.1;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+
+.ds-lead {
+  max-width: 42rem;
+  margin: 1rem 0 0;
+  color: var(--docs-muted);
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+
+.ds-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.ds-card {
+  display: block;
+  padding: 1.25rem;
+  color: var(--docs-text);
+  background: var(--docs-surface);
+  border: 1px solid var(--docs-border);
+  border-radius: 0.625rem;
+  text-decoration: none;
+}
+
+a.ds-card:hover {
+  border-color: var(--border-hover);
+  background: var(--docs-inset);
+}
+
+a.ds-card:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.ds-card-title {
+  margin: 0;
+  color: var(--docs-text);
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+}
+
+.ds-card-text {
+  margin: 0.25rem 0 0;
+  color: var(--docs-muted);
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+}
+
+/* A token traced from its raw value to the class a component writes. */
+.ds-flow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+  padding: 1.5rem;
+  background: var(--docs-inset);
+  border: 1px solid var(--docs-border);
+  border-radius: 0.625rem;
+  list-style: none;
+}
+
+.ds-flow-step {
+  margin: 0;
+  padding: 1rem;
+  background: var(--docs-surface);
+  border: 1px solid var(--docs-border);
+  border-radius: 0.5rem;
+}
+
+.ds-flow-label {
+  margin: 0;
+  color: var(--docs-detail);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ds-flow-value {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.5rem 0 0;
+  color: var(--docs-text);
+  font-family: var(--font-family-mono);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.ds-flow-note {
+  margin: 0.5rem 0 0;
+  color: var(--docs-muted);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+}
+
+.ds-swatch {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 999px;
+  background: var(--brand);
+}
+
+.ds-callout {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  color: var(--docs-text);
+  background: var(--docs-inset);
+  border: 1px solid var(--docs-border);
+  border-radius: 0.625rem;
+  font-size: 0.9375rem;
+  line-height: 1.5rem;
+}
+
+.ds-do-dont {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.ds-do,
+.ds-dont {
+  padding: 1rem 1.25rem;
+  background: var(--docs-surface);
+  border: 1px solid var(--docs-border);
+  border-radius: 0.625rem;
+}
+
+.ds-do-dont-label {
+  margin: 0 0 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* The label and its mark carry the meaning; the card itself stays neutral. */
+.ds-do .ds-do-dont-label {
+  color: var(--docs-positive);
+}
+
+.ds-do .ds-do-dont-label::before {
+  content: '✓';
+  margin-right: 0.375rem;
+}
+
+.ds-dont .ds-do-dont-label::before {
+  content: '✕';
+  margin-right: 0.375rem;
+}
+
+.ds-dont .ds-do-dont-label {
+  color: var(--docs-negative);
+}
+
+.ds-do-dont code {
+  display: block;
+  margin-top: 0.375rem;
+  color: var(--docs-text);
+  font-family: var(--font-family-mono);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+/*
+ * Token reference tables (`components/foundations/token-tables.tsx`): a sample, the token, the
+ * CSS variable and classes that apply it (each copied with a click), its value and its use.
+ */
+.ds-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.ds-token-scroll {
+  margin: 1.5rem 0;
+  overflow-x: auto;
+  background: var(--docs-surface);
+  border: 1px solid var(--docs-border);
+  border-radius: 0.625rem;
+}
+
+.ds-token-table {
+  width: 100%;
+  min-width: 44rem;
+  border-spacing: 0;
+  border-collapse: separate;
+  color: var(--docs-text);
+  font-family: var(--font-family-body);
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+}
+
+.ds-token-table :is(th, td) {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  vertical-align: middle;
+  border-top: 1px solid var(--docs-border);
+  font-weight: 400;
+}
+
+.ds-token-table thead th {
+  background: var(--docs-inset);
+  border-top: 0;
+  color: var(--docs-muted);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ds-token-description {
+  min-width: 12rem;
+  color: var(--docs-muted);
+}
+
+.ds-token-value {
+  min-width: 11rem;
+  color: var(--docs-text);
+  font-family: var(--font-family-mono);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+}
+
+.ds-token-hex {
+  display: block;
+  text-transform: lowercase;
+}
+
+.ds-theme-values {
+  display: grid;
+  gap: 0.125rem;
+  margin: 0;
+}
+
+.ds-token-hex + .ds-theme-values {
+  margin-top: 0.375rem;
+}
+
+.ds-theme-values > div {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.ds-theme-values dt {
+  flex: none;
+  min-width: 2.75rem;
+  color: var(--docs-detail);
+  font-family: var(--font-family-body);
+  font-size: 0.75rem;
+}
+
+.ds-theme-values dd {
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.ds-copy-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+
+.ds-copy {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 0.125rem 0.375rem;
+  color: var(--docs-text);
+  background: var(--docs-inset);
+  border: 1px solid var(--docs-border);
+  border-radius: 0.375rem;
+  cursor: pointer;
+}
+
+.ds-copy code {
+  font-family: var(--font-family-mono);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  white-space: nowrap;
+}
+
+.ds-copy:is(:hover, :focus-visible) code {
+  text-decoration: underline;
+  text-underline-offset: 0.1875rem;
+}
+
+.ds-copy:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* The tip of a copy chip: under the chip and centred on it, placed against the window. */
+.ds-copy-tip {
+  position: fixed;
+  z-index: 50;
+  max-width: calc(100vw - 1rem);
+  padding: 0.25rem 0.5rem;
+  color: var(--docs-surface);
+  background: var(--docs-text);
+  border-radius: 0.375rem;
+  font-family: var(--font-family-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.ds-copy-tip[data-above] {
+  transform: translate(-50%, -100%);
+}
+
+.ds-sample-pair {
+  display: inline-flex;
+  border: 1px solid var(--docs-border);
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.ds-sample-scope {
+  display: inline-flex;
+}
+
+.ds-sample {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0 solid transparent;
+  font-family: var(--font-family-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.ds-type-sample {
+  display: block;
+  color: var(--docs-text);
+  white-space: nowrap;
+}
+
+.ds-space-sample {
+  display: block;
+  height: 1rem;
+  background: var(--docs-accent);
+  border-radius: 0.125rem;
+}
+
+.ds-radius-sample {
+  display: block;
+  width: 3rem;
+  height: 3rem;
+  background: var(--docs-inset);
+  border: 1px solid var(--docs-detail);
+}
+
+.ds-shadow-stage {
+  display: inline-block;
+  padding: 0.75rem;
+  background: var(--docs-inset);
+  border-radius: 0.5rem;
+}
+
+.ds-token-title {
+  color: var(--docs-text);
+  font-family: var(--font-family-body);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+}
+
+.ds-shadow-sample {
+  display: block;
+  width: 3rem;
+  height: 3rem;
+  background: var(--docs-surface);
+  border-radius: 0.5rem;
+}
+
+.ds-motion-sample {
+  display: block;
+  width: 2.25rem;
+  height: 2.25rem;
+  background: var(--docs-inset);
+  border: 1px solid var(--docs-border);
+  border-radius: 0.5rem;
+  transition: background-color var(--motion-feedback-duration) var(--motion-feedback-easing);
+}
+
+tr:hover .ds-motion-sample {
+  background: var(--docs-accent);
+}
+
+.ds-token-section {
+  margin-top: 3rem;
+}
+
+.ds-token-section-title {
+  margin: 0;
+  color: var(--docs-text);
+  font-family: var(--font-family-display);
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.ds-token-section-text {
+  max-width: 42rem;
+  margin: 0.5rem 0 0;
+  color: var(--docs-muted);
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+/*
+ * Figures on the written pages (`components/foundations/color-figures.tsx`). The frame, labels
+ * and markers are documentation chrome; everything inside a mock is painted with the live
+ * application tokens, so a figure under a `.dark` scope shows the dark theme.
+ */
+.ds-figure {
+  margin: 1.5rem 0;
+  border: 1px solid var(--docs-border);
+  border-radius: 0.625rem;
+  overflow: hidden;
+  font-family: var(--font-family-body);
+}
+
+.ds-figure-stage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  padding: 2rem 1.5rem;
+  background: var(--docs-inset);
+}
+
+.ds-figure figcaption {
+  padding: 1rem 1.5rem;
+  background: var(--docs-surface);
+  border-top: 1px solid var(--docs-border);
+}
+
+.ds-figure code {
+  color: var(--docs-text);
+  font-family: var(--font-family-mono);
+  font-size: 0.75rem;
+  line-height: 1.125rem;
+  overflow-wrap: anywhere;
+}
+
+.ds-figure-label {
+  display: block;
+  margin: 0 0 0.5rem;
+  color: var(--docs-detail);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ds-marker {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: #ffffff;
+  background: var(--docs-text);
+  border: 1.5px solid #ffffff;
+  border-radius: 999px;
+  font-family: var(--font-family-body);
+  font-size: 0.6875rem;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.ds-legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 0.625rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-legend li {
+  display: flex;
+  gap: 0.625rem;
+  margin: 0;
+  color: var(--docs-muted);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.ds-legend code {
+  display: block;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+}
+
+/* The layers pulled apart. */
+.ds-iso {
+  display: grid;
+  place-items: center;
+  width: 19rem;
+  height: 15rem;
+}
+
+.ds-iso-scene {
+  position: relative;
+  width: 15rem;
+  height: 11rem;
+  transform: rotateX(58deg) rotateZ(-38deg);
+  transform-style: preserve-3d;
+}
+
+.ds-iso-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: 0.5rem;
+}
+
+.ds-iso-canvas {
+  background: var(--surface-canvas);
+  border: 1px solid var(--border-hover);
+  box-shadow: 0.625rem 0.625rem 0 -1px var(--docs-border);
+  overflow: hidden;
+}
+
+.ds-iso-sidebar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 24%;
+  background: var(--sidebar);
+  border-right: 1px solid var(--border-hover);
+}
+
+/* Surfaces and fills share one grid, so each fill lands on its card. */
+.ds-iso-surfaces,
+.ds-iso-fills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 0.625rem;
+  padding: 0.875rem 0.875rem 0.875rem 30%;
+}
+
+.ds-iso-surfaces {
+  transform: translateZ(2.5rem);
+}
+
+.ds-iso-fills {
+  transform: translateZ(5rem);
+}
+
+.ds-iso-card {
+  background: var(--surface-raised);
+  border: 1px solid var(--border-hover);
+  border-radius: 0.375rem;
+  box-shadow: 0.5rem 0.5rem 1rem rgb(0 0 0 / 0.12);
+}
+
+.ds-iso-card-wide,
+.ds-iso-fill:last-child {
+  grid-column: 1 / -1;
+}
+
+.ds-iso-fill {
+  align-self: end;
+  justify-self: start;
+  width: 2.75rem;
+  height: 0.75rem;
+  margin: 0.5rem;
+  border-radius: 999px;
+  box-shadow: 0.375rem 0.375rem 0.75rem rgb(0 0 0 / 0.16);
+}
+
+/* A small portal page. */
+.ds-mock {
+  position: relative;
+  display: grid;
+  grid-template-columns: 24% 1fr;
+  width: 21rem;
+  max-width: 100%;
+  min-height: 13rem;
+  color: var(--foreground);
+  background: var(--surface-canvas);
+  border: 1px solid var(--border-hover);
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.ds-mock :where(span, div) {
+  position: relative;
+  display: block;
+}
+
+.ds-mock .ds-marker,
+.ds-dimmer > .ds-marker,
+.ds-photo .ds-marker {
+  position: absolute;
+  top: -0.375rem;
+  right: -0.375rem;
+  z-index: 1;
+  display: inline-flex;
+}
+
+.ds-mock-main > .ds-marker,
+.ds-mock-sidebar > .ds-marker {
+  top: 0.375rem;
+  right: 0.375rem;
+}
+
+.ds-mock-sidebar {
+  display: flex !important;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem 0.5rem;
+  background: var(--sidebar);
+  border-right: 1px solid var(--sidebar-border);
+}
+
+.ds-mock-logo {
+  width: 70%;
+  height: 0.5rem;
+  margin-bottom: 0.5rem;
+  background: var(--brand-ink);
+  border-radius: 999px;
+}
+
+.ds-mock-nav {
+  height: 0.875rem;
+  border-radius: 0.25rem;
+}
+
+.ds-mock-nav::after {
+  content: '';
+  position: absolute;
+  inset: 0.3125rem 30% 0.3125rem 0.375rem;
+  background: var(--foreground-secondary);
+  border-radius: 999px;
+  opacity: 0.55;
+}
+
+.ds-mock-nav-selected {
+  background: var(--surface-selected);
+}
+
+.ds-mock-nav-selected::after {
+  background: var(--foreground-selected);
+  opacity: 1;
+}
+
+.ds-mock-main {
+  padding: 0.875rem;
+}
+
+.ds-mock-title {
+  width: 45%;
+  height: 0.625rem;
+  margin-bottom: 0.5rem;
+  background: var(--brand-ink);
+  border-radius: 999px;
+}
+
+.ds-mock-heading {
+  width: 60%;
+  height: 0.5rem;
+  margin-bottom: 0.5rem;
+  background: var(--foreground);
+  border-radius: 999px;
+}
+
+.ds-mock-line {
+  height: 0.3125rem;
+  margin-bottom: 0.375rem;
+  background: var(--foreground-secondary);
+  border-radius: 999px;
+  opacity: 0.5;
+}
+
+.ds-mock-line-short {
+  width: 65%;
+}
+
+.ds-mock-cards {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.625rem;
+  margin-top: 0.75rem;
+}
+
+.ds-mock-card,
+.ds-dialog {
+  padding: 0.625rem;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  box-shadow: var(--elevation-card);
+}
+
+.ds-mock-inset {
+  padding: 0.5rem 0.5rem 0.125rem;
+  background: var(--surface-subtle);
+  border-radius: 0.375rem;
+}
+
+.ds-mock-row {
+  display: flex !important;
+  align-items: center;
+  gap: 0.375rem;
+  margin-top: 0.625rem;
+}
+
+.ds-mock-button {
+  width: 3rem;
+  height: 1rem;
+  background: var(--action);
+  border-radius: 999px;
+}
+
+.ds-mock-button > span:last-child {
+  position: absolute;
+  inset: 0.375rem 0.625rem;
+  background: var(--action-foreground);
+  border-radius: 999px;
+}
+
+.ds-mock-tag {
+  width: 2rem;
+  height: 0.875rem;
+  background: var(--info-surface);
+  border-radius: 999px;
+}
+
+.ds-mock-status {
+  height: 1rem;
+  margin-top: 0.5rem;
+  background: var(--success-surface);
+  border: 1px solid var(--success-border);
+  border-radius: 0.375rem;
+}
+
+.ds-mock-status > span:last-child {
+  position: absolute;
+  inset: 0.3125rem 35% 0.3125rem 0.375rem;
+  background: var(--success-strong);
+  border-radius: 999px;
+}
+
+.ds-theme-pair,
+.ds-overlay-pair {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+/* Text roles on a card. */
+.ds-text-card {
+  width: min(100%, 26rem);
+  padding: 1.25rem 1.5rem;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+
+.ds-text-card p {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin: 0 0 0.5rem;
+  font-family: var(--font-family-body);
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+}
+
+.ds-text-card p:last-child {
+  margin-bottom: 0;
+}
+
+.ds-text-card .ds-text-heading {
+  font-family: var(--font-family-display);
+  font-size: 1.5rem;
+  line-height: 2rem;
+  letter-spacing: -0.02em;
+}
+
+.ds-text-card .ds-text-body {
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+.ds-text-card .ds-text-link {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.ds-text-card .ds-text-action {
+  font-weight: 600;
+}
+
+/* Default, hover and pressed. */
+.ds-states {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1.5rem 2rem;
+  width: 100%;
+}
+
+.ds-states-dark {
+  padding: 1.5rem;
+  background: var(--surface-canvas);
+  border-radius: 0.5rem;
+}
+
+.ds-states-dark :is(.ds-figure-label, .ds-state-name, code) {
+  color: var(--foreground-tertiary);
+}
+
+.ds-state-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-state {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+}
+
+.ds-state-swatch {
+  display: grid;
+  place-items: center;
+  height: 3rem;
+  border: 2px solid transparent;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.ds-state-name {
+  margin-top: 0.25rem;
+  color: var(--docs-text);
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  font-weight: 600;
+}
+
+/* A field's boundary. */
+.ds-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 1.25rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-fields li {
+  display: grid;
+  gap: 0.375rem;
+  margin: 0;
+}
+
+.ds-field {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  color: var(--foreground);
+  background: var(--surface-raised);
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  outline-offset: 2px;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+/* Status messages, emphasis pills and brand tiles. */
+.ds-messages,
+.ds-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1.25rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-messages li,
+.ds-tiles li {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.ds-message {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+}
+
+.ds-tile {
+  display: grid;
+  align-content: end;
+  gap: 0.125rem;
+  min-height: 6.5rem;
+  padding: 0.875rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+}
+
+.ds-tile-title {
+  font-family: var(--font-family-display);
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+
+.ds-emphasis {
+  width: 100%;
+  border-spacing: 0;
+  font-size: 0.875rem;
+}
+
+.ds-emphasis :is(th, td) {
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  vertical-align: middle;
+  border: 0;
+}
+
+.ds-emphasis th {
+  color: var(--docs-detail);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.ds-emphasis td code {
+  display: inline-block;
+  margin-left: 0.75rem;
+}
+
+.ds-pill {
+  display: inline-block;
+  min-width: 5.5rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* A photo stand-in under a scrim, and a page under an overlay. */
+.ds-photo {
+  position: relative;
+  width: 14rem;
+  height: 13rem;
+  background:
+    radial-gradient(circle at 70% 25%, var(--palette-sand) 0 12%, transparent 13%),
+    linear-gradient(to bottom, var(--palette-sky), var(--palette-sand) 70%);
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.ds-photo-scrim {
+  position: absolute;
+  inset: 35% 0 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 0.875rem;
+  font-family: var(--font-family-display);
+  font-size: 1.25rem;
+  line-height: 1.5rem;
+}
+
+.ds-photo-scrim > span:not(.ds-marker) {
+  position: relative;
+  padding-right: 1.25rem;
+}
+
+.ds-photo-scrim > .ds-marker {
+  top: 0.5rem;
+  right: 0.5rem;
+}
+
+.ds-dimmed {
+  position: relative;
+}
+
+.ds-dimmer {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 0.5rem;
+}
+
+.ds-dimmer > .ds-marker {
+  top: 0.5rem;
+  right: 0.5rem;
+}
+
+.ds-dialog {
+  position: relative;
+  width: 55%;
+  box-shadow: var(--elevation-24);
+}
+
+.ds-dialog > .ds-marker {
+  position: absolute;
+  top: -0.375rem;
+  right: -0.375rem;
+}
+
+.ds-dialog span {
+  position: relative;
+  display: block;
+}
+
+/* Section links on a written page, and the anatomy of a class name. */
+.ds-anatomy {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+  padding: 1.5rem;
+  background: var(--docs-inset);
+  border: 1px solid var(--docs-border);
+  border-radius: 0.625rem;
+}
+
+.ds-anatomy-part {
+  display: grid;
+  gap: 0.375rem;
+  align-content: start;
+  padding: 0.875rem 1rem;
+  background: var(--docs-surface);
+  border: 1px solid var(--docs-border);
+  border-radius: 0.5rem;
+  text-align: center;
+}
+
+.ds-anatomy-part code {
+  color: var(--docs-text);
+  font-family: var(--font-family-mono);
+  font-size: 1.125rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+}
+
+.ds-anatomy-part span {
+  color: var(--docs-detail);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ds-anatomy-part p {
+  margin: 0;
+  color: var(--docs-muted);
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+}
+
+.ds-callout a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.ds-callout p {
+  margin: 0;
+}
+
+.ds-callout code {
+  font-family: var(--font-family-mono);
+  font-size: 0.8125rem;
+}
+
+.ds-link-list {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-link-list li {
+  margin: 0;
+}
+
+/* ---------------------------------------------------- Typography figures */
+
+.ds-type-families {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+  width: 100%;
+}
+
+.ds-type-family,
+.ds-type-page {
+  padding: 1.5rem;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+
+.ds-type-family p {
+  margin: 0 0 0.5rem;
+}
+
+.ds-type-family p:last-child {
+  margin-bottom: 0;
+}
+
+.ds-type-page {
+  width: min(100%, 40rem);
+  background: var(--surface-canvas);
+}
+
+.ds-type-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin: 0 0 0.625rem;
+}
+
+.ds-type-line:last-child {
+  margin-bottom: 0;
+}
+
+.ds-type-line .ds-marker {
+  margin-top: 0.125rem;
+}
+
+.ds-type-card {
+  margin-top: 1.25rem;
+  padding: 1.5rem;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+
+/* ------------------------------------------------------- Spacing figures */
+
+/* A hatched band is space; a plain block is content. */
+.ds-space-column,
+.ds-space-section,
+.ds-space-grid {
+  position: relative;
+}
+
+.ds-space-page,
+.ds-space-card {
+  position: relative;
+  background-color: var(--docs-surface);
+  background-image: repeating-linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--docs-accent) 38%, transparent) 0 1.5px,
+    transparent 1.5px 7px
+  );
+}
+
+.ds-space-page {
+  width: min(100%, 36rem);
+  padding: 2rem 2.5rem;
+  border: 1px solid var(--docs-border);
+  border-radius: 0.75rem;
+}
+
+.ds-space-column {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.ds-space-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.ds-space-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.ds-space-card {
+  padding: 1.75rem;
+  border: 1px solid var(--docs-border);
+  border-radius: 0.5rem;
+}
+
+.ds-space-fill {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background: var(--docs-inset);
+  border-radius: 0.25rem;
+}
+
+.ds-space-heading {
+  width: 55%;
+  height: 1.5rem;
+  padding: 0;
+  background: var(--docs-text);
+}
+
+.ds-space-zone {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ds-space-zone-inline {
+  inset-block: 0;
+  left: 0;
+  width: 2.5rem;
+}
+
+.ds-space-zone-block {
+  inset-inline: 0;
+  top: 0;
+  height: 2rem;
+}
+
+.ds-space-zone-heading {
+  inset-inline: 0;
+  top: 1.5rem;
+  height: 1.5rem;
+}
+
+.ds-space-zone-section {
+  position: relative;
+  height: 0;
+}
+
+.ds-space-zone-section .ds-marker {
+  position: absolute;
+  top: -1.625rem;
+}
+
+.ds-space-zone-grid {
+  inset-block: 0;
+  left: 50%;
+  width: 2rem;
+  transform: translateX(-50%);
+}
+
+.ds-space-zone-card {
+  top: 0;
+  left: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.ds-measures {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+}
+
+.ds-measure-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  min-width: 14rem;
+  padding: 0.5rem 0.75rem;
+  color: var(--docs-muted);
+  background: var(--docs-surface);
+  border: 1px solid var(--docs-border);
+  border-radius: 0.375rem;
+  font-size: 0.75rem;
+  line-height: 1.125rem;
+}
+
+.ds-measure-use {
+  margin: 0.25rem 0 0;
+  color: var(--docs-muted);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+}
+
+/* A written page block whose text MDX wraps in a paragraph of its own. */
+.ds-card-text > p,
+.ds-flow-value > p,
+.ds-flow-note > p,
+.ds-lead > p {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+}
+
+/* ------------------------------------------------------ Component status */
+
+.ds-token-scroll .ds-table[data-component-status] {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.ds-table[data-component-status] :is(th, td) {
+  padding: 0.5rem 0.75rem;
+  white-space: nowrap;
+}
+
+.ds-status-yes,
+.ds-status-no {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+}
+
+.ds-status-yes {
+  color: var(--docs-text);
+}
+
+.ds-status-no {
+  color: var(--docs-detail);
+}
+
+.ds-status-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+}
+
+.ds-status-figure {
+  margin: 0;
+  color: var(--docs-text);
+  font-family: var(--font-family-display);
+  font-size: 2rem;
+  line-height: 2.25rem;
+}
+
+/* ---------------------------------------------------------- Icon figures */
+
+.ds-icon-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1.5rem 2.5rem;
+  width: 100%;
+}
+
+.ds-icon-example,
+.ds-icon-size,
+.ds-icon-pair {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.625rem;
+  max-width: 14rem;
+  text-align: center;
+}
+
+.ds-icon-size {
+  max-width: 10.5rem;
+}
+
+.ds-icon-example-stage,
+.ds-icon-pair-stage,
+.ds-icon-size-stage {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 4rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+
+.ds-icon-size-stage {
+  width: 4rem;
+  padding: 0;
+}
+
+.ds-icon-caption {
+  margin: 0;
+  color: var(--docs-muted);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+}

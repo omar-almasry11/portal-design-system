@@ -1,0 +1,73 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+import { MeasureFigure, SpacingFigure } from './layout-figures'
+import { measureRows, spacingRows, TokenTable } from './token-tables'
+
+<Meta title="Foundations/Spacing & layout/Applying spacing" />
+
+# Applying spacing
+
+Space in the portal is named by what it separates: the page from the window, one section from
+the next, a card from its content. A layout names a **spacing role**, so every page keeps the
+same edges and rhythm without anyone measuring.
+
+## Spacing on a page
+
+Each hatched band in the figure is one spacing role. The plain blocks are content.
+
+<SpacingFigure />
+
+<TokenTable caption="Spacing roles" rows={spacingRows()} />
+
+<div className="sb-unstyled ds-callout">
+
+**The page edges are fluid.** `px-page-inline` and `py-page-block` grow with the window between a
+minimum and a maximum, so a page needs no breakpoint to set its own padding. `PageShell` applies
+them; a route uses `PageShell` and does not repeat the classes.
+
+</div>
+
+## Page width
+
+Width is a readability decision. Choose how wide the content may get before choosing a grid: a
+wider page does not mean every paragraph or field should stretch to fill it.
+
+<MeasureFigure />
+
+<TokenTable caption="Width roles" rows={measureRows()} />
+
+## Building a layout
+
+1. **Start with one column.** Add columns where the content has room, not at a device size.
+2. **Pick the width role** for the page: reading, content or wide.
+3. **Keep text narrow inside a wide page.** Prose and forms stay within `max-w-reading` or
+   `max-w-content` even when the page is `max-w-wide`.
+4. **Let children shrink.** A flex or grid child that holds text, a table or media takes
+   `min-w-0`, so it shrinks and does not push the page sideways.
+5. **Use a card grid component for cards.** `CardGrid`, `MasonryGrid`, `FeatureGrid` and
+   `ProfileLayout` already apply `gap-grid`. See
+   [Grids](?path=/story/foundations-grids--overview).
+
+## Do and don't
+
+<div className="sb-unstyled ds-do-dont">
+  <div className="ds-do">
+    <p className="ds-do-dont-label">Do</p>
+    <code>p-card</code>
+    <code>gap-grid</code>
+    <code>max-w-content px-page-inline</code>
+  </div>
+  <div className="ds-dont">
+    <p className="ds-do-dont-label">Don't</p>
+    <code>p-[22px]</code>
+    <code>w-[1180px]</code>
+    <code>px-4 md:px-8 lg:px-12</code>
+  </div>
+</div>
+
+- **Name a role where one exists.** Card padding, grid gaps, section gaps and page edges all have
+  one.
+- **No arbitrary values.** If a role is missing, raise it for design review.
+- **No fixed page width.** A bounded column, wrapping or a single-column fallback solves what a
+  fixed width would break.
+- **Do not repeat breakpoint padding.** The page roles are fluid already.

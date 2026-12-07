@@ -1,0 +1,167 @@
+{
+  "Shell": {
+    "opensInNewTab": "(s'ouvre dans un nouvel onglet)",
+    "mainNavigation": "Principale",
+    "utilityNavigation": "Aide et nouveautés",
+    "themeToggle": "Basculer entre le mode clair et le mode sombre",
+    "logoHome": "Accueil du Portail"
+  },
+  "Primitives": {
+    "confirm": {
+      "cancel": "Annuler"
+    },
+    "unsavedChanges": {
+      "title": "Abandonner les modifications non enregistrées?",
+      "description": "Vous avez des modifications non enregistrées. Si vous quittez maintenant, elles seront perdues.",
+      "keepEditing": "Continuer la modification",
+      "discard": "Abandonner les modifications"
+    },
+    "routeError": {
+      "title": "Nous n'avons pas pu charger cette page",
+      "description": "Un problème est survenu de notre côté. Réessayez. Si le problème persiste, communiquez avec votre représentant.",
+      "retry": "Réessayer"
+    },
+    "toaster": {
+      "region": "Messages d'état"
+    },
+    "carousel": {
+      "label": "À la une",
+      "previous": "Diapositive précédente",
+      "next": "Diapositive suivante",
+      "goTo": "Aller à la diapositive {index}",
+      "slide": "{index} sur {total}"
+    },
+    "opensInNewTab": "(s’ouvre dans un nouvel onglet)",
+    "gallery": {
+      "openImage": "Ouvrir l’image {index}",
+      "showAll": "{count, plural, other {Voir les # photos}}",
+      "previous": "Photo précédente",
+      "next": "Photo suivante",
+      "close": "Fermer la galerie",
+      "zoomIn": "Zoom avant",
+      "zoomOut": "Zoom arrière",
+      "moreVideos": "{count, plural, one {Voir # autre vidéo} other {Voir # autres vidéos}}",
+      "fewerVideos": "Voir moins de vidéos"
+    },
+    "fieldErrors": {
+      "required": "Ce champ est obligatoire.",
+      "invalid_phone": "Entrez un numéro de téléphone avec des chiffres, des espaces et + ( ) - . seulement, de 7 à 15 chiffres.",
+      "invalid_email": "Entrez une adresse courriel valide, comme nom@exemple.com.",
+      "invalid_url": "Entrez une adresse Web valide, comme exemple.com.",
+      "invalid_choice": "Choisissez une option dans la liste.",
+      "invalid_social_link": "Entrez votre identifiant {platform}, par exemple @votrenom, ou collez le lien vers votre profil {platform}.",
+      "wrong_social_platform": "Ce lien ne mène pas à {platform}. Collez le lien vers votre profil {platform} ou entrez votre identifiant, par exemple @votrenom."
+    },
+    "richText": {
+      "toolbar": "Mise en forme du texte",
+      "bold": "Gras",
+      "italic": "Italique",
+      "heading2": "Titre",
+      "heading3": "Sous-titre",
+      "bulletList": "Liste à puces",
+      "orderedList": "Liste numérotée",
+      "link": "Lien",
+      "linkAddress": "Adresse du lien",
+      "linkPlaceholder": "exemple.com ou nom@exemple.com",
+      "applyLink": "Appliquer",
+      "removeLink": "Retirer le lien",
+      "invalidLink": "Entrez une adresse Web comme exemple.com, une adresse courriel ou un numéro de téléphone commençant par tel:."
+    },
+    "socialPlaceholder": {
+      "facebook": "@votrepage ou facebook.com/votrepage",
+      "instagram": "@votrenom ou instagram.com/votrenom",
+      "linkedinCompany": "linkedin.com/company/votre-entreprise",
+      "linkedinPerson": "linkedin.com/in/votre-nom",
+      "x": "@votrenom ou x.com/votrenom",
+      "youtube": "@votrechaine ou youtube.com/@votrechaine"
+    },
+    "requiredField": "{label} (obligatoire)",
+    "requiredLegend": "Champ obligatoire",
+    "errorSummary": {
+      "title": "Nous n'avons pas pu enregistrer vos modifications",
+      "intro": "{count, plural, one {# champ demande} other {# champs demandent}} votre attention. Sélectionnez-en un pour y accéder directement.",
+      "unreachable": "Nous n'avons pas pu joindre le serveur. Vos modifications n'ont pas été enregistrées.",
+      "cardNote": "{count, plural, one {# champ demande votre attention} other {# champs demandent votre attention}}"
+    },
+    "close": "Fermer",
+    "videoLinks": {
+      "inputLabel": "Ajouter une vidéo : collez un lien YouTube ou Vimeo",
+      "placeholder": "Collez un lien YouTube ou Vimeo",
+      "add": "Ajouter",
+      "listLabel": "Vidéos, dans l’ordre où les membres les voient",
+      "empty": "Aucune vidéo pour l’instant. Collez un lien ci-dessus pour en ajouter une.",
+      "provider": {
+        "youtube": "YouTube",
+        "vimeo": "Vimeo"
+      },
+      "unlisted": "Non répertoriée",
+      "notPlayable": "Ce n’est pas une vidéo YouTube ou Vimeo",
+      "notPlayableHelp": "Les membres le voient comme un simple lien, et il ne peut pas être enregistré tel quel. Supprimez-le, ou ajoutez plutôt la vidéo depuis YouTube ou Vimeo.",
+      "preview": "Aperçu",
+      "previewLabel": "Aperçu de la vidéo {number}",
+      "previewTitle": "Vidéo {number}",
+      "previewDescription": "Voici comment la vidéo s’affiche sur votre profil.",
+      "moveUp": "Monter la vidéo {number}",
+      "moveDown": "Descendre la vidéo {number}",
+      "remove": "Supprimer la vidéo {number}",
+      "added": "Vidéo {provider} ajoutée en position {number}.",
+      "removed": "Vidéo {number} supprimée.",
+      "moved": "Vidéo déplacée en position {number}.",
+      "problem": {
+        "not_a_link": "Ce n’est pas un lien. Collez l’adresse de la vidéo, par exemple youtube.com/watch?v=… ou vimeo.com/….",
+        "youtube_not_a_video": "C’est une chaîne, une playlist ou une page YouTube, pas une vidéo. Ouvrez la vidéo et copiez son lien.",
+        "vimeo_not_a_video": "C’est une page Vimeo, pas une vidéo. Ouvrez la vidéo et copiez son lien.",
+        "unsupported_site": "Seules les vidéos YouTube et Vimeo peuvent être ajoutées. Mettez la vidéo en ligne sur l’un d’eux, puis collez son lien ici.",
+        "duplicate": "Cette vidéo est déjà dans la liste."
+      }
+    },
+    "address": {
+      "country": "Pays",
+      "street": "Adresse",
+      "unit": "Bureau ou suite",
+      "city": "Ville",
+      "state": "État",
+      "province": "Province",
+      "zip": "Code ZIP",
+      "postal": "Code postal",
+      "choose": "Choisir…",
+      "search": "Rechercher…",
+      "noResults": "Aucun résultat"
+    },
+    "filters": {
+      "remove": "Retirer le filtre {label}",
+      "clearAll": "Tout effacer",
+      "search": "Rechercher"
+    },
+    "documents": {
+      "download": "Télécharger {name}"
+    },
+    "breadcrumb": {
+      "label": "Fil d'Ariane"
+    }
+  },
+  "Learning": {
+    "upcoming": {
+      "previous": "Mois précédent",
+      "next": "Mois suivant",
+      "calendar": "Ouvrir le calendrier",
+      "empty": "Aucune séance à venir ce mois-ci."
+    }
+  },
+  "ViewAs": {
+    "message": "Vous consultez le portail en tant que {name}{company, select, none {} other {, {company}}}. Lecture seule : chaque page que vous ouvrez est enregistrée.",
+    "until": "Cette session se termine à {time}.",
+    "stopHint": "Pour y mettre fin plus tôt, arrêtez la session dans le site d'administration."
+  },
+  "Home": {
+    "greeting": {
+      "christmas": "Joyeux Noël",
+      "newYear": "Bonne année",
+      "valentines": "Joyeuse Saint-Valentin",
+      "halloween": "Joyeuse Halloween",
+      "morning": "Bonjour",
+      "afternoon": "Bon après-midi",
+      "evening": "Bonsoir"
+    }
+  }
+}

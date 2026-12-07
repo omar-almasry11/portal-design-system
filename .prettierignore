@@ -1,0 +1,5 @@
+pnpm-lock.yaml
+storybook-static/
+coverage/
+# Kept byte-for-byte with the token values it was taken from.
+tokens/theme.css

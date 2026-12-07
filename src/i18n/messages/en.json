@@ -1,0 +1,167 @@
+{
+  "Shell": {
+    "opensInNewTab": "(opens in a new tab)",
+    "mainNavigation": "Main",
+    "utilityNavigation": "Help and updates",
+    "themeToggle": "Switch between light and dark mode",
+    "logoHome": "Portal home"
+  },
+  "Primitives": {
+    "confirm": {
+      "cancel": "Cancel"
+    },
+    "unsavedChanges": {
+      "title": "Discard unsaved changes?",
+      "description": "You have unsaved changes. If you leave now, your edits will be lost.",
+      "keepEditing": "Keep editing",
+      "discard": "Discard changes"
+    },
+    "routeError": {
+      "title": "We couldn't load this page",
+      "description": "Something went wrong on our side. Try again. If it keeps happening, contact your representative.",
+      "retry": "Try again"
+    },
+    "toaster": {
+      "region": "Status messages"
+    },
+    "carousel": {
+      "label": "Featured",
+      "previous": "Previous slide",
+      "next": "Next slide",
+      "goTo": "Go to slide {index}",
+      "slide": "{index} of {total}"
+    },
+    "opensInNewTab": "(opens in a new tab)",
+    "gallery": {
+      "openImage": "Open image {index}",
+      "showAll": "{count, plural, other {Show all # photos}}",
+      "previous": "Previous photo",
+      "next": "Next photo",
+      "close": "Close the gallery",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "moreVideos": "{count, plural, one {Show # more video} other {Show # more videos}}",
+      "fewerVideos": "Show fewer videos"
+    },
+    "fieldErrors": {
+      "required": "This field is required.",
+      "invalid_phone": "Enter a phone number using digits, spaces and + ( ) - . only, with 7 to 15 digits.",
+      "invalid_email": "Enter a valid email address, such as name@example.com.",
+      "invalid_url": "Enter a valid web address, such as example.com.",
+      "invalid_choice": "Choose an option from the list.",
+      "invalid_social_link": "Enter your {platform} handle, such as @yourname, or paste the link to your {platform} profile.",
+      "wrong_social_platform": "This is not a link to {platform}. Paste the link to your {platform} profile, or type your handle, such as @yourname."
+    },
+    "richText": {
+      "toolbar": "Text formatting",
+      "bold": "Bold",
+      "italic": "Italic",
+      "heading2": "Heading",
+      "heading3": "Subheading",
+      "bulletList": "Bulleted list",
+      "orderedList": "Numbered list",
+      "link": "Link",
+      "linkAddress": "Link address",
+      "linkPlaceholder": "example.com or name@example.com",
+      "applyLink": "Apply",
+      "removeLink": "Remove link",
+      "invalidLink": "Enter a web address such as example.com, an email address or a phone number starting with tel:."
+    },
+    "socialPlaceholder": {
+      "facebook": "@yourpage or facebook.com/yourpage",
+      "instagram": "@yourname or instagram.com/yourname",
+      "linkedinCompany": "linkedin.com/company/your-company",
+      "linkedinPerson": "linkedin.com/in/your-name",
+      "x": "@yourname or x.com/yourname",
+      "youtube": "@yourchannel or youtube.com/@yourchannel"
+    },
+    "requiredField": "{label} (required)",
+    "requiredLegend": "Required field",
+    "errorSummary": {
+      "title": "We couldn't save your changes",
+      "intro": "{count, plural, one {# field needs} other {# fields need}} your attention. Select one to go straight to it.",
+      "unreachable": "We couldn't reach the server. Your changes have not been saved.",
+      "cardNote": "{count, plural, one {# field needs attention} other {# fields need attention}}"
+    },
+    "close": "Close",
+    "videoLinks": {
+      "inputLabel": "Add a video: paste a YouTube or Vimeo link",
+      "placeholder": "Paste a YouTube or Vimeo link",
+      "add": "Add",
+      "listLabel": "Videos, in the order members see them",
+      "empty": "No videos yet. Paste a link above to add one.",
+      "provider": {
+        "youtube": "YouTube",
+        "vimeo": "Vimeo"
+      },
+      "unlisted": "Unlisted",
+      "notPlayable": "Not a YouTube or Vimeo video",
+      "notPlayableHelp": "Members see this as a plain link, and it can’t be saved as it is. Remove it, or add the video from YouTube or Vimeo instead.",
+      "preview": "Preview",
+      "previewLabel": "Preview video {number}",
+      "previewTitle": "Video {number}",
+      "previewDescription": "This is how the video plays on your profile.",
+      "moveUp": "Move video {number} up",
+      "moveDown": "Move video {number} down",
+      "remove": "Remove video {number}",
+      "added": "{provider} video added as number {number}.",
+      "removed": "Video {number} removed.",
+      "moved": "Video moved to position {number}.",
+      "problem": {
+        "not_a_link": "That isn’t a link. Paste the video’s address, for example youtube.com/watch?v=… or vimeo.com/….",
+        "youtube_not_a_video": "That’s a YouTube channel, playlist or page, not a single video. Open the video and copy its link.",
+        "vimeo_not_a_video": "That’s a Vimeo page, not a single video. Open the video and copy its link.",
+        "unsupported_site": "Only YouTube and Vimeo videos can be added. Upload the video to one of them, then paste its link here.",
+        "duplicate": "This video is already in the list."
+      }
+    },
+    "address": {
+      "country": "Country",
+      "street": "Street address",
+      "unit": "Unit or suite",
+      "city": "City",
+      "state": "State",
+      "province": "Province",
+      "zip": "ZIP code",
+      "postal": "Postal code",
+      "choose": "Choose…",
+      "search": "Search…",
+      "noResults": "No matches"
+    },
+    "filters": {
+      "remove": "Remove filter {label}",
+      "clearAll": "Clear all",
+      "search": "Search"
+    },
+    "documents": {
+      "download": "Download {name}"
+    },
+    "breadcrumb": {
+      "label": "Breadcrumb"
+    }
+  },
+  "Learning": {
+    "upcoming": {
+      "previous": "Previous month",
+      "next": "Next month",
+      "calendar": "Open the calendar",
+      "empty": "No upcoming sessions this month."
+    }
+  },
+  "ViewAs": {
+    "message": "You are viewing the portal as {name}{company, select, none {} other {, {company}}}. Read-only: every page you open is recorded.",
+    "until": "This session ends at {time}.",
+    "stopHint": "To end it sooner, stop the session in the admin site."
+  },
+  "Home": {
+    "greeting": {
+      "christmas": "Merry Christmas",
+      "newYear": "Happy New Year’s",
+      "valentines": "Happy Valentine’s Day",
+      "halloween": "Happy Halloween",
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening"
+    }
+  }
+}

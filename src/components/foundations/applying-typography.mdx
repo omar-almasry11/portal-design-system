@@ -1,0 +1,110 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+import { TypeFamiliesFigure, TypeHierarchyFigure } from './layout-figures'
+import { TokenTable, typeRows } from './token-tables'
+
+<Meta title="Foundations/Typography/Applying typography" />
+
+# Applying typography
+
+Type in the portal is chosen by what the text is for, not by how big it should look. A component
+names a **type role**, and the role sets the size, line height, tracking, weight and family
+together. Nothing is added on top.
+
+## Two families
+
+Fraunces, a serif from Google Fonts, gives structure its character: it is used for headings and
+nothing else. Inter does the functional work: reading text, labels, controls and actions. A monospace face is kept
+for short identifiers and aligned values.
+
+<TypeFamiliesFigure />
+
+## Hierarchy on a page
+
+A page reads from one heading down. The figure shows a page and a card on it, each line set in
+the role it would use.
+
+<TypeHierarchyFigure />
+
+## The four role families
+
+<table className="sb-unstyled ds-table">
+  <thead>
+    <tr>
+      <th scope="col">Family</th>
+      <th scope="col">Class</th>
+      <th scope="col">What it is for</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Headings</th>
+      <td>
+        <code>text-heading-*</code>
+      </td>
+      <td>Structure: the page, its sections, a card or a dialog. Set in Fraunces.</td>
+    </tr>
+    <tr>
+      <th scope="row">Copy</th>
+      <td>
+        <code>text-copy-*</code>
+      </td>
+      <td>Text that is read: introductions, paragraphs, supporting detail.</td>
+    </tr>
+    <tr>
+      <th scope="row">Labels</th>
+      <td>
+        <code>text-label-*</code>
+      </td>
+      <td>
+        Text that names something: a field, a column, a menu entry, a short piece of metadata.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Buttons</th>
+      <td>
+        <code>text-button-*</code>
+      </td>
+      <td>Text that is pressed.</td>
+    </tr>
+  </tbody>
+</table>
+
+The number in a role is its size in pixels. Pick the family first, then the size that fits the
+place: `text-copy-16` is the default reading text, `text-copy-14` is supporting text.
+
+## Heading level and heading look are separate
+
+The heading level (`h1`, `h2`, `h3`) describes the structure of the page for a screen reader and
+must follow the outline. The type role describes how the heading looks. They are chosen
+independently: a card title can be an `h2` in the outline and still be set in `text-heading-24`.
+
+## Every role
+
+<TokenTable caption="Type roles" rows={typeRows()} />
+
+## Do and don't
+
+<div className="sb-unstyled ds-do-dont">
+  <div className="ds-do">
+    <p className="ds-do-dont-label">Do</p>
+    <code>text-heading-24</code>
+    <code>text-copy-16 text-foreground</code>
+    <code>text-label-14</code>
+  </div>
+  <div className="ds-dont">
+    <p className="ds-do-dont-label">Don't</p>
+    <code>text-2xl font-bold</code>
+    <code>text-heading-24 font-semibold</code>
+    <code>text-[15px]</code>
+  </div>
+</div>
+
+- **Name a role, not a size.** A Tailwind size class such as `text-2xl` skips the line height,
+  tracking and family the role carries.
+- **Do not add a weight to a role.** The weight is part of the role. If a line needs more
+  emphasis, it needs another role.
+- **No arbitrary sizes.** If no role fits, raise it for design review.
+- **Fraunces is for headings only.** Body text, labels and buttons stay in Inter.
+- **Colour is a separate choice.** A type role sets no colour; pair it with a text role from
+  [Applying colour](?path=/docs/foundations-colour-applying-colour--docs).

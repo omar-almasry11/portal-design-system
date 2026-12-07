@@ -1,0 +1,38 @@
+<!-- Storybook's own UI: the body font and the placeholder mark as the tab icon. -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap"
+/>
+<link rel="icon" type="image/svg+xml" href="./storybook-assets/mark.svg" />
+<style>
+  /* The wordmark at its documented navigation width (`w-logo-wordmark`, 11.25rem). */
+  .sidebar-header img {
+    width: 11.25rem;
+    max-width: 100%;
+    height: auto;
+  }
+
+  /*
+   * The "…" button on a sidebar row. Storybook tints its hover from the brand colour, which
+   * turns Bordeaux into a pink that belongs to no palette. Use the neutral hover of the portal:
+   * a Sand row with a white button and a Bordeaux icon, and a light wash on the selected
+   * (Bordeaux) row.
+   */
+  .sidebar-item:not([aria-selected='true'])[data-hovered='true']::before {
+    background: #edebe4 !important; /* --palette-sand, in place of Storybook's default blue */
+  }
+  .sidebar-item
+    button[data-testid='context-menu']:is(:hover, :focus-visible, [aria-expanded='true']) {
+    background: #ffffff !important; /* --surface-raised, on the Sand row */
+    color: #542638 !important; /* --palette-bordeaux */
+  }
+  .sidebar-item[data-selected='true']
+    button[data-testid='context-menu']:is(:hover, :focus-visible, [aria-expanded='true']),
+  .sidebar-item[aria-selected='true']
+    button[data-testid='context-menu']:is(:hover, :focus-visible, [aria-expanded='true']) {
+    background: rgb(255 255 255 / 0.18) !important;
+    color: #edebe4 !important; /* --palette-sand */
+  }
+</style>

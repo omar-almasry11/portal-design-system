@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Placeholder portrait">
+  <!-- A drawn placeholder portrait for stories, in the brand palette. Not a real person. -->
+  <rect width="160" height="160" fill="#e8dfe2"/>
+  <circle cx="80" cy="64" r="30" fill="#542638"/>
+  <path d="M24 160c0-32 25-52 56-52s56 20 56 52z" fill="#542638"/>
+</svg>

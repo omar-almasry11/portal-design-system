@@ -1,0 +1,655 @@
+/*
+ * Portal design tokens.
+ *
+ * This file is the shared CSS contract consumed by application stylesheets.
+ * Palette values stay private; components use the semantic utilities exposed by
+ * the @theme block at the bottom of this file.
+ */
+
+:root {
+  /* Storybook presentation only; never overrides the application theme examples. */
+  --docs-canvas: #ffffff;
+  --docs-surface: #ffffff;
+  --docs-inset: #f4f3f1;
+  --docs-border: #e7e7e7;
+  --docs-text: #262c3c;
+  --docs-muted: #5c5c77;
+  --docs-detail: #64647e;
+  --docs-accent: var(--palette-tangerine-deeper);
+  --docs-positive: #166534;
+  --docs-negative: #b91c1c;
+  --story-canvas: #ffffff;
+
+  /* Palette primitives. */
+  --palette-bordeaux: #542638;
+  --palette-tangerine: #ef5e17;
+  --palette-ocean: #20449c;
+  --palette-night-sky: #262c3c;
+  --palette-sand: #edebe4;
+  --palette-sky: #a3c7ed;
+  --palette-indigo: #4b6cc9;
+
+  /* Product derivatives — introduced for accessible UI roles, not as new brand colours. */
+  --palette-tangerine-deep: #be4c0e;
+  --palette-tangerine-deeper: #9f3f0c;
+  --palette-tangerine-deepest: #7e3209;
+  --palette-ocean-deep: #1a377f;
+  --palette-ocean-deeper: #142b63;
+  /* Lighter Ocean so dark-theme link text clears 4.5:1 on a raised card. */
+  --palette-ocean-bright: #8b9ecc;
+  --palette-neutral-1: #5c5c77;
+  --palette-neutral-2: #9898ab;
+  --palette-neutral-3: #e7e7e7;
+  --palette-neutral-border: #f1f1f1;
+  --palette-neutral-border-hover: #c3c3cb;
+  --palette-success: #22c55e;
+  --palette-danger: #ef4444;
+
+  --palette-bordeaux-soft: #f3ebef;
+  --palette-tangerine-soft: #fef3ec;
+  --palette-surface-muted: #f4f3f1;
+  --palette-success-strong: #15803d;
+  --palette-danger-strong: #b91c1c;
+
+  /* Brand identity roles. */
+  --brand: var(--palette-bordeaux);
+  --brand-foreground: var(--palette-sand);
+  /*
+   * Brand colour as ink: headings, the logo, brand icons and indicators on a neutral surface.
+   * Bordeaux in light, Sand in dark, where Bordeaux has no contrast against the canvas. `brand`
+   * itself stays Bordeaux in both themes, as a surface under `brand-foreground`.
+   */
+  --brand-ink: var(--palette-bordeaux);
+  --brand-subtle: var(--palette-bordeaux-soft);
+  --brand-surface: var(--palette-sand);
+  --brand-surface-foreground: var(--palette-bordeaux);
+
+  /* Supporting semantic surfaces. */
+  --info: var(--palette-bordeaux);
+  --info-hover: var(--palette-ocean-deep);
+  --info-active: var(--palette-ocean-deeper);
+  --info-surface: var(--palette-sky);
+  --info-surface-hover: color-mix(
+    in srgb,
+    var(--palette-sky) 80%,
+    var(--palette-ocean)
+  );
+  --info-foreground: var(--palette-night-sky);
+  /* Dark tag fills stay dark in both themes so the white ink keeps its contrast. */
+  --chip-foreground: #ffffff;
+  --chip-success: var(--palette-success-strong);
+  --chip-success-hover: #166534;
+  --chip-success-active: #14532d;
+  --chip-urgent: var(--palette-danger-strong);
+  --chip-urgent-hover: #991b1b;
+  --chip-urgent-active: #7f1d1d;
+  --inverse: var(--palette-night-sky);
+  --inverse-foreground: var(--palette-sand);
+  /*
+   * Translucent layers over content, each with its ink. `overlay` dims the page behind a dialog
+   * or sheet, and an image under a hover action; `scrim` is the brand tint that keeps text
+   * readable over a photo (the `scrim-top` / `scrim-bottom` gradients below).
+   */
+  /* 70% keeps overlay ink above 4.5:1 even over a white image. */
+  --overlay: color-mix(in srgb, var(--palette-night-sky) 70%, transparent);
+  --overlay-foreground: var(--palette-sand);
+  --scrim: color-mix(in srgb, var(--brand) 85%, transparent);
+  --scrim-foreground: var(--brand-foreground);
+
+  /*
+   * Relational application layer. These describe how colours work together in
+   * a UI: canvas → component surface → interaction state → boundary/focus.
+   * Brand roles above remain for identity; ordinary component chrome uses this
+   * layer so every state has a named, testable relationship.
+   */
+  --surface-canvas: #f5f5f4;
+  --surface-subtle: var(--palette-surface-muted);
+  --surface-raised: #ffffff;
+  --surface-hover: var(--palette-sand);
+  --surface-active: var(--palette-bordeaux-soft);
+  --surface-selected: var(--palette-tangerine-soft);
+  --surface-disabled: var(--palette-neutral-3);
+
+  --foreground: var(--palette-night-sky);
+  --foreground-selected: var(--action);
+  --foreground-secondary: var(--palette-neutral-1);
+  --foreground-tertiary: #6e6e86;
+  --foreground-disabled: var(--palette-neutral-2);
+
+  /* The deeper Tangerine derivative keeps white control text above 4.5:1. */
+  --action: var(--palette-tangerine-deep);
+  --action-hover: var(--palette-tangerine-deeper);
+  --action-active: var(--palette-tangerine-deepest);
+  --action-foreground: #ffffff;
+  /*
+   * The action colour as text and icons on a neutral surface, one per state. In light they are
+   * the fills themselves; in dark they are lighter, because the brand Tangerine that fills a
+   * dark-theme button is too dim as small text on a card.
+   */
+  --action-ink: var(--action);
+  --action-ink-hover: var(--action-hover);
+  --action-ink-active: var(--action-active);
+
+  /* Component boundaries have explicit default, hover and selected states. */
+  --border: var(--palette-neutral-border);
+  --border-hover: var(--palette-neutral-border-hover);
+  --border-active: var(--action);
+  --focus-ring: var(--action);
+  /* Guide lines remain visible against both raised and subtle surfaces. */
+  --grid-guide: var(--foreground-tertiary);
+
+  /* shadcn-compatible aliases. */
+  --background: var(--surface-canvas);
+
+  --card: var(--surface-raised);
+  --card-foreground: var(--palette-night-sky);
+  --popover: var(--surface-raised);
+  --popover-foreground: var(--palette-night-sky);
+
+  --primary: var(--action);
+  --primary-foreground: var(--action-foreground);
+  --secondary: var(--palette-bordeaux-soft);
+  --secondary-foreground: var(--palette-bordeaux);
+  --muted: var(--surface-subtle);
+  --muted-foreground: var(--foreground-secondary);
+  --interaction-neutral: var(--surface-hover);
+  --accent: var(--surface-hover);
+  --accent-foreground: var(--foreground);
+
+  /* Status actions: one foreground remains readable through every state. */
+  --destructive: var(--palette-danger-strong);
+  --destructive-hover: #991b1b;
+  --destructive-active: #7f1d1d;
+  --destructive-foreground: #ffffff;
+  --destructive-strong: var(--palette-danger-strong);
+  --destructive-surface: #fef2f2;
+  --destructive-border: var(--destructive-strong);
+  --success: var(--palette-success-strong);
+  --success-hover: #166534;
+  --success-active: #14532d;
+  --success-foreground: #ffffff;
+  --success-strong: var(--palette-success-strong);
+  --success-surface: #f0fdf4;
+  --success-border: var(--success-strong);
+
+  /* Promotional emphasis has its own states, independent of the brand canvas. */
+  --promo: var(--palette-sand);
+  --promo-hover: #ded9cd;
+  --promo-active: #cdc5b6;
+  --promo-foreground: var(--palette-bordeaux);
+  --promo-border: #947780;
+
+  --link: var(--palette-ocean);
+  --input: var(--border);
+  --ring: var(--focus-ring);
+
+  --sidebar: #ffffff;
+  --sidebar-foreground: var(--palette-night-sky);
+  --sidebar-primary: var(--action);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--surface-selected);
+  --sidebar-accent-foreground: var(--foreground-selected);
+  --sidebar-border: var(--palette-neutral-3);
+  --sidebar-ring: var(--action);
+
+  --chart-1: var(--palette-bordeaux);
+  --chart-2: var(--palette-tangerine-deep);
+  --chart-3: var(--palette-ocean);
+  --chart-4: var(--palette-sky);
+  --chart-5: var(--palette-neutral-1);
+
+  /* Font families remain runtime tokens so utilities and custom CSS share them. */
+  --font-family-display: "Fraunces", ui-serif, Georgia, "Times New Roman", serif;
+  --font-family-body:
+    var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-family-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --icon-stroke-width: 2.25;
+  --radius: 0.625rem;
+  --motion-feedback-duration: 150ms;
+  --motion-feedback-easing: cubic-bezier(0, 0, 0.2, 1);
+
+  --shadow-color: 0 0 0;
+  --elevation-1:
+    0 0 0 0.5px rgb(var(--shadow-color) / 0.03),
+    0 1px 2px rgb(var(--shadow-color) / 0.04);
+  --elevation-2:
+    0 0 0 0.5px rgb(var(--shadow-color) / 0.03),
+    0 1px 3px rgb(var(--shadow-color) / 0.05);
+  --elevation-4:
+    0 0 0 0.5px rgb(var(--shadow-color) / 0.03),
+    0 2px 6px rgb(var(--shadow-color) / 0.04);
+  --elevation-8:
+    0 0 0 0.5px rgb(var(--shadow-color) / 0.04),
+    0 4px 14px rgb(var(--shadow-color) / 0.07);
+  --elevation-16:
+    0 0 0 0.5px rgb(var(--shadow-color) / 0.04),
+    0 8px 24px rgb(var(--shadow-color) / 0.08);
+  --elevation-24:
+    0 0 0 0.5px rgb(var(--shadow-color) / 0.05),
+    0 4px 12px rgb(var(--shadow-color) / 0.05),
+    0 16px 40px rgb(var(--shadow-color) / 0.09);
+  --elevation-card: 2px 4px 12px rgb(var(--shadow-color) / 0.08);
+  --elevation-card-hover: 0 2px 8px rgb(var(--shadow-color) / 0.08);
+}
+
+.dark {
+  /*
+   * Brand identity. Bordeaux has no contrast against the dark canvas, so Sky stands in for it
+   * everywhere in this theme: as a surface (under Night Sky ink), as ink, and in the washes.
+   */
+  --brand: var(--palette-sky);
+  --brand-foreground: var(--palette-night-sky);
+  --brand-ink: var(--palette-sky);
+  --brand-subtle: color-mix(
+    in srgb,
+    var(--palette-sky) 16%,
+    var(--surface-raised)
+  );
+  /* Stays light: it is the mat behind partner logos, which are drawn for a light ground. */
+  --brand-surface: var(--palette-sand);
+  --brand-surface-foreground: var(--palette-night-sky);
+
+  /* Supporting surfaces. The informational fill follows the brand to Sky. */
+  --info: var(--palette-sky);
+  --info-hover: color-mix(in srgb, var(--palette-sky) 88%, #ffffff);
+  --info-active: color-mix(in srgb, var(--palette-sky) 76%, #ffffff);
+  --info-surface: var(--palette-sky);
+  --info-surface-hover: color-mix(in srgb, var(--palette-sky) 88%, #ffffff);
+  --info-foreground: var(--palette-night-sky);
+  /* Dark tag fills stay dark in both themes so the white ink keeps its contrast. */
+  --chip-foreground: #ffffff;
+  --chip-success: var(--palette-success-strong);
+  --chip-success-hover: #166534;
+  --chip-success-active: #14532d;
+  --chip-urgent: var(--palette-danger-strong);
+  --chip-urgent-hover: #991b1b;
+  --chip-urgent-active: #7f1d1d;
+  /* A raised Night Sky panel with a hairline's worth of lift over the canvas. */
+  --inverse: var(--palette-night-sky);
+  --inverse-foreground: var(--palette-sand);
+  --overlay: color-mix(in srgb, #0b1220 75%, transparent);
+  --overlay-foreground: var(--palette-sand);
+  /* Over a photo the tint stays dark, so light ink reads whatever the image. */
+  --scrim: color-mix(in srgb, var(--palette-night-sky) 85%, transparent);
+  --scrim-foreground: var(--palette-sand);
+  --grid-guide: var(--foreground-tertiary);
+
+  --surface-canvas: #1a1f2b;
+  --surface-subtle: #222836;
+  --surface-raised: #222836;
+  --surface-hover: #2e3546;
+  --surface-active: #3a4256;
+  /* The orange wash is shared by open/selected controls and sidebar items. */
+  --surface-selected: color-mix(
+    in srgb,
+    var(--action-hover) 10%,
+    var(--surface-raised)
+  );
+  --surface-disabled: #2e3546;
+
+  --foreground: #f5f5f4;
+  --foreground-selected: var(--action-ink);
+  --foreground-secondary: #9898ab;
+  --foreground-tertiary: #a3a3b7;
+  --foreground-disabled: #626b81;
+
+  /*
+   * Brand Tangerine. As a fill it clears 4.5:1 with the dark action
+   * foreground (4.93:1), and as a border or focus ring 3:1 on every dark surface. As small text
+   * it clears 4.5:1 on the canvas but not on a card (4.41:1), so text and icons take the lighter
+   * `action-ink` roles below, each of which clears 4.5:1 on the surface its state sits on.
+   */
+  --action: var(--palette-tangerine);
+  --action-hover: #f47a42;
+  /* Brighter, not deeper: a deeper pressed fill would fall under 3:1 as a border on the pressed surface. */
+  --action-active: #f26a26;
+  --action-ink: #f47a42;
+  --action-ink-hover: #f68d5c;
+  --action-ink-active: #f8a078;
+  --action-foreground: #1a1f2b;
+
+  --border: #76768b;
+  --border-hover: var(--palette-neutral-2);
+  --border-active: var(--action);
+  --focus-ring: var(--action);
+
+  --background: var(--surface-canvas);
+
+  --card: var(--surface-raised);
+  --card-foreground: #ffffff;
+  --popover: var(--surface-raised);
+  --popover-foreground: #f5f5f4;
+
+  --primary: var(--action);
+  --primary-foreground: var(--action-foreground);
+  --secondary: var(--surface-active);
+  --secondary-foreground: #f5f5f4;
+  --muted: var(--surface-subtle);
+  --muted-foreground: var(--foreground-tertiary);
+  --interaction-neutral: var(--surface-hover);
+  --accent: var(--surface-hover);
+  --accent-foreground: var(--foreground);
+
+  --destructive: #f87171;
+  --destructive-hover: #fca5a5;
+  --destructive-active: var(--palette-danger);
+  --destructive-foreground: #0b1220;
+  --destructive-strong: #f87171;
+  --destructive-surface: #3d2026;
+  --destructive-border: var(--destructive-strong);
+  --success: var(--palette-success);
+  --success-hover: #4ade80;
+  --success-active: #16a34a;
+  --success-foreground: #0b1220;
+  --success-strong: #4ade80;
+  --success-surface: #173427;
+  --success-border: var(--success-strong);
+
+  --promo: color-mix(in srgb, var(--palette-sky) 18%, var(--surface-raised));
+  --promo-hover: color-mix(
+    in srgb,
+    var(--palette-sky) 26%,
+    var(--surface-raised)
+  );
+  --promo-active: color-mix(
+    in srgb,
+    var(--palette-sky) 34%,
+    var(--surface-raised)
+  );
+  --promo-foreground: #dcebf9;
+  --promo-border: var(--palette-sky);
+
+  /* Lighter Ocean so link text still clears 4.5:1 on a raised card. */
+  --link: var(--palette-ocean-bright);
+  --input: var(--border);
+  --ring: var(--focus-ring);
+
+  --sidebar: #222836;
+  --sidebar-foreground: #f5f5f4;
+  --sidebar-primary: var(--action);
+  --sidebar-primary-foreground: #1a1f2b;
+  --sidebar-accent: var(--surface-selected);
+  --sidebar-accent-foreground: var(--foreground-selected);
+  --sidebar-border: oklch(1 0 0 / 12%);
+  --sidebar-ring: var(--action);
+
+  --chart-1: var(--palette-sky);
+  --chart-2: var(--palette-tangerine);
+  --chart-3: #6f8fd6;
+  --chart-4: var(--palette-sand);
+  --chart-5: #9898ab;
+}
+
+/*
+ * Component-facing API. Names describe purpose, not an underlying color or
+ * font choice. `inline` keeps runtime theme overrides working as expected.
+ */
+@theme inline {
+  --font-body: var(--font-family-body);
+  --font-display: var(--font-family-display);
+
+  /* Compatibility aliases for framework and third-party styles. */
+  --font-sans: var(--font-family-body);
+  --font-serif: var(--font-family-display);
+
+  /* Each role is one size, leading, tracking and weight recipe. Families are applied below. */
+  --text-heading-48: 3rem;
+  --text-heading-48--line-height: 3.25rem;
+  --text-heading-48--letter-spacing: -0.04em;
+  --text-heading-48--font-weight: 400;
+  --text-heading-40: 2.5rem;
+  --text-heading-40--line-height: 2.75rem;
+  --text-heading-40--letter-spacing: -0.035em;
+  --text-heading-40--font-weight: 400;
+  --text-heading-32: 2rem;
+  --text-heading-32--line-height: 2.25rem;
+  --text-heading-32--letter-spacing: -0.03em;
+  --text-heading-32--font-weight: 400;
+  --text-heading-24: 1.5rem;
+  --text-heading-24--line-height: 2rem;
+  --text-heading-24--letter-spacing: -0.02em;
+  --text-heading-24--font-weight: 400;
+  --text-heading-20: 1.25rem;
+  --text-heading-20--line-height: 1.75rem;
+  --text-heading-20--letter-spacing: -0.015em;
+  --text-heading-20--font-weight: 400;
+  --text-button-16: 1rem;
+  --text-button-16--line-height: 1.5rem;
+  --text-button-16--letter-spacing: 0;
+  --text-button-16--font-weight: 600;
+  --text-button-14: 0.875rem;
+  --text-button-14--line-height: 1.25rem;
+  --text-button-14--letter-spacing: 0;
+  --text-button-14--font-weight: 600;
+  --text-label-16: 1rem;
+  --text-label-16--line-height: 1.5rem;
+  --text-label-16--letter-spacing: 0;
+  --text-label-16--font-weight: 500;
+  --text-label-14: 0.875rem;
+  --text-label-14--line-height: 1.25rem;
+  --text-label-14--letter-spacing: 0;
+  --text-label-14--font-weight: 500;
+  --text-label-12: 0.75rem;
+  --text-label-12--line-height: 1rem;
+  --text-label-12--letter-spacing: 0.01em;
+  --text-label-12--font-weight: 600;
+  --text-label-12-mono: 0.75rem;
+  --text-label-12-mono--line-height: 1rem;
+  --text-label-12-mono--letter-spacing: 0.01em;
+  --text-label-12-mono--font-weight: 600;
+  --text-copy-18: 1.125rem;
+  --text-copy-18--line-height: 1.75rem;
+  --text-copy-18--letter-spacing: 0;
+  --text-copy-18--font-weight: 400;
+  --text-copy-16: 1rem;
+  --text-copy-16--line-height: 1.5rem;
+  --text-copy-16--letter-spacing: 0;
+  --text-copy-16--font-weight: 400;
+  --text-copy-14: 0.875rem;
+  --text-copy-14--line-height: 1.375rem;
+  --text-copy-14--letter-spacing: 0;
+  --text-copy-14--font-weight: 400;
+  --text-copy-12: 0.75rem;
+  --text-copy-12--line-height: 1rem;
+  --text-copy-12--letter-spacing: 0;
+  --text-copy-12--font-weight: 400;
+
+  --default-transition-duration: var(--motion-feedback-duration);
+  --default-transition-timing-function: var(--motion-feedback-easing);
+
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-subtle: var(--brand-subtle);
+  --color-brand-surface: var(--brand-surface);
+  --color-brand-surface-foreground: var(--brand-surface-foreground);
+  --color-info: var(--info);
+  --color-info-hover: var(--info-hover);
+  --color-info-active: var(--info-active);
+  --color-info-surface: var(--info-surface);
+  --color-info-surface-hover: var(--info-surface-hover);
+  --color-info-foreground: var(--info-foreground);
+  --color-chip-foreground: var(--chip-foreground);
+  --color-chip-success: var(--chip-success);
+  --color-chip-success-hover: var(--chip-success-hover);
+  --color-chip-success-active: var(--chip-success-active);
+  --color-chip-urgent: var(--chip-urgent);
+  --color-chip-urgent-hover: var(--chip-urgent-hover);
+  --color-chip-urgent-active: var(--chip-urgent-active);
+  --color-inverse: var(--inverse);
+  --color-inverse-foreground: var(--inverse-foreground);
+  --color-overlay: var(--overlay);
+  --color-overlay-foreground: var(--overlay-foreground);
+  --color-scrim: var(--scrim);
+  --color-scrim-foreground: var(--scrim-foreground);
+
+  --color-surface-canvas: var(--surface-canvas);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-active: var(--surface-active);
+  --color-surface-selected: var(--surface-selected);
+  --color-surface-disabled: var(--surface-disabled);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-foreground-selected: var(--foreground-selected);
+  --color-foreground-secondary: var(--foreground-secondary);
+  --color-foreground-tertiary: var(--foreground-tertiary);
+  --color-foreground-disabled: var(--foreground-disabled);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-interaction-neutral: var(--interaction-neutral);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-hover: var(--destructive-hover);
+  --color-destructive-active: var(--destructive-active);
+  --color-destructive-surface: var(--destructive-surface);
+  --color-destructive-border: var(--destructive-border);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-strong: var(--destructive-strong);
+  --color-success: var(--success);
+  --color-success-hover: var(--success-hover);
+  --color-success-active: var(--success-active);
+  --color-success-surface: var(--success-surface);
+  --color-success-border: var(--success-border);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-strong: var(--success-strong);
+  --color-promo: var(--promo);
+  --color-promo-hover: var(--promo-hover);
+  --color-promo-active: var(--promo-active);
+  --color-promo-foreground: var(--promo-foreground);
+  --color-promo-border: var(--promo-border);
+  --color-link: var(--link);
+  --color-border: var(--border);
+  --color-border-hover: var(--border-hover);
+  --color-border-active: var(--border-active);
+  --color-grid-guide: var(--grid-guide);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --color-action-active: var(--action-active);
+  --color-action-foreground: var(--action-foreground);
+  --color-action-ink: var(--action-ink);
+  --color-action-ink-hover: var(--action-ink-hover);
+  --color-action-ink-active: var(--action-ink-active);
+  --color-focus-ring: var(--focus-ring);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --spacing-grid: 1.125rem;
+  --spacing-heading: 0.5rem;
+  --spacing-section: 1.5rem;
+  --spacing-card: 1.5rem;
+  --spacing-card-compact: 1.25rem;
+  --spacing-card-snug: 1rem;
+
+  /* Responsive layout roles. Keep page edges and readable measure consistent across routes. */
+  --spacing-page-inline: clamp(1rem, 3vw, 2rem);
+  --spacing-page-block: clamp(1.5rem, 3vw, 2rem);
+  /* Top padding on route shells; same scale as `--spacing-page-block`. */
+  --spacing-page-block-start: clamp(1.5rem, 3vw, 2rem);
+  --container-reading: 42rem;
+  --container-content: 72rem;
+  --container-wide: 90rem;
+  /* Longest line of text inside a card or banner, whatever the card's width. */
+  --container-card-measure: 72ch;
+
+  /* Product identity sizes. Clear space remains layout-owned and scales with the lockup. */
+  --spacing-logo-wordmark-min: 9rem;
+  --spacing-logo-wordmark: 11.25rem;
+  --spacing-logo-mark: 1.75rem;
+  --spacing-logo-monogram: 2rem;
+
+  --shadow-xs: var(--elevation-1);
+  --shadow-sm: var(--elevation-2);
+  --shadow-md: var(--elevation-4);
+  --shadow-lg: var(--elevation-8);
+  --shadow-xl: var(--elevation-16);
+  --shadow-2xl: var(--elevation-24);
+  --shadow-card: var(--elevation-card);
+  --shadow-card-hover: var(--elevation-card-hover);
+}
+
+/*
+ * Tailwind `text-*` theme keys do not emit font-family. Attach a family to each
+ * retained role so the utility remains complete on any element.
+ */
+@layer utilities {
+  .text-heading-48,
+  .text-heading-40,
+  .text-heading-32,
+  .text-heading-24,
+  .text-heading-20 {
+    font-family: var(--font-family-display);
+  }
+
+  .text-button-16,
+  .text-button-14,
+  .text-label-16,
+  .text-label-14,
+  .text-label-12,
+  .text-copy-18,
+  .text-copy-16,
+  .text-copy-14 {
+    font-family: var(--font-family-body);
+  }
+
+  .text-label-12-mono {
+    font-family: var(--font-family-mono);
+  }
+}
+
+/*
+ * Scrim gradients for text laid over a photo: full `scrim` where the text sits, fading to clear
+ * across the image. `scrim-bottom` is for text at the bottom edge (featured cards), `scrim-top`
+ * for text at the top (the Partner of the Month card). Ink on either is `scrim-foreground`.
+ */
+@layer utilities {
+  .scrim-bottom {
+    background-image: linear-gradient(
+      to top,
+      var(--scrim),
+      color-mix(in oklab, var(--scrim) 88%, transparent) 50%,
+      color-mix(in oklab, var(--scrim) 12%, transparent)
+    );
+  }
+
+  .scrim-top {
+    background-image: linear-gradient(
+      to bottom,
+      var(--scrim),
+      color-mix(in oklab, var(--scrim) 35%, transparent) 50%,
+      transparent
+    );
+  }
+}

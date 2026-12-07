@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-label="Placeholder illustration">
+  <!-- A drawn placeholder for stories. Not a photograph. -->
+  <rect width="600" height="450" fill="none"/>
+  <ellipse cx="300" cy="380" rx="200" ry="22" fill="#edebe4"/>
+  <rect x="200" y="170" width="200" height="150" rx="16" fill="#e8dfe2"/>
+  <rect x="230" y="200" width="140" height="14" rx="7" fill="#542638"/>
+  <rect x="230" y="232" width="100" height="14" rx="7" fill="#542638" opacity="0.5"/>
+  <circle cx="420" cy="150" r="28" fill="#e8763a"/>
+</svg>

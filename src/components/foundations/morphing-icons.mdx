@@ -1,0 +1,109 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+import {
+  HoverMorphFigure,
+  MorphPairsFigure,
+  SaveMorphFigure,
+  StateMorphFigure,
+} from './icon-figures'
+
+<Meta title="Foundations/Icons/Morphing icons" />
+
+# Morphing icons
+
+Some icons change shape. The stroke itself travels from one icon to the next, with a short
+spring, in place of a fade or a rotation. The portal uses this sparingly, and always to say
+something: what an action will do, that it worked, or what state a control is in.
+
+The motion comes from the [Morphicons](https://www.npmjs.com/package/morphicons) library, fed
+with the same Lucide icon data as every other icon. The examples on this page are the real
+components: hover, focus and press them.
+
+## The pairs in use
+
+<MorphPairsFigure />
+
+## Three reasons an icon morphs
+
+### 1. To preview an action
+
+On a button that starts a task, the icon changes while the pointer or the keyboard focus is on
+the button. The second icon is a small preview of the result: the pencil on **Edit profile**
+becomes a person being edited, and the message on **Create update** gains a plus.
+
+<HoverMorphFigure />
+
+Used on the edit buttons of the profile, agency and partner profile pages, and on **Create
+update** on the partner profile.
+
+```tsx
+import { Button } from '@/components/ui/button'
+import { MorphButtonIcon } from '@/components/ui/morph-button-icon'
+import { Pencil, UserPen } from '@/lib/icons/lucide-icon-data'
+```
+
+```tsx
+<Button variant="secondary">
+  <MorphButtonIcon icon={Pencil} activeIcon={UserPen} />
+  Edit profile
+</Button>
+```
+
+`MorphButtonIcon` reads hover and focus from the `Button` it sits in, so the call site keeps no
+state. It works the same when the button is a link (`asChild`), and it stays still on a disabled
+button.
+
+### 2. To confirm a result
+
+When a form saves, the disk on the **Save** button becomes a tick. The change is the
+confirmation: the member sees the button they pressed answer them.
+
+<SaveMorphFigure />
+
+Used by `FormActionBar`, so every form built on `EntityForm` has it.
+
+```tsx
+<MorphStateIcon icon={isSaveSuccessful ? Check : Save} />
+```
+
+### 3. To follow a state
+
+Where an icon reports a state, it morphs when the state changes. An expander's chevron flattens
+to a dash while it is open, and a sortable column's arrows become the arrow of the current
+direction.
+
+<StateMorphFigure />
+
+Used by `Accordion`, `Select`, `Combobox`, the filters of `SearchFilterBar`, the groups of the
+sidebar and of `DataTable`, and the sortable headers of `DataTable`.
+
+```tsx
+<MorphExpandIcon expanded={open} />
+```
+
+## Choosing a pair
+
+- **The two shapes must differ.** Chevron-down and chevron-up are the same shape turned over, so
+  a morph between them is only a rotation. That is why an expander goes from a chevron to a
+  dash.
+- **The second icon must mean something.** It previews the result, confirms it, or names the new
+  state. If it does none of these, the icon should stay still.
+- **Both icons come from Lucide.** A morph is between two icons of the same family, at the same
+  size.
+
+## Rules
+
+- **Only on a button that carries an action, or a control that has a state.** Never on a
+  decorative icon, a list of links, or text.
+- **One morphing icon per control.**
+- **The label does the work.** The morph is a small extra; the button must be clear with the
+  icon standing still. Morphing icons are hidden from screen readers.
+- **Reduced motion is respected.** When a member's device asks for less motion, the icon changes
+  to its second shape without the travel.
+- **Icon data, not icon components.** A morphing icon takes icon data from
+  `@/lib/icons/lucide-icon-data`, the one file that imports the plain `lucide` package. Add an
+  icon there when a new pair needs it.
+
+The components have their own pages:
+[MorphButtonIcon](?path=/docs/action-morphbuttonicon--docs) and
+[MorphExpandIcon](?path=/docs/action-morphexpandicon--docs).

@@ -1,0 +1,129 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+@import '../../tokens/theme.css';
+@plugin '@tailwindcss/typography';
+
+@custom-variant dark (&:is(.dark *));
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--brand) 24%, var(--border-hover)) var(--background);
+  }
+
+  body {
+    @apply bg-background text-foreground text-copy-16;
+  }
+
+  strong {
+    font-weight: 600;
+  }
+
+  h1 {
+    @apply text-brand-ink text-heading-40 font-serif;
+  }
+
+  h2 {
+    @apply text-brand-ink mb-heading text-heading-32 font-serif;
+  }
+
+  h3 {
+    @apply text-brand-ink mb-heading text-heading-24 font-serif;
+  }
+
+  h4 {
+    @apply text-brand-ink text-heading-20 font-serif;
+  }
+
+  button:not(:disabled),
+  [role='button']:not(:disabled),
+  [role='tab']:not([aria-disabled='true']),
+  label[for],
+  summary {
+    cursor: pointer;
+  }
+
+  svg.lucide {
+    stroke-width: var(--icon-stroke-width);
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: color-mix(in oklab, var(--brand) 24%, var(--border-hover));
+    border-radius: 9999px;
+    transition: background-color var(--motion-feedback-duration) var(--motion-feedback-easing);
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in oklab, var(--brand) 40%, var(--border-hover));
+  }
+}
+
+@layer utilities {
+  .link-text {
+    @apply underline decoration-current underline-offset-4 transition-colors hover:decoration-transparent;
+  }
+
+  .link-hover-underline {
+    @apply underline decoration-transparent underline-offset-4 transition-colors hover:decoration-current;
+  }
+
+  /*
+   * Filled Tag: set `--tag-fill-base` once. Ink comes from contrast-color() when
+   * supported; hover/active darken the fill with color-mix so variants need no
+   * separate hover tokens. Fallback ink uses `--tag-ink` or white.
+   */
+  .tag-fill {
+    --tag-fill: var(--tag-fill-base);
+    background-color: var(--tag-fill);
+    color: var(--tag-ink, var(--chip-foreground));
+  }
+
+  @supports (color: contrast-color(red)) {
+    .tag-fill {
+      color: contrast-color(var(--tag-fill));
+    }
+  }
+
+  a.tag-fill:hover {
+    --tag-fill: color-mix(in oklab, var(--tag-fill-base) 88%, black);
+  }
+
+  a.tag-fill:active {
+    --tag-fill: color-mix(in oklab, var(--tag-fill-base) 76%, black);
+  }
+}
+
+/*
+ * Rich text (`prose`) takes the token roles, not the typography plugin's own grey palette, so
+ * authored copy follows the theme like everything else. Unlayered, so it wins over the plugin.
+ */
+.prose {
+  --tw-prose-body: var(--foreground);
+  --tw-prose-headings: var(--brand-ink);
+  --tw-prose-lead: var(--foreground-secondary);
+  --tw-prose-links: var(--link);
+  --tw-prose-bold: var(--foreground);
+  --tw-prose-counters: var(--foreground-secondary);
+  --tw-prose-bullets: var(--foreground-secondary);
+  --tw-prose-hr: var(--border-hover);
+  --tw-prose-quotes: var(--foreground);
+  --tw-prose-quote-borders: var(--border-hover);
+  --tw-prose-captions: var(--foreground-secondary);
+  --tw-prose-kbd: var(--foreground);
+  --tw-prose-code: var(--foreground);
+  --tw-prose-pre-code: var(--inverse-foreground);
+  --tw-prose-pre-bg: var(--inverse);
+  --tw-prose-th-borders: var(--border-hover);
+  --tw-prose-td-borders: var(--border);
+}

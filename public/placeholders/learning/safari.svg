@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Placeholder scene">
+  <!-- A drawn placeholder for stories. Not a photograph. -->
+  <rect width="1200" height="800" fill="#e9b872"/>
+  <circle cx="840" cy="330" r="110" fill="#e8763a"/>
+  <rect y="470" width="1200" height="330" fill="#c9a46a"/>
+  <path d="M0 640 C 300 560 520 600 760 650 S 1100 700 1200 660 V800 H0Z" fill="#8a6d3b"/>
+  <path d="M760 470 c0 -90 40 -120 120 -120 s120 30 120 120" fill="#5b4a2a"/>
+  <rect x="868" y="470" width="24" height="60" fill="#5b4a2a"/>
+</svg>
