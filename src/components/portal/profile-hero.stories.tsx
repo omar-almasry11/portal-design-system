@@ -15,7 +15,7 @@ const editAction = (
 )
 
 /**
- * The identity card at the top of every profile page: partner, agency and person. One
+ * The identity card at the top of every profile page: partner, agency and portal user. One
  * component, so a change here changes all of them.
  */
 const meta = {
@@ -26,9 +26,9 @@ const meta = {
     docs: {
       description: {
         component: `
-The identity card at the top of every profile page: a partner's (\`/partner-profile\`), an agency's (\`/agency\`) and a person's (\`/profile\`). It holds the banner, the logo or photo overlapping it, the name, tags, social links and actions.
+The identity card at the top of every profile page: a partner's (\`/partner-profile\`), an agency's (\`/agency\`) and a portal user's (\`/profile\`). It holds the banner, the logo or photo overlapping it, the name, tags, social links and actions.
 
-**Use it for** the top of a profile page. Pass \`banner\` and \`logo\` as elements, because the images come from different hosts per record type. \`imageShape="round"\` frames a person's photo. Pass \`verifiedLabel\` only when the server says the profile is complete.
+**Use it for** the top of a profile page. Pass \`banner\` and \`logo\` as elements, because the images come from different hosts per record type. \`imageShape="round"\` frames a person's photo. Pass \`verifiedLabel\` only when the API says the profile is complete.
 
 **Don't use it for** a record in a list: use a card such as \`PartnerCard\`.
 
@@ -68,8 +68,8 @@ export const PartnerOfTheMonth: Story = {
 }
 
 /**
- * A person: the photo in the round frame, the company as the tag, the title under the
- * name, and the verified badge once the server reports the profile complete.
+ * A portal user: the photo in the round frame, the company as the tag, the title under the
+ * name, and the verified badge once the API reports the profile complete.
  */
 export const Person: Story = {
   args: {

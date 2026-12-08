@@ -66,27 +66,27 @@ export const NavList: StoryObj = {
 }
 
 /**
- * A user who may open a few pages: only those links show, and Learning keeps only its allowed
- * child.
+ * A user who may open a few pages: only those links show, and Partner Programs keeps only its
+ * allowed child.
  */
 export const OnlyAllowedPages: Story = {
-  args: { pages: ['/home', '/directory', '/learning/courses', '/help'] },
+  args: { pages: ['/home', '/partners', '/partner-programs/cruise', '/help'] },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    await expect(canvas.getByRole('link', { name: 'Directory' })).toBeVisible()
+    await expect(canvas.getByRole('link', { name: 'Partners' })).toBeVisible()
     await expect(canvas.queryByRole('link', { name: 'Marketing' })).toBeNull()
-    await expect(canvas.queryByRole('link', { name: 'Getting started' })).toBeNull()
+    await expect(canvas.queryByRole('link', { name: 'Getting Started' })).toBeNull()
   },
 }
 
 /** A group opens on its own when the current page is one of its children. */
 export const OpenGroup: Story = {
   parameters: {
-    nextjs: { appDirectory: true, navigation: { pathname: '/learning/webinars' } },
+    nextjs: { appDirectory: true, navigation: { pathname: '/partner-programs/cruise' } },
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    await expect(canvas.getByRole('link', { name: 'Webinars' })).toHaveAttribute(
+    await expect(canvas.getByRole('link', { name: 'Cruise' })).toHaveAttribute(
       'aria-current',
       'page',
     )

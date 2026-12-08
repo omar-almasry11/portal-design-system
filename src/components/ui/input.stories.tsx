@@ -50,4 +50,4 @@ export const WithLabel: Story = {
 export const Invalid: Story = { args: { 'aria-invalid': true } }
 
 /** A disabled field keeps its value. */
-export const Disabled: Story = { args: { disabled: true, defaultValue: 'Northwind Travel' } }
+export const Disabled: Story = { args: { disabled: true, defaultValue: 'Ensemble Travel' } }

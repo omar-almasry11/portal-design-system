@@ -36,10 +36,10 @@ export const Default: Story = {
   render: () => (
     <HoverCard>
       <HoverCardTrigger href="#partner" className="text-link link-hover-underline">
-        Riverbend Cruises
+        AmaWaterways
       </HoverCardTrigger>
       <HoverCardContent className="text-copy-14">
-        River cruise line with 25+ ships across Europe, Asia, and Africa.
+        Award-winning river cruise line — 25+ ships across Europe, Asia, and Africa.
       </HoverCardContent>
     </HoverCard>
   ),

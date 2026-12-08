@@ -13,7 +13,7 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component: `The edit control for a single image on a record: the profile picture (\`shape="square"\`) and the banner. Selecting the image opens a panel to upload a file, paste a URL or remove the image. Upload and Remove save at once through one server endpoint; a pasted URL saves with the rest of the form.
+        component: `The edit control for a single image on a record: the profile picture (\`shape="square"\`) and the banner. Selecting the image opens a panel to upload a file, paste a URL or remove the image. Upload and Remove save at once through one the API endpoint; a pasted URL saves with the rest of the form.
 
 **Use it for** one image stored as a URL on a record.
 

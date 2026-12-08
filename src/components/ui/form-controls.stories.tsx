@@ -36,7 +36,7 @@ function FormControls() {
                 <Label htmlFor={`${id}-name`}>Agency name</Label>
                 <Input
                   id={`${id}-name`}
-                  defaultValue={disabled ? 'Northwind Travel' : undefined}
+                  defaultValue={disabled ? 'Ensemble Travel' : undefined}
                   placeholder="Enter agency name"
                   disabled={disabled}
                   aria-invalid={invalid}

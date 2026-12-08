@@ -1,5 +1,5 @@
 /*
- * Portal design tokens.
+ * Member Portal design tokens.
  *
  * This file is the shared CSS contract consumed by application stylesheets.
  * Palette values stay private; components use the semantic utilities exposed by
@@ -20,7 +20,7 @@
   --docs-negative: #b91c1c;
   --story-canvas: #ffffff;
 
-  /* Palette primitives. */
+  /* Brand-guide primitives — official names and values from the 2026 guidelines. */
   --palette-bordeaux: #542638;
   --palette-tangerine: #ef5e17;
   --palette-ocean: #20449c;
@@ -199,7 +199,7 @@
   --chart-5: var(--palette-neutral-1);
 
   /* Font families remain runtime tokens so utilities and custom CSS share them. */
-  --font-family-display: "Fraunces", ui-serif, Georgia, "Times New Roman", serif;
+  --font-family-display: "larken", "Fraunces", ui-serif, Georgia, "Times New Roman", serif;
   --font-family-body:
     var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-family-mono:

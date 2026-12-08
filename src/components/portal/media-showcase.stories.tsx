@@ -5,16 +5,16 @@ import { MediaShowcase } from './media-showcase'
 
 // Local stock photos, so the stories load nothing from another host.
 const localPhotos = [
-  '/placeholders/learning/safari.svg',
-  '/placeholders/learning/poolside.svg',
-  '/placeholders/learning/resort-pool.svg',
-  '/placeholders/learning/palm-sunset.svg',
-  '/placeholders/learning/cruise-at-sunset.svg',
-  '/placeholders/learning/family-beach.svg',
-  '/placeholders/learning/open-sea.svg',
-  '/placeholders/newsfeed/post-1.svg',
-  '/placeholders/newsfeed/post-2.svg',
-  '/placeholders/partners/featured.svg',
+  '/placeholders/learning/safari.jpg',
+  '/placeholders/learning/poolside.jpg',
+  '/placeholders/learning/resort-pool.jpg',
+  '/placeholders/learning/palm-sunset.jpg',
+  '/placeholders/learning/cruise-at-sunset.jpg',
+  '/placeholders/learning/family-beach.jpg',
+  '/placeholders/learning/open-sea.jpg',
+  '/placeholders/newsfeed/cruise-ambassador.jpg',
+  '/placeholders/newsfeed/granting-wishes.jpg',
+  '/placeholders/partners/partner-of-the-month.jpg',
 ]
 const localPhoto = (index: number) => localPhotos[index % localPhotos.length]!
 
@@ -43,7 +43,7 @@ A partner's photos and videos in one block. Photos show as a mosaic of at most f
       {
         id: 'video-1',
         title: 'Partner overview',
-        url: 'https://www.youtube.com/embed/aqz-KE-bpKQ',
+        url: 'https://www.youtube.com/embed/dwY7w0k3j2Y',
       },
     ],
     images: Array.from({ length: 3 }).map((_, index) => ({
@@ -65,7 +65,7 @@ export const LotsOfMedia: Story = {
       src: localPhoto(index),
       alt: `Partner destination ${index + 1}`,
     })),
-    videos: ['aqz-KE-bpKQ', 'jNQXAC9IVRw', 'jNQXAC9IVRw', 'M7lc1UVf-VE', 'aqz-KE-bpKQ'].map(
+    videos: ['dwY7w0k3j2Y', 'ScMzIvxBSi4', 'jNQXAC9IVRw', 'M7lc1UVf-VE', 'aqz-KE-bpKQ'].map(
       (id, index) => ({
         id: `video-${index}`,
         title: `Partner video ${index + 1}`,
@@ -80,9 +80,9 @@ export const VideosOnly: Story = { args: { images: [] } }
 /**
  * A URL we will not frame still reaches the member — as an ordinary outbound link.
  *
- * Partners store values like these: a YouTube *channel* rather than a video, or a link to
- * their own media library. Framing either would mount a third-party page inside an
- * authenticated portal.
+ * Both of these are real values from the migrated partner data: one partner stored
+ * their YouTube *channel* rather than a video, another a link to their own media library.
+ * Framing either would mount a third-party page inside an authenticated portal.
  */
 export const UnframeableUrlsDegradeToLinks: Story = {
   args: {
@@ -90,13 +90,13 @@ export const UnframeableUrlsDegradeToLinks: Story = {
     videos: [
       {
         id: 'channel',
-        title: 'Linden House London on YouTube',
-        url: 'https://www.youtube.com/@lindenhouselondon',
+        title: 'Sofitel London St James on YouTube',
+        url: 'https://www.youtube.com/@sofitelstjameslondon5902',
       },
       {
         id: 'library',
-        title: 'Casa Lumen media library',
-        url: 'https://media.example.com/clip/b1yCZA5uX',
+        title: 'Royal Mansour media library',
+        url: 'https://royal-mansour.keepeek.com/b1yCZA5uX',
       },
     ],
   },
@@ -123,12 +123,12 @@ export const EmbedSrcIsRebuilt: Story = {
   args: {
     images: [],
     videos: [
-      { id: 'yt', title: 'Partner overview', url: 'https://www.youtube.com/watch?v=aqz-KE-bpKQ' },
+      { id: 'yt', title: 'Partner overview', url: 'https://www.youtube.com/watch?v=dwY7w0k3j2Y' },
     ],
   },
   play: ({ canvasElement }) => {
     const frame = canvasElement.querySelector('iframe')
-    expect(frame).toHaveAttribute('src', 'https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ')
+    expect(frame).toHaveAttribute('src', 'https://www.youtube-nocookie.com/embed/dwY7w0k3j2Y')
     expect(frame?.getAttribute('sandbox')).toContain('allow-scripts')
     expect(frame?.getAttribute('allow')).toContain('clipboard-write')
   },

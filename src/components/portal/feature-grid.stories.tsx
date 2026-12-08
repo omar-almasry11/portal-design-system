@@ -2,10 +2,10 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { Handshake, MousePointerClick, Percent, Phone } from 'lucide-react'
 
 import { FeatureGrid, type Feature } from './feature-grid'
-import { Monogram } from './logo'
+import { EnsembleMonogram } from './logo'
 
 const features: Feature[] = [
-  { icon: Monogram, title: 'FREE for Members' },
+  { icon: EnsembleMonogram, title: 'FREE for Ensemble Members' },
   { icon: Percent, title: 'Up to 25% commission' },
   { icon: Handshake, title: 'Access to Preferred Partners' },
   { icon: MousePointerClick, title: 'Easy to learn, easy to use' },
@@ -21,7 +21,7 @@ const meta = {
       description: {
         component: `A grid of feature cards, each an outlined icon above a short title, with an optional solid call-to-action card at the end. It is a \`MasonryGrid\` of one, two or three columns by width.
 
-**Use it for** a short list of benefits or selling points, such as what a member gets with a booking tool, closed by one link to act on.
+**Use it for** a short list of benefits or selling points, such as what a member gets with ADX, closed by one link to act on.
 
 **Don't use it for** cards that link somewhere or carry media or a description; use \`CardGrid\` with \`ContentCard\` instead. A feature takes an icon and a title only.
 

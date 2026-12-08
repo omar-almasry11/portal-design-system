@@ -8,7 +8,7 @@ import { Toaster } from './sonner'
 /**
  * The one toast host (mounted once in the root layout) and the four kinds of toast. Toasts are
  * for confirming something that already happened ("Profile saved"); validation errors belong
- * on the field, not in a toast.
+ * on the field, not in a toast (STANDARDS.md § Error Handling).
  */
 function ToastDemo() {
   return (

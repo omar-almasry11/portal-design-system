@@ -64,7 +64,7 @@ export const Required: Story = {
   },
 }
 
-/** `disabled` fields render but cannot be edited, such as Company Name. */
+/** `disabled` fields render but cannot be edited — legacy Company Name. */
 export const Disabled: Story = {
   args: {
     field: { key: 'name', label: 'Company Name', control: 'text', section: 's', disabled: true },

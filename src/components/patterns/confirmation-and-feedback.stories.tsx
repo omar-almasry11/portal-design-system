@@ -91,7 +91,7 @@ function PartnerOffers({ offers: initialOffers }: { offers: Offer[] }) {
     <PageShell>
       <PageHeader
         title="Your offers"
-        description="The offers Palmera Resorts shares with member advisors."
+        description="The offers Palmera Resorts shares with Ensemble advisors."
       />
       <DataTable<Offer>
         columns={columns}

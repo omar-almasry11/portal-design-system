@@ -70,7 +70,7 @@ export const EditorialCards: Story = {
               <h3 className="text-heading-20 text-foreground mt-3">Events</h3>
             </CardHeader>
             <CardContent className="text-copy-14 text-foreground-secondary">
-              Learn alongside the community.
+              Learn alongside the Ensemble community.
             </CardContent>
           </Card>
         </BentoGridItem>

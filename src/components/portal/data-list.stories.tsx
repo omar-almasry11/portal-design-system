@@ -8,10 +8,10 @@ import type { FilterDef, SearchFilterState } from './search-filter-bar'
 type Partner = { id: string; name: string; tagline: string }
 
 const partners: Partner[] = [
-  { id: 'seabright', name: 'Seabright Harbour Hotel', tagline: 'Coastal stays with a view.' },
-  { id: 'riverbend', name: 'Riverbend Cruises', tagline: 'River journeys, slowly told.' },
-  { id: 'opaline', name: 'Opaline Cruises', tagline: 'Quiet luxury at sea.' },
-  { id: 'crossline', name: 'Crossline Rail', tagline: 'Cross the country by train.' },
+  { id: 'omni', name: 'Omni Fort Lauderdale Hotel', tagline: 'Designed for Coastal Indulgence.' },
+  { id: 'ama', name: 'AmaWaterways', tagline: 'Journeys That Move You.' },
+  { id: 'crystal', name: 'Crystal Cruises', tagline: 'Exceptional at Sea.' },
+  { id: 'amtrak', name: 'Amtrak', tagline: 'See more. Do more.' },
 ]
 
 const filterDefs: FilterDef[] = [
@@ -63,7 +63,7 @@ const meta = {
     docs: {
       description: {
         component: `
-The directory pattern: a \`SearchFilterBar\`, a responsive card grid and \`DataPagination\`, with loading, error, empty and success states. It is presentational: pass \`items\`, \`status\` and \`page\`; filtering, sorting and paging happen on the server, never here.
+The directory pattern: a \`SearchFilterBar\`, a responsive card grid and \`DataPagination\`, with loading, error, empty and success states. It is presentational: pass \`items\`, \`status\` and \`page\`; filtering, sorting and paging happen on the server (the API), never here.
 
 **Use it for** a searchable directory of cards. \`featured\` puts one card first in the grid, \`summary\` adds a line such as "Results 11" above it, and \`columns\` sets the most cards per row (3 by default).
 

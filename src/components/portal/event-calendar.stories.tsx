@@ -6,10 +6,10 @@ const now = new Date()
 const day = (d: number) => new Date(now.getFullYear(), now.getMonth(), d).toISOString().slice(0, 10)
 
 const events: CalendarEvent[] = [
-  { id: '1', title: 'Cruise Specialist Training', start: day(4), color: 'var(--action)' },
-  { id: '2', title: 'Booking Tool Webinar', start: day(9), color: 'var(--info)' },
-  { id: '3', title: 'Partner Summit', start: day(12), end: day(15), color: 'var(--primary)' },
-  { id: '4', title: 'Marketing kit drop', start: day(20), color: 'var(--inverse)' },
+  { id: '1', title: 'Cruise Ambassador Training', start: day(4), color: 'var(--action)' },
+  { id: '2', title: 'ADX Webinar', start: day(9), color: 'var(--info)' },
+  { id: '3', title: 'Ensemble Skyline', start: day(12), end: day(15), color: 'var(--primary)' },
+  { id: '4', title: 'Marketing Range drop', start: day(20), color: 'var(--inverse)' },
 ]
 
 const meta = {
@@ -20,7 +20,7 @@ const meta = {
     docs: {
       description: {
         component: `
-One calendar for every date-indexed page (events, training, marketing): a FullCalendar month or week grid with the portal's colour tokens applied. Events and their category \`color\` come from the server; this component only renders them.
+One calendar for every date-indexed page (events, training, marketing): a FullCalendar month or week grid with the portal's colour tokens applied. Events and their category \`color\` come from the API; this component only renders them.
 
 **Use it for** the \`/calendar\` page. Pass \`onEventClick\` to handle a click yourself: it receives the event's \`id\`, and the event's \`url\` is then not followed.
 

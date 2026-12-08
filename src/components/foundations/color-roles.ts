@@ -164,7 +164,7 @@ export const TOKEN_GROUPS: TokenGroup[] = [
   {
     title: 'Brand identity',
     description:
-      'Brand roles. Reach for these when something should read as the brand rather than as ordinary UI.',
+      'Ensemble brand roles. Reach for these when something should read as Ensemble rather than as ordinary UI.',
     tokens: [
       {
         name: 'brand',

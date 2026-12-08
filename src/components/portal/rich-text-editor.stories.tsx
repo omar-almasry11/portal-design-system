@@ -8,7 +8,7 @@ import { RichTextEditor } from './rich-text-editor'
  * The rich-text control of every edit form (selling points, About, payment details…). It offers
  * meaning, never looks: bold, italic, lists and links, plus two heading levels in the `full`
  * preset. Text pasted from Word, Google Docs or a web page keeps its words and structure and loses
- * its fonts, colours, sizes, images and scripts. It writes only the HTML the server's sanitiser keeps.
+ * its fonts, colours, sizes, images and scripts. It writes only the HTML the API's sanitiser keeps.
  */
 const meta = {
   title: 'Forms/RichTextEditor',
@@ -16,7 +16,7 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component: `The rich-text control of every edit form (selling points, About, payment details), built on Tiptap. It offers meaning, never looks: bold, italic, lists and links, plus two heading levels in the \`full\` preset. Pasted text keeps its words and structure and loses its fonts, colours, sizes, images and scripts. It writes only the HTML that the server's sanitiser keeps.
+        component: `The rich-text control of every edit form (selling points, About, payment details), built on Tiptap. It offers meaning, never looks: bold, italic, lists and links, plus two heading levels in the \`full\` preset. Pasted text keeps its words and structure and loses its fonts, colours, sizes, images and scripts. It writes only the HTML that the API's sanitiser keeps.
 
 **Use it for** text that needs emphasis, lists or links.
 
@@ -71,8 +71,8 @@ export const Full: Story = {
 }
 
 /** Old content loads as it is: `b` and `i` show as bold and italic and save as `strong` and `em`. */
-export const OlderMarkup: Story = {
-  args: { value: '<p><b>Bold</b> and <i>italic</i> from older content.</p>' },
+export const LegacyContent: Story = {
+  args: { value: '<p><b>Bold</b> and <i>italic</i> from the old portal.</p>' },
 }
 
 /** Formatting from the toolbar writes only allowlisted HTML. */
@@ -82,24 +82,22 @@ export const FormatsFromTheToolbar: Story = {
     const canvas = within(canvasElement)
     const editor = await canvas.findByRole('textbox', { name: 'Selling points' })
     await userEvent.click(editor)
-    // One word: a typed space can be dropped on a slow CI runner, and spacing is not what this
-    // story tests.
-    await userEvent.keyboard('Upgrade')
-    await waitFor(() => expect(args.onChange).toHaveBeenLastCalledWith('<p>Upgrade</p>'))
+    await userEvent.keyboard('Free upgrade')
+    await waitFor(() => expect(args.onChange).toHaveBeenLastCalledWith('<p>Free upgrade</p>'))
 
     // Select the text, then format it: a selection is what the toolbar acts on, whatever the
     // timing of focus moving from the button back to the editor.
     await userEvent.tripleClick(editor)
     await userEvent.click(canvas.getByRole('button', { name: 'Bold' }))
     await waitFor(() =>
-      expect(args.onChange).toHaveBeenLastCalledWith('<p><strong>Upgrade</strong></p>'),
+      expect(args.onChange).toHaveBeenLastCalledWith('<p><strong>Free upgrade</strong></p>'),
     )
     expect(canvas.getByRole('button', { name: 'Bold' })).toHaveAttribute('aria-pressed', 'true')
 
     await userEvent.click(canvas.getByRole('button', { name: 'Bulleted list' }))
     await waitFor(() =>
       expect(args.onChange).toHaveBeenLastCalledWith(
-        '<ul><li><p><strong>Upgrade</strong></p></li></ul>',
+        '<ul><li><p><strong>Free upgrade</strong></p></li></ul>',
       ),
     )
   },

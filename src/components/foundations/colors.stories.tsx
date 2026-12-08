@@ -314,8 +314,8 @@ function Palette() {
         title="Colour tokens"
         description={
           <>
-            Every role in <code className="font-mono">tokens/theme.css</code>, with the utility
-            class to use it. Values are read from the live CSS variable, so this page always
+            Every role in <code className="font-mono">tokens/theme.css</code>, with the
+            utility class to use it. Values are read from the live CSS variable, so this page always
             reflects the token file. Components should use these roles—never a raw hex or a{' '}
             <code className="font-mono">--palette-*</code> value.
           </>

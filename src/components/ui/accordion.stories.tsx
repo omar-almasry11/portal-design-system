@@ -39,8 +39,8 @@ export const Single: Story = {
       <AccordionItem value="item-1">
         <AccordionTrigger>Member benefits</AccordionTrigger>
         <AccordionContent className="text-muted-foreground">
-          Members get exclusive access to preferred rates, marketing programs, and partnerships
-          across the network.
+          Ensemble members get exclusive access to preferred rates, marketing programs, and
+          partnerships across the network.
         </AccordionContent>
       </AccordionItem>
       <AccordionItem value="item-2">

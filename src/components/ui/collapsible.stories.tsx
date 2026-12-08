@@ -14,7 +14,7 @@ const meta = {
 \`CollapsibleTrigger\` is unstyled and \`CollapsibleContent\` animates open and closed.
 
 **Use it for** a single expandable area: the groups in the sidebar menu (\`PortalSidebar\`), and the
-expandable sections of a content page.
+expandable sections on the Fastrack and Getting Started pages.
 
 **Don't use it for** a list of titled panels (use \`Accordion\`, which adds the heading, the chevron
 and arrow-key movement), or for content that opens over the page (use \`Dialog\`).

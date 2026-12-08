@@ -30,7 +30,7 @@ A stand-in logo for preview data: a monogram of up to two initials in a ring, wi
       </div>
     ),
   ],
-  args: { name: 'Seabright Harbour Hotel' },
+  args: { name: 'Omni Fort Lauderdale Hotel' },
 } satisfies Meta<typeof PlaceholderLogo>
 
 export default meta
@@ -43,13 +43,11 @@ export const Tones: Story = {
   decorators: [
     () => (
       <div className="grid grid-cols-2 gap-4">
-        {['Riverbend Cruises', 'Opaline Cruises', 'Kingsgate Hotel London', 'Crossline Rail'].map(
-          (name) => (
-            <div key={name} className="bg-brand-surface flex aspect-video w-60 p-6">
-              <PlaceholderLogo name={name} />
-            </div>
-          ),
-        )}
+        {['AmaWaterways', 'Crystal Cruises', 'St. Pancras London', 'Amtrak'].map((name) => (
+          <div key={name} className="bg-brand-surface flex aspect-video w-60 p-6">
+            <PlaceholderLogo name={name} />
+          </div>
+        ))}
       </div>
     ),
   ],
@@ -62,10 +60,10 @@ export const InContentCard: Story = {
       <div className="w-80">
         <ContentCard
           href="#"
-          title="Riverbend Cruises"
-          description="River journeys, slowly told."
+          title="AmaWaterways"
+          description="Journeys That Move You."
           mediaFit="contain"
-          media={<PlaceholderLogo name="Riverbend Cruises" />}
+          media={<PlaceholderLogo name="AmaWaterways" />}
         />
       </div>
     ),

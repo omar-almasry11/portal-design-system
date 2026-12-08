@@ -7,14 +7,14 @@ import { EmptyState } from './empty-state'
 import { CardGridSkeleton } from './card-grid-skeleton'
 
 const partners = [
-  { title: 'Seabright Harbour Hotel', desc: 'Coastal stays with a view.' },
-  { title: 'Riverbend Cruises', desc: 'River journeys, slowly told.' },
-  { title: 'Opaline Cruises', desc: 'Quiet luxury at sea.' },
-  { title: 'Kingsgate Hotel London', desc: 'A grand hotel by the station.' },
-  { title: 'Crossline Rail', desc: 'Cross the country by train.' },
-  { title: 'Granite Peak Rail', desc: 'Mountain views from every seat.' },
-  { title: 'Northlight Cruises', desc: 'Calm ships, long itineraries.' },
-  { title: 'Linden House Hotels', desc: 'Hospitality, done quietly.' },
+  { title: 'Omni Fort Lauderdale Hotel', desc: 'Designed for Coastal Indulgence.' },
+  { title: 'AmaWaterways', desc: 'Journeys That Move You.' },
+  { title: 'Crystal Cruises', desc: 'Exceptional at Sea.' },
+  { title: 'St. Pancras London', desc: 'Masterpiece by Design.' },
+  { title: 'Amtrak', desc: 'See more. Do more.' },
+  { title: 'Rocky Mountaineer', desc: 'All Aboard Adventure.' },
+  { title: 'Viking Cruises', desc: 'Exploring the World in Comfort.' },
+  { title: 'Four Seasons', desc: 'Luxury Hospitality.' },
 ]
 
 function PartnerCards({ featured = false }: { featured?: boolean }) {
@@ -24,8 +24,8 @@ function PartnerCards({ featured = false }: { featured?: boolean }) {
         <ContentCard
           featured
           className="sm:col-span-2 lg:col-span-1"
-          title="Vista Voyages Group — Partner of the Month"
-          mediaLabel="Vista & Jade"
+          title="Scenic Group — Partner of the Month"
+          mediaLabel="Scenic & Emerald"
           badge={<Tag variant="promo">Partner of the Month</Tag>}
         />
       )}

@@ -4,16 +4,16 @@ import { MediaGallery, type GalleryImage } from './media-gallery'
 
 // Local stock photos, so the stories load nothing from another host.
 const localPhotos = [
-  '/placeholders/learning/safari.svg',
-  '/placeholders/learning/poolside.svg',
-  '/placeholders/learning/resort-pool.svg',
-  '/placeholders/learning/palm-sunset.svg',
-  '/placeholders/learning/cruise-at-sunset.svg',
-  '/placeholders/learning/family-beach.svg',
-  '/placeholders/learning/open-sea.svg',
-  '/placeholders/newsfeed/post-1.svg',
-  '/placeholders/newsfeed/post-2.svg',
-  '/placeholders/partners/featured.svg',
+  '/placeholders/learning/safari.jpg',
+  '/placeholders/learning/poolside.jpg',
+  '/placeholders/learning/resort-pool.jpg',
+  '/placeholders/learning/palm-sunset.jpg',
+  '/placeholders/learning/cruise-at-sunset.jpg',
+  '/placeholders/learning/family-beach.jpg',
+  '/placeholders/learning/open-sea.jpg',
+  '/placeholders/newsfeed/cruise-ambassador.jpg',
+  '/placeholders/newsfeed/granting-wishes.jpg',
+  '/placeholders/partners/partner-of-the-month.jpg',
 ]
 const localPhoto = (index: number) => localPhotos[index % localPhotos.length]!
 

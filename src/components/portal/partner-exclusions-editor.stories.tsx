@@ -5,7 +5,7 @@ import { PartnerExclusionsEditor, type ExclusionChange } from './partner-exclusi
 
 /**
  * The partners an agency excludes from communications (the Partner communications card of
- * `/agency/edit`). Each change saves at once on the server, with a toast;
+ * `/agency/edit`). Each change saves at once through the API's exclusions module, with a toast;
  * a refusal is undone on screen and shown under the field. It is not part of the form's values.
  */
 const meta = {
@@ -28,14 +28,14 @@ const meta = {
   tags: ['autodocs'],
   args: {
     candidates: [
-      { id: '11111111-1111-4111-8111-111111111111', name: 'Opaline Cruises' },
+      { id: '11111111-1111-4111-8111-111111111111', name: 'Crystal Cruises' },
       { id: '22222222-2222-4222-8222-222222222222', name: 'Example Hotels' },
       { id: '33333333-3333-4333-8333-333333333333', name: 'Sample Tours' },
     ],
     initial: [{ id: '22222222-2222-4222-8222-222222222222', name: 'Example Hotels' }],
     labels: {
       label: 'Partners to exclude',
-      help: 'Only partners that send marketing communications through the network are listed. Remove a partner to receive its communications again.',
+      help: 'Only partners that send marketing communications through Ensemble are listed. Remove a partner to receive its communications again.',
       placeholder: 'Choose partners…',
       searchPlaceholder: 'Search partners',
       empty: 'No partners match.',
@@ -67,7 +67,7 @@ export const ExcludeAPartner: Story = {
     const canvas = within(canvasElement)
     await userEvent.click(canvas.getByRole('button', { name: /^Partners to exclude/ }))
     await userEvent.click(
-      await within(document.body).findByRole('option', { name: /Opaline Cruises/ }),
+      await within(document.body).findByRole('option', { name: /Crystal Cruises/ }),
     )
     await waitFor(() =>
       expect(args.onExclude).toHaveBeenCalledWith('11111111-1111-4111-8111-111111111111'),
@@ -75,7 +75,7 @@ export const ExcludeAPartner: Story = {
   },
 }
 
-/** When the server refuses, the chip comes back off and the reason shows under the field. */
+/** When the API refuses, the chip comes back off and the reason shows under the field. */
 export const Refused: Story = {
   args: {
     onExclude: fn(async (): Promise<ExclusionChange> => ({
@@ -87,7 +87,7 @@ export const Refused: Story = {
     const canvas = within(canvasElement)
     await userEvent.click(canvas.getByRole('button', { name: /^Partners to exclude/ }))
     await userEvent.click(
-      await within(document.body).findByRole('option', { name: /Opaline Cruises/ }),
+      await within(document.body).findByRole('option', { name: /Crystal Cruises/ }),
     )
     await expect(
       await canvas.findByText('Only an administrator of the agency changes its record.'),

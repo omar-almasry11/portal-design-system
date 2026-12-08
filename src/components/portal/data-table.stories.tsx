@@ -14,7 +14,7 @@ type User = {
 }
 
 const users: User[] = [
-  { id: '1', name: 'Amara Reyes', company: 'Voyage Co', role: 'Advisor', status: 'Active' },
+  { id: '1', name: 'Arleen Rios', company: 'Voyage Co', role: 'Advisor', status: 'Active' },
   { id: '2', name: 'Bianca Prasad', company: 'Trippa Travel', role: 'Owner', status: 'Active' },
   {
     id: '3',
@@ -71,9 +71,9 @@ const meta = {
     docs: {
       description: {
         component: `
-The table sibling of \`DataList\`: columns, sortable headers, four render states and the shared \`DataPagination\`. Sort and page changes are reported through callbacks; the server does the work.
+The table sibling of \`DataList\`: columns, sortable headers, four render states and the shared \`DataPagination\`. Sort and page changes are reported through callbacks; the API does the work.
 
-**Use it for** records compared across columns, such as a table of users. Pass \`groups\` in place of \`rows\` for groups that each open with a heading row that folds its rows away.
+**Use it for** records compared across columns,, as in the admin users table. Pass \`groups\` in place of \`rows\` for groups that each open with a heading row that folds its rows away.
 
 **Don't use it for** a directory of cards (use \`DataList\`) or one record's label and value pairs (use \`DescriptionList\`).
 
@@ -172,10 +172,10 @@ export const Grouped: StoryObj = {
     const canvas = within(canvasElement)
     const toggle = canvas.getByRole('button', { name: /Advisors/ })
     expect(toggle).toHaveAttribute('aria-expanded', 'true')
-    expect(canvas.getByText('Amara Reyes')).toBeVisible()
+    expect(canvas.getByText('Arleen Rios')).toBeVisible()
     await userEvent.click(toggle)
     expect(toggle).toHaveAttribute('aria-expanded', 'false')
-    expect(canvas.queryByText('Amara Reyes')).not.toBeVisible()
+    expect(canvas.queryByText('Arleen Rios')).not.toBeVisible()
     expect(canvas.getByText('Dana Whitfield')).toBeVisible()
   },
 }

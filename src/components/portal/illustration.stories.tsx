@@ -12,7 +12,7 @@ const meta = {
         component: `
 A brand line drawing tinted with the \`brand-ink\` role, not the colour saved in the file. The file is used as a mask over a \`bg-brand-ink\` box, so one drawing is Bordeaux in the light theme and Sky in the dark one.
 
-**Use it for** a single-colour drawing on a transparent ground from \`public/placeholders/illustrations/\`: the home greeting, the media of an \`EmptyState\`. Pass the file's own \`width\` and \`height\`, and size it with \`className\` (\`h-16 w-auto\`, \`w-24\`), because it has no size of its own.
+**Use it for** a single-colour drawing on a transparent ground from \`public/illustrations/\`: the home greeting, the media of an \`EmptyState\`. Pass the file's own \`width\` and \`height\`, and size it with \`className\` (\`h-16 w-auto\`, \`w-24\`), because it has no size of its own.
 
 **Don't use it for** photographs or full-colour artwork, which a mask flattens to one colour. Never place a line drawing with \`Image\`.
 
@@ -22,7 +22,7 @@ A brand line drawing tinted with the \`brand-ink\` role, not the colour saved in
     },
   },
   args: {
-    src: '/placeholders/illustrations/welcome.svg',
+    src: '/illustrations/welcome-back.png',
     width: 906,
     height: 1024,
     className: 'w-24',
@@ -45,7 +45,7 @@ export const Default: Story = {
     canvasElement.append(probe)
     // The colour is the role's, whatever the file was saved in.
     await expect(getComputedStyle(drawing).backgroundColor).toBe(getComputedStyle(probe).color)
-    await expect(getComputedStyle(drawing).maskImage).toContain('welcome.svg')
+    await expect(getComputedStyle(drawing).maskImage).toContain('welcome-back')
     probe.remove()
   },
 }
@@ -53,7 +53,7 @@ export const Default: Story = {
 /** Sized by height; the width follows the drawing's shape. */
 export const SizedByHeight: Story = {
   args: {
-    src: '/placeholders/illustrations/empty.svg',
+    src: '/illustrations/empty-updates-chair.png',
     width: 838,
     height: 921,
     className: 'h-16',

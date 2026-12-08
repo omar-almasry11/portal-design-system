@@ -531,7 +531,7 @@ export function BrandFigure({ theme = 'light' }: { theme?: 'light' | 'dark' }) {
               className="ds-tile"
               style={{ background: role(tile.surface), color: role(tile.ink) }}
             >
-              <span className="ds-tile-title">Portal</span>
+              <span className="ds-tile-title">Ensemble</span>
               <span>{tile.note}</span>
             </span>
             <code>

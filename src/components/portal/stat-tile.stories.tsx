@@ -24,7 +24,7 @@ A single metric in a card: a label, a value and an optional icon and hint. \`Sta
     },
   },
   tags: ['autodocs'],
-  args: { label: 'Reward Points', value: '2,450', hint: '+300 this month' },
+  args: { label: 'Genius Points', value: '2,450', hint: '+300 this month' },
 } satisfies Meta<typeof StatTile>
 
 export default meta
@@ -36,7 +36,7 @@ export const Row: StoryObj = {
   render: () => (
     <StatRow>
       <StatTile
-        label="Reward Points"
+        label="Genius Points"
         value="2,450"
         icon={<Award className="size-4" />}
         hint="+300 this month"

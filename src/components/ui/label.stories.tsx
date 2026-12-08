@@ -33,7 +33,7 @@ export const ForATextField: Story = {
   render: () => (
     <div className="w-72 space-y-2">
       <Label htmlFor="label-email">Email</Label>
-      <Input id="label-email" type="email" placeholder="name@example.com" />
+      <Input id="label-email" type="email" placeholder="name@agency.com" />
     </div>
   ),
 }

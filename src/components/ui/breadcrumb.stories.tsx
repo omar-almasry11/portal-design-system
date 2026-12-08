@@ -56,7 +56,7 @@ export const Default: Story = {
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
-          <BreadcrumbPage>Riverbend Cruises</BreadcrumbPage>
+          <BreadcrumbPage>AmaWaterways</BreadcrumbPage>
         </BreadcrumbItem>
       </BreadcrumbList>
     </Breadcrumb>

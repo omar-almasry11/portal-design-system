@@ -104,7 +104,7 @@ function AgencyRecord({ agency, actions }: { agency: Agency; actions?: ReactNode
         banner={
           agency.banner ? (
             <Image
-              src="/placeholders/illustrations/banner.svg"
+              src="/illustrations/profile-default-banner.webp"
               alt=""
               fill
               sizes="100vw"
@@ -235,7 +235,7 @@ const meta = {
     docs: {
       description: {
         component: `
-The layout of every page that shows one record: a person, an agency or a partner. The identity card comes first, then two columns of titled cards. Shown here as an agency's page.
+The layout of every page that shows one record: a portal user, an agency or a partner. The identity card comes first, then two columns of titled cards. Shown here as an agency's page.
 
 **Built from** \`PageShell\`, \`ProfileHero\`, \`ProfileLayout\`, \`SectionCard\`, \`DescriptionList\`, \`ContactLink\`, \`TagList\`, \`Button\`
 

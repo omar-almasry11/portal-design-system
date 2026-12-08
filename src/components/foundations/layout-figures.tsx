@@ -56,7 +56,7 @@ export function TypeFamiliesFigure() {
     <Figure label="The two type families">
       <div className="ds-type-families">
         <div className="ds-type-family">
-          <span className="ds-figure-label">Fraunces · structure</span>
+          <span className="ds-figure-label">Larken · structure</span>
           <p className="text-heading-32 text-foreground">Preferred partners</p>
           <p className="text-heading-20 text-foreground">Offers for this season</p>
         </div>

@@ -80,7 +80,7 @@ export const PicksADate: Story = {
   },
 }
 
-/** Clearing sets the empty string, which is saved as no date. */
+/** Clearing sets the empty string, which the payload adapter maps to SQL `NULL`. */
 export const Clears: Story = {
   render: function ClearsStory() {
     const [value, setValue] = useState('2026-09-14')
@@ -98,7 +98,7 @@ export const Clears: Story = {
   },
 }
 
-/** A value the server never wrote, such as an imported one, degrades to unset, not a crash. */
+/** A value the API never wrote — a legacy import — degrades to unset, not a crash. */
 export const UnparseableValue: Story = {
   args: { value: 'not-a-date', 'aria-label': 'Travel Start' },
   play: ({ canvasElement }) => {

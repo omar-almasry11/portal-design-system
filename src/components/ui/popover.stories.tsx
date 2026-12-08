@@ -54,9 +54,9 @@ export const Default: Story = {
   render: (args) => (
     <Popover {...args}>
       <PopoverTrigger asChild>
-        <Button variant="outline">Your account contact</Button>
+        <Button variant="outline">Your Ensemble contact</Button>
       </PopoverTrigger>
-      <PopoverContent aria-label="Your account contact">
+      <PopoverContent aria-label="Your Ensemble contact">
         <PopoverHeader>
           <PopoverTitle>Member Services</PopoverTitle>
           <PopoverDescription>
@@ -69,11 +69,11 @@ export const Default: Story = {
   ),
   play: async ({ canvas, canvasElement, userEvent }) => {
     const page = within(canvasElement.ownerDocument.body)
-    const trigger = canvas.getByRole('button', { name: 'Your account contact' })
+    const trigger = canvas.getByRole('button', { name: 'Your Ensemble contact' })
     await expect(trigger).toHaveAttribute('aria-expanded', 'false')
 
     await userEvent.click(trigger)
-    const panel = await page.findByRole('dialog', { name: 'Your account contact' })
+    const panel = await page.findByRole('dialog', { name: 'Your Ensemble contact' })
     await waitFor(() => expect(within(panel).getByText('Member Services')).toBeVisible())
     await expect(trigger).toHaveAttribute('aria-expanded', 'true')
 

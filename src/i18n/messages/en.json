@@ -4,7 +4,7 @@
     "mainNavigation": "Main",
     "utilityNavigation": "Help and updates",
     "themeToggle": "Switch between light and dark mode",
-    "logoHome": "Portal home"
+    "logoHome": "Member Portal home"
   },
   "Primitives": {
     "confirm": {
@@ -18,7 +18,7 @@
     },
     "routeError": {
       "title": "We couldn't load this page",
-      "description": "Something went wrong on our side. Try again. If it keeps happening, contact your representative.",
+      "description": "Something went wrong on our side. Try again. If it keeps happening, contact your Ensemble representative.",
       "retry": "Try again"
     },
     "toaster": {

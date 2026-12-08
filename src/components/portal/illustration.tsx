@@ -3,7 +3,7 @@ import { getImageProps } from 'next/image'
 import { cn } from '@/lib/utils'
 
 type IllustrationProps = {
-  /** A single-colour drawing on a transparent ground, under `public/placeholders/illustrations/`. */
+  /** A single-colour drawing on a transparent ground, under `public/illustrations/`. */
   src: string
   /** The file's own pixel size; sets the shape of the box. */
   width: number

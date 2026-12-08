@@ -14,7 +14,7 @@ const meta = {
 description, icon and action, in seven tones. With \`media\` the image stacks above the text in a
 narrow column and sits beside it once the banner is wide enough.
 
-**Use it for** the calls to action on the home page (a booking tool, marketing enrolment, a social tool), the
+**Use it for** the calls to action on the home page (ADX, marketing enrolment, Rallio), the
 partner feedback prompt on \`/partners\`, and page-level notices.
 
 **Don't use it for** a grid of call-to-action cards (use \`FeatureGrid\`), confirming something that
@@ -59,7 +59,7 @@ export const Primary: Story = {
 }
 export const Accent: Story = { args: { variant: 'accent' } }
 export const Info: Story = {
-  args: { variant: 'info', title: 'New newsletter issue out now.', action: undefined },
+  args: { variant: 'info', title: 'New Engage issue out now.', action: undefined },
 }
 export const Warning: Story = {
   args: {
@@ -84,39 +84,39 @@ export const ActionBelow: Story = {
 /** Among the cards of a content page (the home page's CTA banners). */
 export const Surface: Story = { args: { variant: 'surface' } }
 
-/** A dark promotional strip for a booking tool. */
+/** The legacy ADX banner. */
 export const Inverse: Story = {
   args: {
     variant: 'inverse',
     title: 'Book easier, faster and more profitably.',
     description: undefined,
-    action: <Button>Launch the booking tool</Button>,
+    action: <Button>Launch ADX now</Button>,
   },
 }
 
 /**
- * Edge-to-edge media after the text (a marketing enrolment banner). The media stacks
+ * Edge-to-edge media after the text (the legacy marketing-enroll banner). The media stacks
  * above the text until the banner's own width — not the viewport — has room for both.
  */
 export const WithMediaEnd: Story = {
   args: {
     variant: 'surface',
     title: 'Enroll in 2026 marketing for FREE.',
-    description: 'Learn more from our marketing team',
+    description: 'Learn more from our marketing team at Ensemble',
     action: undefined,
-    media: <MediaBox label="Marketing" />,
+    media: <MediaBox label="Range" />,
     mediaPosition: 'end',
   },
 }
 
-/** Media before the text with an outline button (a social media tool banner). */
+/** Media before the text with an outline button (the legacy Rallio banner). */
 export const WithMediaStart: Story = {
   args: {
     variant: 'surface',
     title: 'Social media made easy.',
     description: undefined,
     action: <Button variant="secondary">Try now</Button>,
-    media: <MediaBox label="Social media" />,
+    media: <MediaBox label="Rallio" />,
     mediaPosition: 'start',
   },
 }

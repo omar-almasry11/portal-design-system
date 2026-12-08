@@ -58,7 +58,7 @@ export const WithContent: Story = {
       </CardHeader>
       <CardContent>
         <p className="text-muted-foreground">
-          Turn your bookings into rewards with exclusive partner offers.
+          Turn your bookings into rewards with exclusive Ensemble partner offers.
         </p>
       </CardContent>
       <CardFooter>

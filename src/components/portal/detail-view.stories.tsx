@@ -22,15 +22,15 @@ const meta = {
 **Accessibility** The title is the page's \`h1\` inside a \`header\`. Breadcrumbs are a \`nav\` whose last item is marked \`aria-current="page"\`. Tabs are a \`nav\` of links named by \`tabsAriaLabel\`, the active one marked \`aria-current="page"\`; they are not an ARIA tablist.`,
       },
     },
-    nextjs: { appDirectory: true, navigation: { pathname: '/partner/riverbend' } },
+    nextjs: { appDirectory: true, navigation: { pathname: '/partner/ama' } },
   },
   tags: ['autodocs'],
   args: {
-    title: 'Riverbend Cruises',
+    title: 'AmaWaterways',
     eyebrow: 'Cruise',
     media: (
       <Avatar className="size-14 rounded-lg">
-        <AvatarFallback className="rounded-lg">RC</AvatarFallback>
+        <AvatarFallback className="rounded-lg">AW</AvatarFallback>
       </Avatar>
     ),
     meta: 'Preferred Partner · River Cruise · 25+ ships',
@@ -42,19 +42,19 @@ const meta = {
         <Button size="sm">Book now</Button>
       </>
     ),
-    breadcrumbs: [{ label: 'Partners', href: '/partners' }, { label: 'Riverbend Cruises' }],
+    breadcrumbs: [{ label: 'Partners', href: '/partners' }, { label: 'AmaWaterways' }],
     tabs: [
-      { label: 'Details', href: '/partner/riverbend' },
-      { label: 'Offers', href: '/partner/riverbend/offers' },
-      { label: 'Training', href: '/partner/riverbend/training' },
-      { label: 'Documents', href: '/partner/riverbend/documents' },
+      { label: 'Details', href: '/partner/ama' },
+      { label: 'Offers', href: '/partner/ama/offers' },
+      { label: 'Training', href: '/partner/ama/training' },
+      { label: 'Documents', href: '/partner/ama/documents' },
     ],
     children: (
       <Card>
         <CardContent>
           <p className="text-muted-foreground text-copy-14">
-            River journeys, slowly told. River cruises across Europe, Asia, Egypt, and Colombia —
-            the active tab’s content renders here.
+            Journeys That Move You. Award-winning river cruises across Europe, Asia, Egypt, and
+            Colombia — the active tab’s content renders here.
           </p>
           <div className="mt-3 flex gap-2">
             <Tag variant="secondary">River</Tag>
@@ -73,6 +73,6 @@ export const Default: Story = {}
 
 export const OnOffersTab: Story = {
   parameters: {
-    nextjs: { appDirectory: true, navigation: { pathname: '/partner/riverbend/offers' } },
+    nextjs: { appDirectory: true, navigation: { pathname: '/partner/ama/offers' } },
   },
 }

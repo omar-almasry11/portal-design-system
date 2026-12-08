@@ -35,8 +35,8 @@ const NO_PAGE: Record<string, string> = {
   // Parts of the app shell.
   SidebarNav: 'part of PortalSidebar, reused in a mobile header',
   PortalLogo: 'part of PortalSidebar; shown on Foundations › Logos',
-  Wordmark: 'placeholder logo; shown on Foundations › Logos',
-  Monogram: 'placeholder logo; shown on Foundations › Logos',
+  MemberPortalLogo: 'product wordmark; shown on Foundations › Logos',
+  EnsembleMonogram: 'brand monogram; shown on Foundations › Logos',
   // Drawn only through Badge's variants.
   PartnerOfTheMonthMark: 'drawn by Badge variant="partner-of-the-month"',
   StrategicPartnerMark: 'drawn by Badge variant="strategic-partner"',

@@ -15,7 +15,7 @@ const GROUPS = [
   {
     title: 'Headings',
     prefix: 'heading',
-    description: 'Fraunces, weight 400. The number in the name is the size in pixels.',
+    description: 'Larken, weight 400. The number in the name is the size in pixels.',
   },
   {
     title: 'Copy',

@@ -4,7 +4,7 @@
     "mainNavigation": "Principale",
     "utilityNavigation": "Aide et nouveautés",
     "themeToggle": "Basculer entre le mode clair et le mode sombre",
-    "logoHome": "Accueil du Portail"
+    "logoHome": "Accueil du Portail des membres"
   },
   "Primitives": {
     "confirm": {
@@ -18,7 +18,7 @@
     },
     "routeError": {
       "title": "Nous n'avons pas pu charger cette page",
-      "description": "Un problème est survenu de notre côté. Réessayez. Si le problème persiste, communiquez avec votre représentant.",
+      "description": "Un problème est survenu de notre côté. Réessayez. Si le problème persiste, communiquez avec votre représentant Ensemble.",
       "retry": "Réessayer"
     },
     "toaster": {

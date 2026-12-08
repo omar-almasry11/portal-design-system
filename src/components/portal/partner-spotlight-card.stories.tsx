@@ -31,11 +31,11 @@ const meta = {
   ],
   args: {
     href: '#',
-    name: 'Vista Voyages Group',
-    description: 'Turn your Vista and Jade bookings into an unforgettable reward.',
+    name: 'Scenic Group',
+    description: 'Turn your Scenic and Emerald bookings into an unforgettable reward.',
     image: (
       <Image
-        src="/placeholders/partners/featured.svg"
+        src="/placeholders/partners/partner-of-the-month.jpg"
         alt="Palm trees silhouetted against a sunset over the sea"
         width={960}
         height={720}

@@ -100,7 +100,7 @@ export const RefusesAChannel: Story = {
     const canvas = within(canvasElement)
     const box = canvas.getByRole('textbox', { name: /paste a youtube or vimeo link/i })
 
-    await userEvent.type(box, 'https://www.youtube.com/@lindenhouselondon{Enter}')
+    await userEvent.type(box, 'https://www.youtube.com/@sofitelstjameslondon5902{Enter}')
     expect(canvas.getByRole('alert')).toHaveTextContent(/not a single video/)
     expect(box).toHaveAttribute('aria-invalid', 'true')
     expect(canvas.queryByRole('list')).toBeNull()
@@ -108,12 +108,12 @@ export const RefusesAChannel: Story = {
 }
 
 /**
- * A stored link that is not a video: kept, with a warning, until the partner removes it. The
- * server keeps an unchanged link as stored.
+ * A migrated link that is not a video (two partners have one): kept, with a warning, until the
+ * partner removes it. the API keeps an unchanged link as stored.
  */
 export const StoredLinkThatIsNotAVideo: Story = {
   args: {
-    value: ['https://media.example.com/clip/b1yCZA5uX', 'https://vimeo.com/76979871'],
+    value: ['https://royal-mansour.keepeek.com/b1yCZA5uX', 'https://vimeo.com/76979871'],
   },
   play: ({ canvasElement }) => {
     const canvas = within(canvasElement)

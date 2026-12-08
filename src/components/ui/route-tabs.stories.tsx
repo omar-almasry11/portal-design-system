@@ -5,7 +5,7 @@ import { RouteTabs, type RouteTab } from './route-tabs'
 
 const tabs: RouteTab[] = [
   { label: 'Overview', href: '/cruise' },
-  { label: 'Group Cruises', href: '/cruise/group' },
+  { label: 'Hosted Cruises', href: '/cruise/hosted' },
   { label: 'Amenity Cruises', href: '/cruise/amenity' },
   { label: 'Themed Cruises', href: '/cruise/themed' },
 ]
@@ -56,7 +56,7 @@ export const IndexTab: Story = {
   play: async ({ canvasElement }) => {
     await expectActiveTab(canvasElement, 'Overview')
 
-    const inactiveTab = within(canvasElement).getByRole('link', { name: 'Group Cruises' })
+    const inactiveTab = within(canvasElement).getByRole('link', { name: 'Hosted Cruises' })
     expect(inactiveTab).toHaveClass('hover:border-border-hover', 'hover:text-foreground')
     expect(inactiveTab).not.toHaveClass('hover:bg-surface-hover')
   },
@@ -65,9 +65,9 @@ export const IndexTab: Story = {
 /** On a child route, the matching child tab is active — not the index tab. */
 export const NestedTab: Story = {
   parameters: {
-    nextjs: { appDirectory: true, navigation: { pathname: '/cruise/group' } },
+    nextjs: { appDirectory: true, navigation: { pathname: '/cruise/hosted' } },
   },
-  play: ({ canvasElement }) => expectActiveTab(canvasElement, 'Group Cruises'),
+  play: ({ canvasElement }) => expectActiveTab(canvasElement, 'Hosted Cruises'),
 }
 
 /** A sibling child route lights up its own tab. */
@@ -81,9 +81,9 @@ export const SiblingTab: Story = {
 /** A deeper descendant keeps its nearest ancestor tab active. */
 export const DeepChildKeepsNearestTabActive: Story = {
   parameters: {
-    nextjs: { appDirectory: true, navigation: { pathname: '/cruise/group/details' } },
+    nextjs: { appDirectory: true, navigation: { pathname: '/cruise/hosted/details' } },
   },
-  play: ({ canvasElement }) => expectActiveTab(canvasElement, 'Group Cruises'),
+  play: ({ canvasElement }) => expectActiveTab(canvasElement, 'Hosted Cruises'),
 }
 
 /** A trailing slash resolves the same as the clean path. */

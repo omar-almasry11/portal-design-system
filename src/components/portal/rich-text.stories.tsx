@@ -12,9 +12,9 @@ const meta = {
     docs: {
       description: {
         component: `
-Renders an HTML fragment that the server stores as rich text: a partner's \`about\`, \`selling_points\` and similar fields, a Latest Update's \`body\`, a person's \`about\`. The server cleans each field on every write against a fixed allowlist of tags, and this component cleans it again against the same list before rendering.
+Renders an HTML fragment that the API stores as rich text: a partner's \`about\`, \`selling_points\` and similar fields, a Latest Update's \`body\`, a portal user's \`about\`. The server cleans each field on every write against a fixed allowlist of tags, and this component cleans it again against the same list before rendering.
 
-**Use it for** those server-sanitised fields only. It renders nothing when the field has no text, including an empty \`<ul><li></li></ul>\` list, so the caller can drop the whole section.
+**Use it for** those server-sanitised fields only. It renders nothing when the field has no text, including the legacy \`<ul><li></li></ul>\` empty list, so the caller can drop the whole section.
 
 **Don't use it for** any other HTML: a field not sanitised on the server is a stored XSS, so add it to the server's list first.
 
@@ -28,7 +28,7 @@ Renders an HTML fragment that the server stores as rich text: a partner's \`abou
 export default meta
 type Story = StoryObj<typeof meta>
 
-/** The allowlisted markup the server's sanitiser lets through. */
+/** The allowlisted markup the API's sanitiser lets through. */
 export const Default: Story = {
   args: {
     html: '<p>Award-winning <strong>luxury travel</strong> with over 50 offices world-wide.</p><ul><li>Regional network</li><li>24/7 support</li></ul>',
@@ -41,10 +41,11 @@ export const Default: Story = {
 }
 
 /**
- * The empty-list sentinel. Some editors leave `<ul><li></li></ul>` behind when a member clears
- * a list field; rendering it would produce a section heading with an empty bullet under it.
+ * The legacy empty-list sentinel. The old editor left `<ul><li></li></ul>` behind when a
+ * member cleared a list field, and 11 imported records still carry it — rendering it would
+ * produce a section heading with an empty bullet under it.
  */
-export const EmptyListSentinel: Story = {
+export const LegacyEmptyListSentinel: Story = {
   args: { html: '<ul><li></li></ul>' },
   play: ({ canvasElement }) => {
     expect(canvasElement.querySelector('.prose')).toBeNull()

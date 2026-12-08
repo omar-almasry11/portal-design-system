@@ -26,7 +26,7 @@ const meta = {
       <div className="bg-surface-raised border-border p-card rounded-lg border">
         <h1 className="mb-0">Partner Programs</h1>
         <p className="text-muted-foreground text-copy-14 mt-2">
-          Browse the programs the network runs with its preferred partners.
+          Browse the programs Ensemble runs with its preferred partners.
         </p>
       </div>
     ),

@@ -11,7 +11,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/component
 import { MorphExpandIcon } from '@/components/ui/morph-expand-icon'
 import { visibleNavItems, type NavItem } from '@/lib/nav'
 import { resolveActiveHref } from '@/lib/route-tabs'
-import { Monogram, Wordmark } from './logo'
+import { EnsembleMonogram, MemberPortalLogo } from './logo'
 
 /**
  * Full wordmark at `md` and up; the compact mark only below `md`, where the sidebar collapses
@@ -24,8 +24,8 @@ export function PortalLogo({ className, href }: { className?: string; href?: str
   const marks = (
     <>
       {/* Color is inherited from the parent's text color (currentColor). */}
-      <Wordmark aria-hidden className="w-logo-wordmark hidden h-auto md:block" />
-      <Monogram aria-hidden className="h-logo-mark w-auto md:hidden" />
+      <MemberPortalLogo aria-hidden className="w-logo-wordmark hidden h-auto md:block" />
+      <EnsembleMonogram aria-hidden className="h-logo-mark w-auto md:hidden" />
     </>
   )
 

@@ -43,7 +43,7 @@ function Example({ side }: { side?: 'top' | 'right' | 'bottom' | 'left' }) {
       </SheetTrigger>
       <SheetContent side={side}>
         <SheetHeader>
-          <SheetTitle>Portal</SheetTitle>
+          <SheetTitle>Member Portal</SheetTitle>
           <SheetDescription>Northwind Travel</SheetDescription>
         </SheetHeader>
         <MenuLinks />
@@ -94,7 +94,7 @@ export const Default: Story = {
     const trigger = canvas.getByRole('button', { name: 'Open menu' })
 
     await userEvent.click(trigger)
-    const sheet = await page.findByRole('dialog', { name: 'Portal' })
+    const sheet = await page.findByRole('dialog', { name: 'Member Portal' })
     await expect(within(sheet).getByRole('link', { name: 'Partners' })).toBeVisible()
 
     await userEvent.click(within(sheet).getByRole('button', { name: 'Close' }))
@@ -115,7 +115,7 @@ export const Left: Story = {
     const page = within(canvasElement.ownerDocument.body)
 
     await userEvent.click(canvas.getByRole('button', { name: 'Open menu' }))
-    const sheet = await page.findByRole('dialog', { name: 'Portal' })
+    const sheet = await page.findByRole('dialog', { name: 'Member Portal' })
     await waitFor(() => expect(Math.round(sheet.getBoundingClientRect().left)).toBe(0))
   },
 }
@@ -127,7 +127,7 @@ export const Top: Story = {
     const page = within(canvasElement.ownerDocument.body)
 
     await userEvent.click(canvas.getByRole('button', { name: 'Open menu' }))
-    const sheet = await page.findByRole('dialog', { name: 'Portal' })
+    const sheet = await page.findByRole('dialog', { name: 'Member Portal' })
     await waitFor(() => expect(Math.round(sheet.getBoundingClientRect().top)).toBe(0))
   },
 }
@@ -183,7 +183,7 @@ export const WithoutCloseButton: Story = {
       </SheetTrigger>
       <SheetContent showCloseButton={false}>
         <SheetHeader>
-          <SheetTitle>Portal</SheetTitle>
+          <SheetTitle>Member Portal</SheetTitle>
         </SheetHeader>
         <MenuLinks />
         <SheetFooter>
@@ -198,7 +198,7 @@ export const WithoutCloseButton: Story = {
     const page = within(canvasElement.ownerDocument.body)
 
     await userEvent.click(canvas.getByRole('button', { name: 'Open menu' }))
-    const sheet = await page.findByRole('dialog', { name: 'Portal' })
+    const sheet = await page.findByRole('dialog', { name: 'Member Portal' })
     await expect(within(sheet).queryByRole('button', { name: 'Close' })).toBeNull()
 
     await userEvent.click(within(sheet).getByRole('button', { name: 'Close menu' }))
@@ -215,7 +215,7 @@ export const LongContent: Story = {
       </SheetTrigger>
       <SheetContent side="left">
         <SheetHeader>
-          <SheetTitle>Portal</SheetTitle>
+          <SheetTitle>Member Portal</SheetTitle>
         </SheetHeader>
         <div data-testid="sheet-body" className="min-h-0 flex-1 overflow-y-auto pb-4">
           <MenuLinks repeat={6} />

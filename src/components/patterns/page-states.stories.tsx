@@ -28,7 +28,7 @@ const OFFERS: Offer[] = [
     kind: 'Advisor incentive',
     dates: 'Book by 31 March',
     headline: 'Earn an extra 3% on every balcony stateroom booked this spring.',
-    image: { src: '/placeholders/learning/cruise-at-sunset.svg', alt: 'A cruise ship at sunset' },
+    image: { src: '/placeholders/learning/cruise-at-sunset.jpg', alt: 'A cruise ship at sunset' },
   },
   {
     id: 'offer-2',
@@ -37,7 +37,7 @@ const OFFERS: Offer[] = [
     kind: 'Client offer',
     dates: 'Travel until 30 June',
     headline: 'Your clients stay four nights and pay for three, with breakfast included.',
-    image: { src: '/placeholders/learning/resort-pool.svg', alt: 'A resort pool beside the sea' },
+    image: { src: '/placeholders/learning/resort-pool.jpg', alt: 'A resort pool beside the sea' },
   },
   {
     id: 'offer-3',
@@ -46,7 +46,7 @@ const OFFERS: Offer[] = [
     kind: 'Client offer',
     dates: 'Book by 15 April',
     headline: 'Children under twelve travel at half price on eight-day departures.',
-    image: { src: '/placeholders/learning/safari.svg', alt: 'A safari vehicle on the savannah' },
+    image: { src: '/placeholders/learning/safari.jpg', alt: 'A safari vehicle on the savannah' },
   },
   {
     id: 'offer-4',
@@ -55,7 +55,7 @@ const OFFERS: Offer[] = [
     kind: 'Client offer',
     dates: 'Travel until 31 August',
     headline: 'Private airport transfers are on us for every seven-night stay.',
-    image: { src: '/placeholders/learning/family-beach.svg', alt: 'A family walking on a beach' },
+    image: { src: '/placeholders/learning/family-beach.jpg', alt: 'A family walking on a beach' },
   },
   {
     id: 'offer-5',
@@ -64,7 +64,7 @@ const OFFERS: Offer[] = [
     kind: 'Advisor incentive',
     dates: 'Book by 30 April',
     headline: 'Collect double reward points on suite bookings for autumn departures.',
-    image: { src: '/placeholders/learning/open-sea.svg', alt: 'Open sea under a clear sky' },
+    image: { src: '/placeholders/learning/open-sea.jpg', alt: 'Open sea under a clear sky' },
   },
   {
     id: 'offer-6',
@@ -73,7 +73,7 @@ const OFFERS: Offer[] = [
     kind: 'Client offer',
     dates: 'Travel from 1 November',
     headline: 'A resort credit for each room, to spend on dining and the spa.',
-    image: { src: '/placeholders/learning/poolside.svg', alt: 'Loungers beside a hotel pool' },
+    image: { src: '/placeholders/learning/poolside.jpg', alt: 'Loungers beside a hotel pool' },
   },
 ]
 
@@ -106,7 +106,7 @@ function OffersPage({ status, offers }: { status: DataListStatus; offers: Offer[
     <PageShell>
       <PageHeader
         title="Offers"
-        description="Current client offers and advisor incentives from preferred partners."
+        description="Current client offers and advisor incentives from Ensemble partners."
       />
       <DataList<Offer>
         filters={FILTERS}

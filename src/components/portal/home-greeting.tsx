@@ -47,7 +47,7 @@ export function HomeGreeting({ greetings, name, profileHref, now, className }: H
     // screen.
     <div className={cn('flex min-w-0 items-center gap-2', className)}>
       <Illustration
-        src="/placeholders/illustrations/welcome.svg"
+        src="/illustrations/welcome-back.png"
         width={906}
         height={1024}
         className="w-10 shrink-0"

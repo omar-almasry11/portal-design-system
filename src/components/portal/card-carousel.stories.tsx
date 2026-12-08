@@ -4,24 +4,25 @@ import { Button } from '@/components/ui/button'
 import { CardCarousel } from './card-carousel'
 import { ContentCard } from './content-card'
 
-// Invented promotions that stand in for the advertisements editors add in the CMS.
+// Story content reuses copy from the legacy home page; only the slider's first slide is real
+// slider copy, the other two stand in for the advertisements editors add in the CMS.
 const offers = [
   {
-    title: 'Save Up to 40% on All-Inclusive Beach Resorts',
+    title: 'Save Up to 50% on Luxury All-Inclusive Resorts in Riviera Maya',
     description:
-      'Plan your client’s escape with savings of up to 40% and extra perks at select all-inclusive resorts this fall and winter.',
-    mediaLabel: 'Roomwise',
+      'Plan your client’s escape to Riviera Maya with savings of up to 50% and valuable perks at select all-inclusive resorts this fall and winter.',
+    mediaLabel: 'Bedsonline',
   },
   {
-    title: 'Opaline Cruises: Partner of the Month Offers',
+    title: 'Crystal’s Partner of the Month Ensemble Exclusives',
     description:
-      'Celebrate Opaline Cruises as Partner of the Month and give your clients more reasons to sail in luxury.',
-    mediaLabel: 'Opaline Cruises',
+      'Celebrate Crystal as Ensemble’s Partner of the Month and give your clients more reasons to sail in luxury.',
+    mediaLabel: 'Crystal',
   },
   {
-    title: 'Spring Sailings',
+    title: 'Ensemble Horizons',
     description: 'Don’t miss the boat. Staterooms are filling fast.',
-    mediaLabel: 'Spring Sailings',
+    mediaLabel: 'Ensemble Horizons',
   },
 ]
 
@@ -47,7 +48,7 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component: `A one-card-at-a-time slider for promotional cards, such as a home page's advertisement slider.
+        component: `A one-card-at-a-time slider for promotional cards: the legacy home page's advertisement slider.
 Slides cross-fade; arrows sit over the slide and dots under its media. A single slide has neither.
 
 **Use it for** the home page's advertisement slider, with one \`ContentCard\` per slide.

@@ -37,9 +37,9 @@ Alternative text for \`media\` is the caller's to supply.`,
     ),
   ],
   args: {
-    title: 'Seabright Harbour Hotel',
-    mediaLabel: 'Seabright',
-    description: 'Coastal stays with a view.',
+    title: 'Omni Fort Lauderdale Hotel',
+    mediaLabel: 'Omni',
+    description: 'Designed for Coastal Indulgence.',
   },
 } satisfies Meta<typeof ContentCard>
 
@@ -71,10 +71,10 @@ export const Clickable: Story = {
 /** Logo card — media padded/contained on cream. */
 export const Logo: Story = {
   args: {
-    title: 'Riverbend Cruises',
-    mediaLabel: 'Riverbend Cruises',
+    title: 'AmaWaterways',
+    mediaLabel: 'AmaWaterways',
     mediaFit: 'contain',
-    description: 'River journeys, slowly told.',
+    description: 'Journeys That Move You.',
   },
 }
 
@@ -82,10 +82,10 @@ export const Logo: Story = {
 export const Featured: Story = {
   args: {
     featured: true,
-    title: 'Vista Voyages Group — Partner of the Month',
-    mediaLabel: 'Vista & Jade',
+    title: 'Scenic Group — Partner of the Month',
+    mediaLabel: 'Scenic & Emerald',
     badge: <Tag variant="promo">Partner of the Month</Tag>,
-    description: 'Turn your Vista and Jade bookings into an unforgettable reward.',
+    description: 'Turn your Scenic and Emerald bookings into an unforgettable reward.',
   },
   decorators: [
     (Story) => (
@@ -97,7 +97,7 @@ export const Featured: Story = {
 }
 
 /**
- * No title: the image carries it (a home page hero). The call to action is a button, so the
+ * No title: the image carries it (the legacy home hero). The call to action is a button, so the
  * card itself is not a link. The wrapper `div` keeps the button at its own width.
  */
 export const WithoutTitle: Story = {
@@ -105,7 +105,7 @@ export const WithoutTitle: Story = {
     title: undefined,
     eyebrow: undefined,
     badge: undefined,
-    mediaLabel: 'Spring Sailings',
+    mediaLabel: 'Ensemble Horizons',
     description: 'Don’t miss the boat. Staterooms are filling fast.',
     footer: (
       <div>
@@ -122,16 +122,16 @@ export const WithoutTitle: Story = {
   ],
 }
 
-/** A full-width promotion shows its whole description (a Partner of the Month promotion). */
+/** A full-width promotion shows its whole description (the legacy Partner of the Month). */
 export const FullDescription: Story = {
   args: {
-    title: 'Opaline Cruises: Partner of the Month Offers',
+    title: 'Crystal’s Partner of the Month Ensemble Exclusives',
     eyebrow: undefined,
     badge: undefined,
-    mediaLabel: 'Opaline Cruises',
+    mediaLabel: 'Crystal',
     clampDescription: false,
     description:
-      'Celebrate Opaline Cruises as Partner of the Month and give your clients more reasons to sail in luxury. Enjoy member savings, plus onboard credit or a group sailing on select voyages. Plus, for every Opaline booking you make in October, you’ll be entered for a chance to win a gift basket and gift card!',
+      'Celebrate Crystal as Ensemble’s Partner of the Month and give your clients more reasons to sail in luxury. Enjoy Ensemble Exclusive savings, plus onboard credit or a Hosted Cruise Experience on select voyages. Plus, for every Crystal booking you make in October, you’ll be entered for a chance to win a gift basket and gift card!',
     footer: (
       <div>
         <Button>Learn more</Button>
@@ -152,7 +152,7 @@ export const WideMedia: Story = {
   args: {
     mediaAspect: 'wide',
     mediaLabel: 'Advertisement (1200×600)',
-    title: 'Save Up to 40% on All-Inclusive Beach Resorts',
+    title: 'Save Up to 50% on Luxury All-Inclusive Resorts in Riviera Maya',
     eyebrow: undefined,
     badge: undefined,
   },

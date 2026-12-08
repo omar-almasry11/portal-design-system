@@ -307,7 +307,7 @@ export function colorGroupsFor(property: ColorProperty) {
 
 /* ----------------------------------------------------------------- Palette */
 
-/** The tier of each brand colour and where it may be used. */
+/** Where the 2026 brand guidelines allow each colour (brand palette). */
 const BRAND_USAGE: Record<string, { tier: string; usage: string }> = {
   bordeaux: { tier: 'Primary 1', usage: 'Backgrounds, typography, logos' },
   tangerine: { tier: 'Primary 2', usage: 'Backgrounds, typography, logos' },
@@ -393,7 +393,7 @@ export function PaletteTable({ group }: { group: 'brand' | 'derivatives' }) {
 
 const FAMILY_BY_ROLE = (name: string) =>
   name.startsWith('heading')
-    ? { label: 'Fraunces (display)', variable: 'var(--font-family-display)' }
+    ? { label: 'Larken (display)', variable: 'var(--font-family-display)' }
     : name.endsWith('mono')
       ? { label: 'System mono', variable: 'var(--font-family-mono)' }
       : { label: 'Inter (body)', variable: 'var(--font-family-body)' }

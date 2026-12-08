@@ -4,14 +4,54 @@ import { Meta } from '@storybook/addon-docs/blocks'
 
 # What's new
 
-## 0.1.0 · 7 December 2026
+The changes to the design system that someone building a page would notice, newest first. It is
+written from the repository history; the commits hold the detail.
 
-The first standalone release of the Portal design system.
+## December 2026
 
-- **Tokens.** Colour, type, spacing, radius, shadow and motion roles in one file,
-  `tokens/theme.css`, with a light and a dark value for every colour role.
-- **Components.** The component library, grouped by purpose from Action to Table &amp; List, each
-  styled only from tokens.
-- **Patterns.** Several components shown working together, such as a full set of form controls.
-- **Documentation.** Getting Started pages, illustrated Foundations pages for colour, typography,
-  spacing, icons and logos, a Tokens reference, and the Accessibility and Component status pages.
+- **Documentation.** Written guidance on every component page, illustrated pages for colour,
+  typography and spacing, a Tokens reference with copyable names and classes, and the
+  Accessibility, Component status and Patterns pages.
+- **Icons.** Two pages on the icon system: Lucide as the one icon family, and when and how an
+  icon morphs.
+- **Dark theme.** A light/dark toggle in every shell and a dark value for every colour role. In
+  dark, Sky stands in for Bordeaux.
+- **Storybook 11.** A branded theme, written pages, and the sidebar ordered by what a component
+  is for.
+- **Layout.** One profile layout, and every grid of cards packs into the shortest column
+  (`MasonryGrid`, `CardGrid`, `FeatureGrid`, `ProfileLayout`).
+- **Forms.** One address control, `AddressFields`, on every address form, with flags and required
+  marks.
+- **Tags** read at 14px, up from 12px.
+- **Carousels** show a grab cursor on anything that can be dragged.
+
+## November 2026
+
+- **Forms.** Every form links each error to its card and its field through one error summary.
+  Phone, email and link fields are checked the same way everywhere.
+- **Overlays.** `AnnouncementPopup` for announcements and partner offers; dialogs share one close
+  button.
+- **Record pages.** Profile, agency and admin pages are built from the same record-page
+  components.
+- **Shell.** Three shells (Member, Partner, ADX Only) from one `PortalShell`, with the menu
+  narrowed to the pages a user may open.
+
+## October 2026
+
+- **Tokens.** The `text-copy-12` type role, and the overlay and scrim colour roles.
+- **Components.** A cross-fading `CardCarousel`; `CardGrid` and `DataList` take a columns option.
+- **Blocks.** `EarningsCalculator` built on library components.
+
+## September 2026
+
+- **Token system.** The portal moved onto relational colour roles (`surface-*`, `action-*`,
+  `border-*`) and named type roles, replacing direct palette and size classes.
+- **Shared primitives.** `Toaster`, `ConfirmDialog`, `UnsavedChangesGuard` and `RouteError`.
+- **Shell.** The first app shell, with mobile navigation and the language toggle.
+
+## July and August 2026
+
+- **Foundations.** The brand palette and the Larken and Inter type families as tokens.
+- **First components.** The base controls, the form engine (`EntityForm`, `FieldRenderer`) and the
+  partner profile components.
+- **Micro-interactions.** Morphing icons on buttons and expanders.

@@ -106,7 +106,7 @@ const FILTERS: FilterDef[] = [
 const PAGE_SIZE = 6
 
 /**
- * Stands in for the server, which sends a real page the matching partners and the page count. A
+ * Stands in for the API, which sends a real page the matching partners and the page count. A
  * portal page never filters or counts a list in the browser; a story has no server to ask.
  */
 function matchingPartners({ search, filters }: SearchFilterState) {
@@ -139,7 +139,7 @@ function PartnerDirectory({ initialState }: { initialState: SearchFilterState })
     <PageShell>
       <PageHeader
         title="Partner directory"
-        description="Find the cruise lines, hotels, tour operators and airlines the network works with."
+        description="Find the cruise lines, hotels, tour operators and airlines Ensemble works with."
       />
       <div className="space-y-grid">
         <SearchFilterBar

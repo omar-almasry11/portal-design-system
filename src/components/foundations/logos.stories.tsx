@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 import { expect, within } from 'storybook/test'
 
 import { FoundationPage } from '@/components/foundations/foundation-page'
-import { Monogram, Wordmark } from '@/components/portal/logo'
+import { EnsembleMonogram, MemberPortalLogo } from '@/components/portal/logo'
 import { PortalLogo } from '@/components/portal/portal-sidebar'
 
 function IdentityCard({
@@ -47,34 +47,34 @@ function RuleList({ title, items }: { title: string; items: string[] }) {
 function LogosFoundation() {
   return (
     <FoundationPage
-      title="Logos"
-      description="The portal ships two placeholder marks: a wordmark and a compact monogram. They hold the size, clear space and colour behaviour of a product logo. Replace them with your own logo."
+      title="Logos and brand architecture"
+      description="The portal has a product identity and a corporate endorsement. Choose the asset by role and available space—never by whichever mark happens to fit."
     >
       <section className="mb-10" aria-labelledby="identity-heading">
         <h2 id="identity-heading" className="foundation-text text-heading-24">
-          The two marks
+          Identity hierarchy
         </h2>
         <p className="foundation-muted text-copy-14 mt-1 mb-4 max-w-3xl">
-          The wordmark leads. The monogram stands in for it only where space is too tight for the
-          wordmark to stay legible. Both are placeholders, meant to be replaced.
+          The complete product wordmark leads. The Ensemble monogram is a supporting brand mark and
+          stands in for the lockup only where space is genuinely constrained.
         </p>
         <div className="grid gap-4 lg:grid-cols-2">
           <IdentityCard
-            title="Wordmark"
-            role="Primary mark (placeholder)"
-            usage="Use in product navigation and on product surfaces whenever the complete wordmark stays legible."
+            title="Member Portal wordmark"
+            role="Primary product identity"
+            usage="Use in product navigation and Member Portal-owned surfaces whenever the complete lockup remains legible."
           >
             <div data-logo-standalone>
-              <Wordmark className="foundation-text w-logo-wordmark h-auto max-w-full" />
+              <MemberPortalLogo className="foundation-text w-logo-wordmark h-auto max-w-full" />
             </div>
           </IdentityCard>
           <IdentityCard
-            title="Monogram"
-            role="Compact mark (placeholder)"
-            usage="Use only when the complete wordmark cannot stay legible, such as in narrow navigation."
+            title="Ensemble monogram"
+            role="Supporting brand mark"
+            usage="Use as a corporate endorsement, or as the compact mark only when the complete Member Portal wordmark cannot remain legible."
           >
             <div data-logo-standalone>
-              <Monogram className="foundation-text h-logo-monogram w-auto" />
+              <EnsembleMonogram className="foundation-text h-logo-monogram w-auto" />
             </div>
           </IdentityCard>
         </div>
@@ -91,7 +91,7 @@ function LogosFoundation() {
         <div className="grid gap-4 lg:grid-cols-3">
           <article className="foundation-border foundation-card rounded-lg border p-5">
             <div className="bg-card foundation-border flex min-h-28 items-center justify-center rounded-md border p-6">
-              <Wordmark className="text-foreground w-logo-wordmark h-auto max-w-full" />
+              <MemberPortalLogo className="text-foreground w-logo-wordmark h-auto max-w-full" />
             </div>
             <h3 className="foundation-text text-heading-20 mt-4">Default ink</h3>
             <p className="foundation-muted text-copy-14 mt-1">
@@ -100,7 +100,7 @@ function LogosFoundation() {
           </article>
           <article className="foundation-border foundation-card rounded-lg border p-5">
             <div className="bg-brand-surface flex min-h-28 items-center justify-center rounded-md p-6">
-              <Wordmark className="text-brand-surface-foreground w-logo-wordmark h-auto max-w-full" />
+              <MemberPortalLogo className="text-brand-surface-foreground w-logo-wordmark h-auto max-w-full" />
             </div>
             <h3 className="foundation-text text-heading-20 mt-4">Brand surface</h3>
             <p className="foundation-muted text-copy-14 mt-1">
@@ -109,7 +109,7 @@ function LogosFoundation() {
           </article>
           <article className="foundation-border foundation-card rounded-lg border p-5">
             <div className="bg-brand flex min-h-28 items-center justify-center rounded-md p-6">
-              <Wordmark className="text-brand-foreground w-logo-wordmark h-auto max-w-full" />
+              <MemberPortalLogo className="text-brand-foreground w-logo-wordmark h-auto max-w-full" />
             </div>
             <h3 className="foundation-text text-heading-20 mt-4">Inverse brand</h3>
             <p className="foundation-muted text-copy-14 mt-1">
@@ -149,17 +149,20 @@ function LogosFoundation() {
               className="foundation-border foundation-inset flex min-h-40 items-center justify-center rounded-md border border-dashed p-6"
               data-logo-clearspace
             >
-              <Wordmark aria-hidden className="foundation-text w-logo-wordmark h-auto max-w-full" />
+              <MemberPortalLogo
+                aria-hidden
+                className="foundation-text w-logo-wordmark h-auto max-w-full"
+              />
             </div>
             <p className="foundation-muted text-copy-14 mt-3">
-              Keep clear space about equal to the height of the lowercase letters in the wordmark on
-              every side. The surrounding layout owns this space. It is not baked into the SVG.
+              Keep clear space approximately equal to the height of the wordmark’s lowercase “e” on
+              every side. The surrounding layout owns this space; it is not baked into the SVG.
             </p>
           </div>
           <div className="foundation-border foundation-card overflow-hidden rounded-lg border">
             <dl className="foundation-divide divide-y">
               {[
-                ['Wordmark', '180px standard · 144px minimum', 'w-logo-wordmark'],
+                ['Member Portal wordmark', '180px standard · 144px minimum', 'w-logo-wordmark'],
                 ['Compact monogram', '28px minimum height', 'h-logo-mark'],
                 ['Footer monogram', '32px minimum height', 'h-logo-monogram'],
               ].map(([asset, size, utility]) => (
@@ -182,16 +185,16 @@ function LogosFoundation() {
         <RuleList
           title="Do"
           items={[
-            'Use the complete wordmark whenever it stays legible.',
+            'Use the complete Member Portal wordmark whenever it remains legible.',
             'Preserve the original aspect ratio and keep the required clear space.',
             'Use semantic foreground/background pairs from the colour foundation.',
-            'Replace the placeholder shapes with your own logo, keeping the same props.',
+            'Source any new corporate, partner or program lockup from the approved asset library.',
           ]}
         />
         <RuleList
           title="Do not"
           items={[
-            'Use the monogram as the default replacement for the wordmark.',
+            'Use the Ensemble monogram as the default replacement for the Member Portal wordmark.',
             'Stretch, rotate, typeset, redraw, crop or add effects to a supplied mark.',
             'Place a mark over uncontrolled photography without a tested contrast treatment.',
             'Recolor a mark with a raw palette value or an unsupported text/background pair.',
@@ -240,7 +243,7 @@ type Story = StoryObj<typeof meta>
 export const Overview: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    expect(canvas.getByRole('heading', { name: 'Logos' })).toBeTruthy()
+    expect(canvas.getByRole('heading', { name: 'Logos and brand architecture' })).toBeTruthy()
 
     const standaloneLogos = [
       ...canvasElement.querySelectorAll<SVGElement>('[data-logo-standalone] svg'),
@@ -252,7 +255,7 @@ export const Overview: Story = {
       expect(logo.getAttribute('aria-hidden')).toBeNull()
     }
 
-    const homeLink = canvas.getByRole('link', { name: 'Portal home' })
+    const homeLink = canvas.getByRole('link', { name: 'Member Portal home' })
     const responsiveMarks = [...homeLink.querySelectorAll('svg')]
     expect(responsiveMarks.length).toBe(2)
     for (const logo of responsiveMarks) {

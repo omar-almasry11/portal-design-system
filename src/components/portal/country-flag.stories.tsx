@@ -53,8 +53,8 @@ export const InChips: Story = {
 }
 
 /**
- * A non-country renders nothing rather than a placeholder. Regions such as `East Africa`,
- * `Southern Africa` and `Holy Land` can appear in destination lists.
+ * A non-country renders nothing rather than a placeholder. `East Africa`,
+ * `Southern Africa`, and `Holy Land` are real values in the migrated data.
  */
 export const NotACountry: Story = {
   args: { name: 'Southern Africa' },

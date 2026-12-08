@@ -33,7 +33,7 @@ export const exampleSessions: LearningSession[] = [
     '2026-10-21T15:30:00-04:00',
     200,
     'Bluewater Cruises',
-    ['cruise-at-sunset.svg', 'Cruise ship docked at a pier under a sunset sky'],
+    ['cruise-at-sunset.jpg', 'Cruise ship docked at a pier under a sunset sky'],
   ),
   session(
     'multi-gen-market',
@@ -42,7 +42,7 @@ export const exampleSessions: LearningSession[] = [
     '2026-10-22T15:30:00-04:00',
     500,
     'Partner Panel Series',
-    ['family-beach.svg', 'Family walking hand in hand along a beach'],
+    ['family-beach.jpg', 'Family walking hand in hand along a beach'],
   ),
   session(
     'safari-specialists',
@@ -51,7 +51,7 @@ export const exampleSessions: LearningSession[] = [
     '2026-10-28T15:30:00-04:00',
     200,
     'Savanna Trails',
-    ['safari.svg', 'Safari vehicle on a dirt track through open grassland'],
+    ['safari.jpg', 'Safari vehicle on a dirt track through open grassland'],
   ),
   session(
     'hotel-programs',
@@ -60,7 +60,7 @@ export const exampleSessions: LearningSession[] = [
     '2026-10-29T15:30:00-04:00',
     200,
     'Harbourview Hotels',
-    ['resort-pool.svg', 'Palm-lined pool at a tropical resort'],
+    ['resort-pool.jpg', 'Palm-lined pool at a tropical resort'],
   ),
   session(
     'seaside-chat',
@@ -69,7 +69,7 @@ export const exampleSessions: LearningSession[] = [
     '2026-11-03T15:30:00-05:00',
     500,
     'Northstar Voyages',
-    ['open-sea.svg', 'Boat cutting a wake across the open sea'],
+    ['open-sea.jpg', 'Boat cutting a wake across the open sea'],
   ),
   session(
     'booking-tools',
@@ -78,7 +78,7 @@ export const exampleSessions: LearningSession[] = [
     '2026-11-05T15:30:00-05:00',
     500,
     'Booking Tools Team',
-    ['poolside.svg', 'Long resort pool lined with sun loungers and umbrellas'],
+    ['poolside.jpg', 'Long resort pool lined with sun loungers and umbrellas'],
   ),
   session(
     'tour-planning',
@@ -87,7 +87,7 @@ export const exampleSessions: LearningSession[] = [
     '2026-11-10T15:30:00-05:00',
     500,
     'Meridian Tours',
-    ['resort-pool.svg', 'Palm-lined pool at a tropical resort'],
+    ['resort-pool.jpg', 'Palm-lined pool at a tropical resort'],
   ),
   session(
     'bucket-list',
@@ -96,6 +96,6 @@ export const exampleSessions: LearningSession[] = [
     '2026-12-10T15:45:00-05:00',
     500,
     'Partner Panel Series',
-    ['palm-sunset.svg', 'Palm trees silhouetted against a sunset over the sea'],
+    ['palm-sunset.jpg', 'Palm trees silhouetted against a sunset over the sea'],
   ),
 ]

@@ -1,7 +1,7 @@
 import { create } from 'storybook/theming/create'
 
 /*
- * The Storybook chrome (sidebar, toolbar, docs pages) in the brand palette, light.
+ * The Storybook chrome (sidebar, toolbar, docs pages) in the Ensemble brand, light.
  *
  * Storybook's own UI is a separate document from the stories, so it cannot read the CSS
  * variables in `tokens/theme.css`. Each value below is therefore a copy of one token,
@@ -23,9 +23,9 @@ const palette = {
 export const brandTheme = create({
   base: 'light',
 
-  brandTitle: 'Portal design system',
+  brandTitle: 'Ensemble Member Portal design system',
   brandUrl: './',
-  brandImage: './storybook-assets/logo.svg',
+  brandImage: './storybook-assets/member-portal-logo.svg',
   brandTarget: '_self',
 
   // Selected sidebar item, active tab and links: the brand pair (Sand on Bordeaux).

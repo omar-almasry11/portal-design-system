@@ -101,7 +101,7 @@ export const NoAccess: Story = {
     headingLevel: 2,
     title: 'You can’t open this page',
     description:
-      'Your account doesn’t give you access to this page. If you think it should, contact support.',
+      'Your account doesn’t give you access to this page. If you think it should, contact Ensemble support.',
     action: (
       <Button asChild>
         <a href="/home">Go to your home page</a>

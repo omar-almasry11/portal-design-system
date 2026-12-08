@@ -24,7 +24,7 @@ A label and value list for a record's details, in a grid of two columns by defau
   tags: ['autodocs'],
   args: {
     items: [
-      { label: 'Phone', value: '555-010-0001' },
+      { label: 'Phone', value: '123-456-0001' },
       { label: 'Email', value: 'partners@example.com' },
       { label: 'City', value: 'Toronto, ON' },
       { label: 'Country', value: 'Canada' },

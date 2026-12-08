@@ -31,11 +31,11 @@ const meta = {
     ),
   ],
   args: {
-    name: 'Riverbend Cruises',
+    name: 'AmaWaterways',
     typeLabel: 'Cruise',
-    tagline: 'River journeys, slowly told.',
+    tagline: 'Journeys That Move You.',
     href: '#',
-    logo: <PlaceholderLogo name="Riverbend Cruises" />,
+    logo: <PlaceholderLogo name="AmaWaterways" />,
   },
 } satisfies Meta<typeof PartnerCard>
 
@@ -57,7 +57,7 @@ export const AllPillBadges: Story = {
 
 /** No tagline and no link. */
 export const Minimal: Story = {
-  args: { tagline: undefined, href: undefined, name: 'Skyward Airlines', typeLabel: 'Air' },
+  args: { tagline: undefined, href: undefined, name: 'Delta Air Lines', typeLabel: 'Air' },
 }
 
 /** A directory row: the spotlight card first, then partners with and without badges. */
@@ -67,11 +67,11 @@ export const DirectoryRow: Story = {
       <div className="grid w-[56rem] grid-cols-3 gap-4">
         <PartnerSpotlightCard
           href="#"
-          name="Vista Voyages Group"
-          description="Turn your Vista and Jade bookings into an unforgettable reward."
+          name="Scenic Group"
+          description="Turn your Scenic and Emerald bookings into an unforgettable reward."
           image={
             <Image
-              src="/placeholders/partners/featured.svg"
+              src="/placeholders/partners/partner-of-the-month.jpg"
               alt="Palm trees silhouetted against a sunset over the sea"
               width={960}
               height={720}
@@ -82,18 +82,18 @@ export const DirectoryRow: Story = {
         />
         <PartnerCard
           href="#"
-          name="Riverbend Cruises"
+          name="AmaWaterways"
           typeLabel="Cruise"
-          tagline="River journeys, slowly told."
+          tagline="Journeys That Move You."
           badges={['strategic-partner']}
-          logo={<PlaceholderLogo name="Riverbend Cruises" />}
+          logo={<PlaceholderLogo name="AmaWaterways" />}
         />
         <PartnerCard
           href="#"
-          name="Seabright Harbour Hotel"
+          name="Omni Fort Lauderdale Hotel"
           typeLabel="Hotel/Resort"
-          tagline="Coastal stays with a view."
-          logo={<PlaceholderLogo name="Seabright Harbour Hotel" />}
+          tagline="Designed for Coastal Indulgence."
+          logo={<PlaceholderLogo name="Omni Fort Lauderdale Hotel" />}
         />
       </div>
     ),

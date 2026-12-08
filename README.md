@@ -1,6 +1,7 @@
-# Portal design system
+# Ensemble Member Portal design system
 
-A token-driven React design system for a product portal, documented in Storybook. Every colour,
+The token-driven React design system behind the Ensemble Member Portal, the platform Ensemble's
+member travel agencies and advisors use every day, documented in Storybook. Every colour,
 type style, space, corner and shadow is a named token in one file, every component uses only
 those tokens, and every documented example runs as an automated browser test.
 
@@ -19,10 +20,11 @@ those tokens, and every documented example runs as an automated browser test.
 
 Strings ship in English and French (`src/i18n/messages`). Icons are [Lucide](https://lucide.dev),
 with a few action icons that morph to confirm a result ([Morphicons](https://www.npmjs.com/package/morphicons)).
-Headings use Fraunces and everything else Inter, both from Google Fonts.
+Headings use Larken, the brand serif, from Ensemble's Adobe Fonts kit, which only serves
+Ensemble's domains; elsewhere they fall back to Fraunces. Everything else is set in Inter.
 
-The logos and photos are placeholders. Replace `src/components/portal/logo.tsx`,
-`.storybook/assets/` and `public/placeholders/` with your own.
+The Ensemble and Member Portal names, logos, illustrations and photography belong to Ensemble
+Travel Group and are shown here with permission; they are not licensed for reuse.
 
 ## Getting started
 

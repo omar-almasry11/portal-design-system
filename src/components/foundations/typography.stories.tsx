@@ -54,8 +54,8 @@ function TypographyFoundation() {
             Font families
           </h2>
           <p className="foundation-muted text-copy-14 mt-1 mb-4 max-w-3xl">
-            Inter does the functional work. Fraunces adds character to structural headings. Mono
-            roles are reserved for short identifiers and aligned values.
+            Inter does the functional work. Larken adds Ensemble character to structural headings.
+            Mono roles are reserved for short identifiers and aligned values.
           </p>
           <div className="grid gap-4 lg:grid-cols-3">
             <article className="foundation-border foundation-card rounded-lg border p-5">
@@ -66,8 +66,8 @@ function TypographyFoundation() {
               </p>
             </article>
             <article className="foundation-border foundation-card rounded-lg border p-5">
-              <p className="foundation-muted text-label-12-mono mb-4">FRAUNCES · DISPLAY</p>
-              <p className="text-heading-32 foundation-text">Distinctly yours.</p>
+              <p className="foundation-muted text-label-12-mono mb-4">LARKEN · DISPLAY</p>
+              <p className="text-heading-32 foundation-text">Distinctly Ensemble.</p>
               <p className="foundation-muted text-copy-14 mt-3">
                 Structural headings, from compact titles to page introductions.
               </p>
@@ -81,10 +81,12 @@ function TypographyFoundation() {
             </article>
           </div>
           <div className="foundation-border foundation-inset mt-4 rounded-lg border p-5">
-            <h3 className="foundation-text text-heading-20">Weights in product UI</h3>
+            <h3 className="foundation-text text-heading-20">
+              Brand guide translated for product UI
+            </h3>
             <p className="foundation-muted text-copy-14 mt-2 max-w-4xl">
-              The portal uses Inter and Fraunces at their regular weight. Lighter weights are kept
-              for large editorial headings and are never used for functional text.
+              The core portal uses Inter and Larken Regular. Larken Light is reserved for tested,
+              large-format editorial work; campaign display faces are not used for functional text.
             </p>
           </div>
         </section>

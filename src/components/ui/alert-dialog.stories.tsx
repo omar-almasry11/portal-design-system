@@ -71,7 +71,7 @@ export const Default: Story = {
         <AlertDialogHeader>
           <AlertDialogTitle>Remove this advisor?</AlertDialogTitle>
           <AlertDialogDescription>
-            Camille Fontaine will lose access to the portal for Northwind Travel.
+            Camille Fontaine will lose access to the Member Portal for Northwind Travel.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
@@ -216,7 +216,7 @@ export const Dismissible: Story = {
 const consequences = [
   'Every advisor at Northwind Travel is signed out and can no longer sign in.',
   'The agency is taken off the member directory and partner contact lists.',
-  'Open commission statements stay available to staff only.',
+  'Open commission statements stay available to Ensemble staff only.',
   'Marketing enrolments for the agency are paused until it is active again.',
   'Saved offers and favourites are kept, and return if the agency is set active.',
   'Scheduled newsletters to the agency stop from the next send.',

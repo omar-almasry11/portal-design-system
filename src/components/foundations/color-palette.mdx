@@ -6,16 +6,16 @@ import { PaletteTable } from './token-tables'
 
 # Colour palette
 
-The palette is the set of raw colours the portal is allowed to use. It has two parts: seven
-brand colours, and a small set of derivatives made for the product, where a brand colour alone
-would not be readable.
+The palette is the set of raw colours the portal is allowed to use. It has two parts: the seven
+colours of the 2026 Ensemble brand guidelines, and a small set of derivatives made for the
+product, where a brand colour alone would not be readable.
 
 Components never use a palette colour directly. Each colour reaches a page through a **role**,
 and the tables below show which roles point at it.
 
 ## Brand palette
 
-The brand colours, with the tier and the uses allowed for each one.
+The official colours, with the tier and the uses the brand guidelines give each one.
 
 <PaletteTable group="brand" />
 
@@ -30,7 +30,7 @@ component names a role. See [Applying colour](?path=/docs/foundations-colour-app
 
 ## Product derivatives
 
-A brand palette is often chosen for print and marketing, not for an interface. Tangerine, for
+The brand guidelines were written for print and marketing, not for an interface. Tangerine, for
 example, is too light to hold white button text at 4.5:1. These derivatives extend the palette
 for accessible interaction, hierarchy and status. They are not new brand colours and are used
 only in the product.
@@ -46,7 +46,7 @@ only in the product.
       <span className="ds-swatch" />
       Bordeaux
     </div>
-    <p className="ds-flow-note">A colour from the brand palette.</p>
+    <p className="ds-flow-note">A colour from the brand guidelines.</p>
   </li>
   <li className="ds-flow-step">
     <p className="ds-flow-label">2 · Role, light</p>

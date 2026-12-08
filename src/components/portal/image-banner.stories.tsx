@@ -10,13 +10,13 @@ const meta = {
     docs: {
       description: {
         component: `
-A promotional image that is itself the link, such as a tile above the newsfeed on the home page. An internal path uses the app's \`Link\`; an \`https://\` URL opens in a new tab.
+A promotional image that is itself the link, such as the ADX tile above the newsfeed on the home page. An internal path uses the app's \`Link\`; an \`https://\` URL opens in a new tab.
 
-**Use it for** banner artwork whose text is part of the image, on the home and program pages and in the \`contentImageBanner\` block. Set \`unoptimized\` for CMS media.
+**Use it for** banner artwork whose text is part of the image, on the home and Fastrack pages and in the \`contentImageBanner\` block. Set \`unoptimized\` for CMS media.
 
 **Don't use it for** a promotion built from text and a button: use \`Card\` with a \`Button\`.
 
-**Accessibility** The link's name is the image's \`alt\`, so \`alt\` must say what the artwork says, for example "Launch the booking tool now: book easier, faster and more profitably". An external link also carries hidden, translated text saying it opens in a new tab.
+**Accessibility** The link's name is the image's \`alt\`, so \`alt\` must say what the artwork says, for example "Launch ADX now: book easier, faster and more profitably". An external link also carries hidden, translated text saying it opens in a new tab.
 `,
       },
     },
@@ -30,9 +30,9 @@ A promotional image that is itself the link, such as a tile above the newsfeed o
     ),
   ],
   args: {
-    href: 'https://example.com/',
-    src: '/placeholders/promo.svg',
-    alt: 'Launch the booking tool now: book easier, faster and more profitably',
+    href: 'https://adxtravel.com/',
+    src: '/promos/adx-launch.png',
+    alt: 'Launch ADX now: book easier, faster and more profitably',
     width: 960,
     height: 541,
   },
@@ -41,10 +41,10 @@ A promotional image that is itself the link, such as a tile above the newsfeed o
 export default meta
 type Story = StoryObj<typeof meta>
 
-/** A home page tile: an external link, opened in a new tab. */
+/** The home page's ADX tile: an external link, opened in a new tab. */
 export const External: Story = {}
 
 /** An internal destination stays in the portal. */
 export const Internal: Story = {
-  args: { href: '/booking-tool' },
+  args: { href: '/adx' },
 }
