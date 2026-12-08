@@ -71,7 +71,7 @@ const meta = {
     docs: {
       description: {
         component: `
-The table sibling of \`DataList\`: columns, sortable headers, four render states and the shared \`DataPagination\`. Sort and page changes are reported through callbacks; the API does the work.
+The table sibling of \`DataList\`: columns, sortable headers, four render states and the shared \`DataPagination\`. Sort and page changes are reported through callbacks; \`mp-core\` does the work.
 
 **Use it for** records compared across columns,, as in the admin users table. Pass \`groups\` in place of \`rows\` for groups that each open with a heading row that folds its rows away.
 

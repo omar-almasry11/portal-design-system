@@ -109,7 +109,7 @@ export const RefusesAChannel: Story = {
 
 /**
  * A migrated link that is not a video (two partners have one): kept, with a warning, until the
- * partner removes it. the API keeps an unchanged link as stored.
+ * partner removes it. `mp-core` keeps an unchanged link as stored.
  */
 export const StoredLinkThatIsNotAVideo: Story = {
   args: {

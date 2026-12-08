@@ -98,7 +98,7 @@ export const Clears: Story = {
   },
 }
 
-/** A value the API never wrote — a legacy import — degrades to unset, not a crash. */
+/** A value `mp-core` never wrote — a legacy import — degrades to unset, not a crash. */
 export const UnparseableValue: Story = {
   args: { value: 'not-a-date', 'aria-label': 'Travel Start' },
   play: ({ canvasElement }) => {

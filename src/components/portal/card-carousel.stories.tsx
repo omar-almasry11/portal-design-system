@@ -5,7 +5,7 @@ import { CardCarousel } from './card-carousel'
 import { ContentCard } from './content-card'
 
 // Story content reuses copy from the legacy home page; only the slider's first slide is real
-// slider copy, the other two stand in for the advertisements editors add in the CMS.
+// slider copy, the other two stand in for the advertisements editors add in Payload.
 const offers = [
   {
     title: 'Save Up to 50% on Luxury All-Inclusive Resorts in Riviera Maya',

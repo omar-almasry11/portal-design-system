@@ -13,11 +13,11 @@ const meta = {
     docs: {
       description: {
         component: `Shown on every portal page while a staff member is in a "View as user" session. The portal then
-shows the viewed user's pages and menu, read-only, and the server records every page opened.
+shows the viewed user's pages and menu, read-only, and \`mp-core\` records every page opened.
 
-**Use it for** the "View as user" notice in the portal shell only, with the values the server sends
-for the current user. The session is started and stopped in an admin tool, so there is no stop
-button; when it ends the page refreshes by itself.
+**Use it for** the "View as user" notice in the portal shell only, with the values from \`GET
+/api/v1/me/\`. The session is started and stopped in Django admin, so there is no stop button; when
+it ends the page refreshes by itself.
 
 **Don't use it for** any other notice or promotion; use \`Banner\`.
 

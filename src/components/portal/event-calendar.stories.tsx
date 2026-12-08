@@ -20,7 +20,7 @@ const meta = {
     docs: {
       description: {
         component: `
-One calendar for every date-indexed page (events, training, marketing): a FullCalendar month or week grid with the portal's colour tokens applied. Events and their category \`color\` come from the API; this component only renders them.
+One calendar for every date-indexed page (events, training, marketing): a FullCalendar month or week grid with the portal's colour tokens applied. Events and their category \`color\` come from \`mp-core\`; this component only renders them.
 
 **Use it for** the \`/calendar\` page. Pass \`onEventClick\` to handle a click yourself: it receives the event's \`id\`, and the event's \`url\` is then not followed.
 

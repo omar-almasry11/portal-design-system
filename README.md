@@ -5,7 +5,8 @@ member travel agencies and advisors use every day, documented in Storybook. Ever
 type style, space, corner and shadow is a named token in one file, every component uses only
 those tokens, and every documented example runs as an automated browser test.
 
-**Stack:** Next.js 16, React 19, TypeScript, Tailwind CSS 4, Radix, Storybook 11, Vitest 4.
+**Stack:** Next.js 16, React 19, TypeScript, Tailwind CSS 4, Radix, Storybook 11, Vitest 4. In the
+portal it sits on a Payload CMS for content and a Django API (`mp-core`) for data and permissions.
 
 ## What's inside
 

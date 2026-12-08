@@ -13,7 +13,7 @@ const meta = {
 \`EmptyState\` in a \`Card\` with a "Try again" button that calls Next's \`reset\` and re-renders the
 failed segment.
 
-**Use it for** route error boundaries only. the API and CMS clients fail soft to empty
+**Use it for** route error boundaries only. \`mp-core\` and Payload clients fail soft to empty
 states, so reaching this means something unexpected. The message stays member-facing: the error
 itself is logged, never shown.
 

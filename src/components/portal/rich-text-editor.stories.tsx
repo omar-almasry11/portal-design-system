@@ -8,7 +8,7 @@ import { RichTextEditor } from './rich-text-editor'
  * The rich-text control of every edit form (selling points, About, payment details…). It offers
  * meaning, never looks: bold, italic, lists and links, plus two heading levels in the `full`
  * preset. Text pasted from Word, Google Docs or a web page keeps its words and structure and loses
- * its fonts, colours, sizes, images and scripts. It writes only the HTML the API's sanitiser keeps.
+ * its fonts, colours, sizes, images and scripts. It writes only the HTML `mp-core`'s sanitiser keeps.
  */
 const meta = {
   title: 'Forms/RichTextEditor',
@@ -16,7 +16,7 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component: `The rich-text control of every edit form (selling points, About, payment details), built on Tiptap. It offers meaning, never looks: bold, italic, lists and links, plus two heading levels in the \`full\` preset. Pasted text keeps its words and structure and loses its fonts, colours, sizes, images and scripts. It writes only the HTML that the API's sanitiser keeps.
+        component: `The rich-text control of every edit form (selling points, About, payment details), built on Tiptap. It offers meaning, never looks: bold, italic, lists and links, plus two heading levels in the \`full\` preset. Pasted text keeps its words and structure and loses its fonts, colours, sizes, images and scripts. It writes only the HTML that \`mp-core\`'s sanitiser keeps.
 
 **Use it for** text that needs emphasis, lists or links.
 

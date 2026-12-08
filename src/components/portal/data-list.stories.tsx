@@ -63,7 +63,7 @@ const meta = {
     docs: {
       description: {
         component: `
-The directory pattern: a \`SearchFilterBar\`, a responsive card grid and \`DataPagination\`, with loading, error, empty and success states. It is presentational: pass \`items\`, \`status\` and \`page\`; filtering, sorting and paging happen on the server (the API), never here.
+The directory pattern: a \`SearchFilterBar\`, a responsive card grid and \`DataPagination\`, with loading, error, empty and success states. It is presentational: pass \`items\`, \`status\` and \`page\`; filtering, sorting and paging happen on the server (\`mp-core\`), never here.
 
 **Use it for** a searchable directory of cards. \`featured\` puts one card first in the grid, \`summary\` adds a line such as "Results 11" above it, and \`columns\` sets the most cards per row (3 by default).
 

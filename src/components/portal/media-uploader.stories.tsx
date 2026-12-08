@@ -48,7 +48,7 @@ const meta = {
       description: {
         component: `The upload area: a dropzone with a list of files under it, each uploading, done or failed. It only draws the state. The parent owns \`files\` and does the upload from \`onSelect\`.
 
-**Use it for** choosing files inside a form control. \`ImageField\` uses it in its panel, and \`PendingUploadField\` shows it disabled for uploads the API cannot store yet.
+**Use it for** choosing files inside a form control. \`ImageField\` uses it in its panel, and \`PendingUploadField\` shows it disabled for uploads \`mp-core\` cannot store yet.
 
 **Don't use it for** a record's single picture or banner (use \`ImageField\`) or for video links (use \`VideoUrlList\`).
 

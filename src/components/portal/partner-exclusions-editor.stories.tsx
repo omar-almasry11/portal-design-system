@@ -5,7 +5,7 @@ import { PartnerExclusionsEditor, type ExclusionChange } from './partner-exclusi
 
 /**
  * The partners an agency excludes from communications (the Partner communications card of
- * `/agency/edit`). Each change saves at once through the API's exclusions module, with a toast;
+ * `/agency/edit`). Each change saves at once through `mp-core`'s exclusions module, with a toast;
  * a refusal is undone on screen and shown under the field. It is not part of the form's values.
  */
 const meta = {
@@ -75,7 +75,7 @@ export const ExcludeAPartner: Story = {
   },
 }
 
-/** When the API refuses, the chip comes back off and the reason shows under the field. */
+/** When `mp-core` refuses, the chip comes back off and the reason shows under the field. */
 export const Refused: Story = {
   args: {
     onExclude: fn(async (): Promise<ExclusionChange> => ({

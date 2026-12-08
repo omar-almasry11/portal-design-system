@@ -106,7 +106,7 @@ const FILTERS: FilterDef[] = [
 const PAGE_SIZE = 6
 
 /**
- * Stands in for the API, which sends a real page the matching partners and the page count. A
+ * Stands in for `mp-core`, which sends a real page the matching partners and the page count. A
  * portal page never filters or counts a list in the browser; a story has no server to ask.
  */
 function matchingPartners({ search, filters }: SearchFilterState) {
