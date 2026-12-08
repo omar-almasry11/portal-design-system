@@ -60,3 +60,57 @@ export const brandTheme = create({
   inputTextColor: palette.nightSky,
   inputBorderRadius: 8,
 })
+
+// The dark roles of `tokens/theme.css`, copied the same way.
+const dark = {
+  canvas: '#1a1f2b', // --surface-canvas
+  raised: '#222836', // --surface-raised
+  hover: '#2e3546', // --surface-hover
+  active: '#3a4256', // --surface-active
+  foreground: '#f5f5f4', // --foreground
+  tertiary: '#a3a3b7', // --foreground-tertiary
+  border: '#76768b', // --border
+  action: '#ef5e17', // --action (--palette-tangerine)
+  actionInk: '#f47a42', // --action-ink
+}
+
+/** The docs pages when the toolbar's theme is Dark. The sidebar and toolbar stay light. */
+export const brandDarkTheme = create({
+  base: 'dark',
+
+  brandTitle: 'Ensemble Member Portal design system',
+  brandUrl: './',
+  brandImage: './storybook-assets/member-portal-logo.svg',
+  brandTarget: '_self',
+
+  colorPrimary: dark.action,
+  colorSecondary: dark.actionInk,
+
+  appBg: dark.canvas,
+  appContentBg: dark.raised,
+  appPreviewBg: dark.canvas,
+  appBorderColor: dark.active,
+  appBorderRadius: 10,
+
+  fontBase: '"Inter", ui-sans-serif, system-ui, -apple-system, sans-serif',
+  fontCode: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
+
+  textColor: dark.foreground,
+  textInverseColor: dark.canvas,
+  textMutedColor: dark.tertiary,
+
+  barBg: dark.raised,
+  barTextColor: dark.tertiary,
+  barHoverColor: dark.foreground,
+  barSelectedColor: dark.actionInk,
+
+  buttonBg: dark.raised,
+  buttonBorder: dark.border,
+  booleanBg: dark.canvas,
+  booleanSelectedBg: dark.active,
+
+  inputBg: dark.raised,
+  inputBorder: dark.border,
+  inputTextColor: dark.foreground,
+  inputBorderRadius: 8,
+})

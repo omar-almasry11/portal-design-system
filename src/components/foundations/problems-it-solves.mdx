@@ -1,0 +1,141 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Getting Started/Problems it solves" />
+
+# Problems it solves
+
+The library exists because of problems people had with the old portal. Each one below is solved
+once, in a component, so every page that uses the component gets the fix.
+
+## For the people using the portal
+
+<table className="sb-unstyled ds-table ds-table-prose">
+  <thead>
+    <tr>
+      <th scope="col">The problem</th>
+      <th scope="col">What they need</th>
+      <th scope="col">How the system answers</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">A save fails and the person can't find the field that is wrong</th>
+      <td>To be taken to the field, on a form of any length</td>
+      <td>
+        Every form shows one error summary at the top. It lists each section with a problem and each
+        field under it; selecting a field scrolls to it and puts the cursor in it. The section's
+        card turns red and says how many fields need attention. See{' '}
+        <a href="?path=/docs/forms-formerrorsummary--docs">FormErrorSummary</a> and{' '}
+        <a href="?path=/story/forms-entityform--error-summary-links-to-the-field">
+          the summary inside a form
+        </a>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">The error message doesn't say what to do</th>
+      <td>A message in plain words, in their language, next to the field</td>
+      <td>
+        The server answers with a code for each problem, and one catalogue holds the sentence for
+        each code in English and French. The check made while typing and the server's answer use the
+        same sentence, so a field never shows two wordings for one problem.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">A list is empty and the page looks broken</th>
+      <td>To know whether there is nothing, nothing matched, or something failed</td>
+      <td>
+        Loading, empty, error and success are four separate states on every list. See{' '}
+        <a href="?path=/docs/patterns-page-states--docs">Page states</a> and{' '}
+        <a href="?path=/docs/feedback-status-emptystate--docs">EmptyState</a>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Every page works a little differently</th>
+      <td>To learn a control once and find it the same everywhere</td>
+      <td>
+        One table, one list, one pagination, one confirmation dialog, one address control. A page is
+        put together from them, never from its own copy.
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+## For the marketing team
+
+<table className="sb-unstyled ds-table ds-table-prose">
+  <thead>
+    <tr>
+      <th scope="col">The problem</th>
+      <th scope="col">What they need</th>
+      <th scope="col">How the system answers</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">
+        People type the same thing in different ways: a handle, a link, a link to the wrong site
+      </th>
+      <td>Clean, consistent data they can use without fixing it by hand</td>
+      <td>
+        Phone, email, link and social fields are checked the moment the person leaves the field, and
+        again by the server, with the same rules. A social field takes a handle or a link and stores
+        the profile link; a link to another site is refused with a message that names the right one.
+        See <a href="?path=/docs/forms-fieldrenderer--docs">FieldRenderer</a>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Changing a content page needs a developer</th>
+      <td>To update the pages they own, by themselves, without breaking the layout</td>
+      <td>
+        Content pages are built from a fixed set of designed blocks. An editor picks a block and
+        fills in its fields in the CMS; the portal draws it with the library's components. There is
+        no free HTML, so a page cannot drift from the design. See the blocks under{' '}
+        <a href="?path=/docs/features-blocks-testimonialcarousel--docs">Features, Blocks</a>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+## For the people building the portal
+
+<table className="sb-unstyled ds-table ds-table-prose">
+  <thead>
+    <tr>
+      <th scope="col">The problem</th>
+      <th scope="col">What they need</th>
+      <th scope="col">How the system answers</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Brand colours and sizes written by hand drift apart</th>
+      <td>One place a value is decided</td>
+      <td>
+        Components name a token role, never a value, and a lint rule refuses anything else. See{' '}
+        <a href="?path=/docs/getting-started-how-tokens-work--docs">How tokens work</a>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Accessibility is checked late, if at all</th>
+      <td>Problems caught before a page ships</td>
+      <td>
+        Every example in this Storybook runs as a browser test with an accessibility scan, in light
+        and in dark. See <a href="?path=/docs/getting-started-accessibility--docs">Accessibility</a>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Nobody knows which component to pick, so a new one gets built</th>
+      <td>To find the right one quickly</td>
+      <td>
+        Every component page says what it is for, what it is not for, and which component to use
+        instead. Where several components do similar jobs, a guide compares them, starting with{' '}
+        <a href="?path=/docs/feedback-status-choosing-a-message--docs">Choosing a message</a>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<div className="sb-unstyled ds-callout">
+  Adding a problem here? Describe it from the person's side, say what they need, and link to the
+  component or story that shows the answer working.
+</div>

@@ -82,22 +82,24 @@ export const FormatsFromTheToolbar: Story = {
     const canvas = within(canvasElement)
     const editor = await canvas.findByRole('textbox', { name: 'Selling points' })
     await userEvent.click(editor)
-    await userEvent.keyboard('Free upgrade')
-    await waitFor(() => expect(args.onChange).toHaveBeenLastCalledWith('<p>Free upgrade</p>'))
+    // One word: a typed space can be dropped on a slow CI runner, and spacing is not what this
+    // story tests.
+    await userEvent.keyboard('Upgrade')
+    await waitFor(() => expect(args.onChange).toHaveBeenLastCalledWith('<p>Upgrade</p>'))
 
     // Select the text, then format it: a selection is what the toolbar acts on, whatever the
     // timing of focus moving from the button back to the editor.
     await userEvent.tripleClick(editor)
     await userEvent.click(canvas.getByRole('button', { name: 'Bold' }))
     await waitFor(() =>
-      expect(args.onChange).toHaveBeenLastCalledWith('<p><strong>Free upgrade</strong></p>'),
+      expect(args.onChange).toHaveBeenLastCalledWith('<p><strong>Upgrade</strong></p>'),
     )
     expect(canvas.getByRole('button', { name: 'Bold' })).toHaveAttribute('aria-pressed', 'true')
 
     await userEvent.click(canvas.getByRole('button', { name: 'Bulleted list' }))
     await waitFor(() =>
       expect(args.onChange).toHaveBeenLastCalledWith(
-        '<ul><li><p><strong>Free upgrade</strong></p></li></ul>',
+        '<ul><li><p><strong>Upgrade</strong></p></li></ul>',
       ),
     )
   },

@@ -1,6 +1,8 @@
 import { Check, CircleAlert, Info, Sparkles } from 'lucide-react'
 import type { CSSProperties, ReactNode } from 'react'
 
+import { lightScope } from '@/components/foundations/token-source'
+
 /*
  * Illustrations for Foundations › Colour › Applying colour.
  *
@@ -334,7 +336,10 @@ function StateSwatch({ set, index }: { set: StateSet; index: number }) {
 export function StatesFigure({ theme = 'light' }: { theme?: 'light' | 'dark' }) {
   return (
     <Figure label={`Default, hover and pressed roles in the ${theme} theme`}>
-      <div className={theme === 'dark' ? 'dark ds-states ds-states-dark' : 'ds-states'}>
+      <div
+        className={theme === 'dark' ? 'dark ds-states ds-states-dark' : 'ds-states ds-scope-light'}
+        style={theme === 'dark' ? undefined : lightScope}
+      >
         {STATE_SETS.map((set) => (
           <div key={set.label} className="ds-state-set">
             <p className="ds-figure-label">{set.label}</p>
@@ -524,7 +529,10 @@ const BRAND_TILES = [
 export function BrandFigure({ theme = 'light' }: { theme?: 'light' | 'dark' }) {
   return (
     <Figure label={`Brand surfaces and their ink in the ${theme} theme`}>
-      <ul className={theme === 'dark' ? 'dark ds-tiles ds-states-dark' : 'ds-tiles'}>
+      <ul
+        className={theme === 'dark' ? 'dark ds-tiles ds-states-dark' : 'ds-tiles ds-scope-light'}
+        style={theme === 'dark' ? undefined : lightScope}
+      >
         {BRAND_TILES.map((tile) => (
           <li key={tile.surface}>
             <span

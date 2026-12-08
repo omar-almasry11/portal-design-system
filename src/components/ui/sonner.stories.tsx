@@ -48,6 +48,13 @@ an action could not be completed. Do not mount a second \`Toaster\`.
 **Don't use it for** validation errors, which belong on the field, a decision the user must make
 (use \`ConfirmDialog\`), or a notice that should stay on the page (use \`Banner\`).
 
+**Behaviour** A toast opens in a corner of the window, above the page, and goes by itself after a
+few seconds. It never takes focus and never stops the person working. Several toasts stack.
+
+**Content** One short sentence that says what happened, naming the thing: "Profile saved", not
+"Success". No title and body pair, and nothing the person must read to carry on, because it
+disappears.
+
 **Accessibility** Toasts appear in a labelled live region, where screen readers announce them; the
 root layout names it with \`containerAriaLabel\`. Each kind has its own icon, so the meaning does
 not rest on colour.`,

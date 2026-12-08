@@ -1,0 +1,215 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+
+import * as BannerStories from '../portal/banner.stories'
+import * as EmptyStateStories from '../portal/empty-state.stories'
+import * as FormErrorSummaryStories from '../portal/form-error-summary.stories'
+
+<Meta title="Feedback & Status/Choosing a message" />
+
+# Choosing a message
+
+The portal has six ways to tell a person something. They differ in how much they interrupt, where
+they sit and how long they stay. Pick by what the person needs, not by how the message should
+look.
+
+## Three rules
+
+<div className="sb-unstyled ds-grid">
+  <div className="ds-card">
+    <p className="ds-card-title">Interrupt only for a decision</p>
+    <div className="ds-card-text">
+      A message stops the page only when the person must answer before anything else can happen.
+      Everything else sits in the page or passes by.
+    </div>
+  </div>
+  <div className="ds-card">
+    <p className="ds-card-title">Say it where it applies</p>
+    <div className="ds-card-text">
+      A problem with a field is on the field. A notice about a page is on that page. Nothing about
+      one page is shown on every page.
+    </div>
+  </div>
+  <div className="ds-card">
+    <p className="ds-card-title">Say what to do next</p>
+    <div className="ds-card-text">
+      The title says what happened or what is on offer. If the person can act on it, the action is
+      named after what it does, never "OK" or "Click here".
+    </div>
+  </div>
+</div>
+
+## Start from the situation
+
+<table className="sb-unstyled ds-table">
+  <thead>
+    <tr>
+      <th scope="col">The situation</th>
+      <th scope="col">Use</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Something the person just did worked, or could not be done</th>
+      <td>
+        A toast (<a href="?path=/docs/overlay-toaster--docs">Toaster</a>)
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">The person is about to lose or delete something</th>
+      <td>
+        <a href="?path=/docs/overlay-confirmdialog--docs">ConfirmDialog</a>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">A save was refused because of what is in the form</th>
+      <td>
+        <a href="?path=/docs/forms-formerrorsummary--docs">FormErrorSummary</a>, with the message on
+        each field
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">A notice or a promotion that belongs to one page</th>
+      <td>
+        <a href="?path=/docs/feedback-status-banner--docs">Banner</a>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">An announcement or ad an editor schedules for chosen pages</th>
+      <td>
+        <code>AnnouncementPopup</code>, which lives in the portal app because it reads its schedule
+        from the CMS
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">There is nothing to show, or the data could not be loaded</th>
+      <td>
+        <a href="?path=/docs/feedback-status-emptystate--docs">EmptyState</a>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">The page itself failed to render</th>
+      <td>
+        <a href="?path=/docs/feedback-status-routeerror--docs">RouteError</a>, from the route's
+        error boundary only
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+## Side by side
+
+<table className="sb-unstyled ds-table">
+  <thead>
+    <tr>
+      <th scope="col">Component</th>
+      <th scope="col">Where it sits</th>
+      <th scope="col">Stops the page</th>
+      <th scope="col">How it goes away</th>
+      <th scope="col">Announced to a screen reader</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Toast</th>
+      <td>A corner of the window, above the page</td>
+      <td>No</td>
+      <td>By itself after a few seconds</td>
+      <td>Yes, without interrupting</td>
+    </tr>
+    <tr>
+      <th scope="row">ConfirmDialog</th>
+      <td>Centre of the window, over a dimmed page</td>
+      <td>Yes</td>
+      <td>The person confirms or cancels</td>
+      <td>Yes, and focus moves to Cancel</td>
+    </tr>
+    <tr>
+      <th scope="row">FormErrorSummary</th>
+      <td>Top of the form</td>
+      <td>No</td>
+      <td>Each field leaves the list as it is fixed; the summary goes with the last one</td>
+      <td>Yes, and focus moves to it</td>
+    </tr>
+    <tr>
+      <th scope="row">Banner</th>
+      <td>In the page, in the flow of the content</td>
+      <td>No</td>
+      <td>It stays; the page decides whether to draw it</td>
+      <td>No, it is ordinary content</td>
+    </tr>
+    <tr>
+      <th scope="row">AnnouncementPopup</th>
+      <td>Centre of the window, over a dimmed page</td>
+      <td>Yes, until closed</td>
+      <td>Close button, Escape, a click outside, or its own button</td>
+      <td>Yes, as a dialog named by its title</td>
+    </tr>
+    <tr>
+      <th scope="row">EmptyState</th>
+      <td>Where the content would have been</td>
+      <td>No</td>
+      <td>When there is content to show</td>
+      <td>No, it is ordinary content</td>
+    </tr>
+  </tbody>
+</table>
+
+## Common mix-ups
+
+<table className="sb-unstyled ds-table">
+  <thead>
+    <tr>
+      <th scope="col">Don't</th>
+      <th scope="col">Do</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Show a toast for a field that is wrong. It disappears before the person finds the field.
+      </td>
+      <td>Put the message on the field; a form with sections gets the error summary too.</td>
+    </tr>
+    <tr>
+      <td>Open a dialog to say that something worked.</td>
+      <td>Show a success toast and leave the person where they are.</td>
+    </tr>
+    <tr>
+      <td>Use a pop-up for a promotion that should stay available.</td>
+      <td>Use a Banner on the page it belongs to.</td>
+    </tr>
+    <tr>
+      <td>Stack several banners at the top of a page.</td>
+      <td>
+        Show one banner per place. Several calls to action side by side are a{' '}
+        <code>FeatureGrid</code>.
+      </td>
+    </tr>
+    <tr>
+      <td>Use a warning Banner for data that failed to load.</td>
+      <td>Use an EmptyState with a "Try again" link where the data would have been.</td>
+    </tr>
+    <tr>
+      <td>Build an "are you sure?" from Dialog or AlertDialog.</td>
+      <td>Use ConfirmDialog, so the button order and focus are the same everywhere.</td>
+    </tr>
+  </tbody>
+</table>
+
+## What they look like
+
+The three that sit in the page. The toast, the dialog and the pop-up open above the page; see
+them on their own pages and in [Confirmation and
+feedback](?path=/docs/patterns-confirmation-and-feedback--docs).
+
+### Banner
+
+<Canvas of={BannerStories.Default} />
+
+### EmptyState
+
+<Canvas of={EmptyStateStories.NoResults} />
+
+### FormErrorSummary
+
+<Canvas of={FormErrorSummaryStories.Default} />

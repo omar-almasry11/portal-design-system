@@ -20,6 +20,14 @@ partner feedback prompt on \`/partners\`, and page-level notices.
 **Don't use it for** a grid of call-to-action cards (use \`FeatureGrid\`), confirming something that
 just happened (use a toast, see \`Toaster\`).
 
+**Behaviour** It sits in the page, in the flow of the content, and scrolls with it. It never
+covers anything and has no close button: the page decides whether to draw it. Show one banner per
+place; do not stack them.
+
+**Content** The title says the offer or the notice in one line and can stand alone. The
+description is optional, one or two sentences. One action at most, named after what it does. French
+runs longer than English, so leave room for a title that wraps.
+
 **Accessibility** The title is an \`h3\`. The banner is static content with no live-region role, so
 it is not announced when it appears. The \`warning\` tone is colour only: say what is wrong in the
 title.`,

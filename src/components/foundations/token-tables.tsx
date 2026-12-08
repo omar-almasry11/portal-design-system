@@ -15,6 +15,7 @@ import {
   rolesUsing,
   themeNames,
   themeTokens,
+  lightScope,
 } from '@/components/foundations/token-source'
 import { TYPE_ROLES } from '@/components/foundations/type-roles'
 
@@ -230,13 +231,15 @@ function swatchStyle(token: ColorToken): CSSProperties {
   return { background: own, color: token.pairedWith ? `var(--${token.pairedWith})` : undefined }
 }
 
-/** The role in light and, under a `.dark` scope, in dark. */
+/** The role in a light scope and in a `.dark` scope, whatever the page's theme. */
 function ColorSample({ token }: { token: ColorToken }) {
   const text = token.kind === 'ink' || token.kind === 'disabled' || token.pairedWith ? 'Aa' : ''
   return (
     <span className="ds-sample-pair" aria-hidden="true">
-      <span className="ds-sample" style={swatchStyle(token)}>
-        {text}
+      <span className="ds-sample-scope ds-scope-light" style={lightScope}>
+        <span className="ds-sample" style={swatchStyle(token)}>
+          {text}
+        </span>
       </span>
       <span className="dark ds-sample-scope">
         <span className="ds-sample" style={swatchStyle(token)}>

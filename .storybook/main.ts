@@ -24,7 +24,14 @@ const config: StorybookConfig = {
       method: 'alphabetical',
       order: [
         'Getting Started',
-        ['Introduction', 'How tokens work', 'Accessibility', 'Component status', "What's new"],
+        [
+          'Introduction',
+          'Problems it solves',
+          'How tokens work',
+          'Accessibility',
+          'Component status',
+          "What's new",
+        ],
         'Foundations',
         [
           'Colour',
@@ -44,6 +51,7 @@ const config: StorybookConfig = {
         'Container',
         'Content',
         'Feedback & Status',
+        ['Choosing a message'],
         'Form Controls',
         'Forms',
         'Layout',

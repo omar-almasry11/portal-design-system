@@ -1,5 +1,7 @@
 // The token file's own source. The reference pages read every name and value from it, so a
 // table cannot drift from `theme.css`: it has no copy of the tokens of its own.
+import type { CSSProperties } from 'react'
+
 import themeSource from '../../../tokens/theme.css?raw'
 
 export type Declarations = Map<string, string>
@@ -21,6 +23,15 @@ function block(selector: string): Declarations {
 
 /** Runtime variables in the light theme: palette values, colour roles, fonts, elevation, motion. */
 export const lightTokens = block(':root')
+/**
+ * Every light value as inline custom properties: put on an element, it makes that element a
+ * light scope whatever the page's theme, the way the `dark` class makes a dark one. The pages use
+ * it where a light sample sits beside a dark one, so the pair still reads when Storybook's
+ * toolbar is set to Dark.
+ */
+export const lightScope = Object.fromEntries(
+  [...lightTokens].map(([name, value]) => [`--${name}`, value]),
+) as CSSProperties
 /** The roles the dark theme gives another value. */
 export const darkTokens = block('.dark')
 /** The names Tailwind turns into classes: `color-*`, `text-*`, `spacing-*`, `radius-*`, … */

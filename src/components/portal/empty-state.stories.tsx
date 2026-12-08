@@ -30,6 +30,13 @@ in a new component per page.
 
 **Don't use it for** a route that failed to render (use \`RouteError\`).
 
+**Behaviour** It sits where the content would have been and takes that space. It is ordinary
+content: nothing opens, nothing is announced, and it goes when there is something to show.
+
+**Content** The title says which case this is: nothing yet, nothing matched, or could not load. The
+description says what the person can do about it. Offer one action at most, such as clearing the
+filters or trying again.
+
 **Accessibility** The title is a paragraph by default. When the state is the whole page body, put
 it in a \`Card\` and set \`headingLevel\`: 2 inside the portal shell, 1 on a full-page notice outside
 it.`,

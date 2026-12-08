@@ -20,6 +20,13 @@ const meta = {
 
 **Don't use it for** the message under one field (use \`FormMessage\`) or for a successful save, which the page confirms itself.
 
+**Behaviour** It appears at the top of the form after a failed save and takes focus. A field leaves
+the list as soon as it is fixed, and the summary goes when none are left.
+
+**Content** The title says the save did not go through. Each line is the field's label and its
+message, the same sentence shown on the field. A message says what to enter, not only that the
+value is wrong.
+
 **Accessibility** It has \`role="alert"\`, so it is announced when it appears. It can take focus without joining the tab order, and \`EntityForm\` moves focus to it after a failed save.`,
       },
     },

@@ -5,6 +5,28 @@ body,
   background: var(--story-canvas);
 }
 
+/*
+ * The dark theme, from the toolbar: the documentation chrome takes the portal's dark roles, so a
+ * written page and a token page read in dark the way the portal does.
+ */
+.dark {
+  --docs-canvas: var(--surface-canvas);
+  --docs-surface: var(--surface-raised);
+  --docs-inset: var(--surface-hover);
+  --docs-border: var(--surface-active);
+  --docs-text: var(--foreground);
+  --docs-muted: var(--foreground-tertiary);
+  --docs-detail: var(--foreground-tertiary);
+  --docs-accent: var(--action-ink);
+  --docs-positive: var(--success-hover);
+  --docs-negative: var(--destructive);
+  --story-canvas: var(--surface-canvas);
+}
+
+.dark .foundation-page {
+  color-scheme: dark;
+}
+
 /* In the dark theme a story sits on the portal's dark canvas, as it would in the app. */
 .dark body,
 .dark .sbdocs-preview {
@@ -159,6 +181,15 @@ body:has(.foundation-page)::-webkit-scrollbar-thumb {
 
 .ds-table td {
   color: var(--docs-muted);
+}
+
+/* A table whose row headings are sentences: they wrap, and the columns keep fixed shares. */
+.ds-table-prose {
+  table-layout: fixed;
+}
+
+.ds-table-prose tbody th {
+  white-space: normal;
 }
 
 .ds-table code {
@@ -1028,6 +1059,14 @@ tr:hover .ds-motion-sample {
 
 .ds-states-dark {
   padding: 1.5rem;
+  background: var(--surface-canvas);
+  border-radius: 0.5rem;
+}
+
+/* A light example on a dark page gets a light panel, as the dark example does on a light page. */
+.dark .ds-scope-light:is(.ds-states, .ds-tiles) {
+  padding: 1.5rem;
+  color: var(--foreground);
   background: var(--surface-canvas);
   border-radius: 0.5rem;
 }

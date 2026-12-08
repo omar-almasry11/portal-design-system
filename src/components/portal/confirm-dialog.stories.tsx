@@ -47,6 +47,14 @@ actions that lose data or can't be undone.
 
 **Don't use it for** content or forms over the page (use \`Dialog\`).
 
+**Behaviour** It opens in the centre of the window over a dimmed page and stops the page until the
+person answers. Cancel, Escape, the close button and a click outside all close it without
+confirming. Focus returns to where it was when the dialog opened.
+
+**Content** The title asks the question and names the thing: "Delete this offer?". The description
+says what will happen and whether it can be undone. The confirm button repeats the action
+("Delete offer"), never "OK" or "Yes".
+
 **Accessibility** It has the \`alertdialog\` role and is named by its title. Focus opens on Cancel,
 so Enter never confirms by accident. Cancel, Escape, the close button and a click outside all
 close it without confirming, and focus returns to whatever opened it.`,
