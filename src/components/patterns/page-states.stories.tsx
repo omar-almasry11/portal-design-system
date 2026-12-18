@@ -24,7 +24,7 @@ const OFFERS: Offer[] = [
   {
     id: 'offer-1',
     title: 'Bonus commission on Mediterranean sailings',
-    partner: 'Harbourline Cruises',
+    partner: 'Quillmere Cruises',
     kind: 'Advisor incentive',
     dates: 'Book by 31 March',
     headline: 'Earn an extra 3% on every balcony stateroom booked this spring.',
@@ -33,7 +33,7 @@ const OFFERS: Offer[] = [
   {
     id: 'offer-2',
     title: 'Fourth night free at the lagoon villas',
-    partner: 'Palmera Resorts',
+    partner: 'Palmwick Resorts',
     kind: 'Client offer',
     dates: 'Travel until 30 June',
     headline: 'Your clients stay four nights and pay for three, with breakfast included.',
@@ -42,7 +42,7 @@ const OFFERS: Offer[] = [
   {
     id: 'offer-3',
     title: 'Family savings on small-group safaris',
-    partner: 'Acacia Trails',
+    partner: 'Thornveld Trails',
     kind: 'Client offer',
     dates: 'Book by 15 April',
     headline: 'Children under twelve travel at half price on eight-day departures.',
@@ -51,7 +51,7 @@ const OFFERS: Offer[] = [
   {
     id: 'offer-4',
     title: 'Complimentary transfers on beach escapes',
-    partner: 'Coral Bay Holidays',
+    partner: 'Coralwick Holidays',
     kind: 'Client offer',
     dates: 'Travel until 31 August',
     headline: 'Private airport transfers are on us for every seven-night stay.',
@@ -69,7 +69,7 @@ const OFFERS: Offer[] = [
   {
     id: 'offer-6',
     title: 'Resort credit for winter sun stays',
-    partner: 'Solana Hotels',
+    partner: 'Solvarra Hotels',
     kind: 'Client offer',
     dates: 'Travel from 1 November',
     headline: 'A resort credit for each room, to spend on dining and the spa.',

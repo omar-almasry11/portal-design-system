@@ -35,7 +35,7 @@ const TYPE_LABELS: Record<Partner['type'], string> = {
 const PARTNERS: Partner[] = [
   {
     id: 'p1',
-    name: 'Harbourline Cruises',
+    name: 'Quillmere Cruises',
     type: 'cruise',
     country: 'US',
     place: 'Miami, United States',
@@ -43,12 +43,12 @@ const PARTNERS: Partner[] = [
   },
   {
     id: 'p2',
-    name: 'Palmera Resorts',
+    name: 'Palmwick Resorts',
     type: 'hotel',
     country: 'US',
     place: 'San Diego, United States',
   },
-  { id: 'p3', name: 'Acacia Trails', type: 'tour', country: 'KE', place: 'Nairobi, Kenya' },
+  { id: 'p3', name: 'Thornveld Trails', type: 'tour', country: 'KE', place: 'Nairobi, Kenya' },
   {
     id: 'p4',
     name: 'Northwind Voyages',
@@ -56,27 +56,27 @@ const PARTNERS: Partner[] = [
     country: 'CA',
     place: 'Vancouver, Canada',
   },
-  { id: 'p5', name: 'Solana Hotels', type: 'hotel', country: 'IT', place: 'Florence, Italy' },
+  { id: 'p5', name: 'Solvarra Hotels', type: 'hotel', country: 'IT', place: 'Florence, Italy' },
   {
     id: 'p6',
-    name: 'Maple Crest Air',
+    name: 'Ambervale Air',
     type: 'air',
     country: 'CA',
     place: 'Toronto, Canada',
     strategic: true,
   },
-  { id: 'p7', name: 'Tessera Journeys', type: 'tour', country: 'IT', place: 'Rome, Italy' },
+  { id: 'p7', name: 'Tesselin Journeys', type: 'tour', country: 'IT', place: 'Rome, Italy' },
   {
     id: 'p8',
-    name: 'Coral Bay Holidays',
+    name: 'Coralwick Holidays',
     type: 'tour',
     country: 'US',
     place: 'Honolulu, United States',
   },
-  { id: 'p9', name: 'Lakeshore Inns', type: 'hotel', country: 'CA', place: 'Kelowna, Canada' },
+  { id: 'p9', name: 'Loonmere Inns', type: 'hotel', country: 'CA', place: 'Kelowna, Canada' },
   {
     id: 'p10',
-    name: 'Bluewater River Cruises',
+    name: 'Willowmere River Cruises',
     type: 'cruise',
     country: 'IT',
     place: 'Venice, Italy',
@@ -213,14 +213,14 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {
   play: async ({ canvas, userEvent }) => {
     await expect(canvas.getByText('Results 10')).toBeVisible()
-    await expect(canvas.getByRole('heading', { name: 'Harbourline Cruises' })).toBeVisible()
+    await expect(canvas.getByRole('heading', { name: 'Quillmere Cruises' })).toBeVisible()
 
     await userEvent.click(canvas.getByRole('link', { name: '2' }))
 
     await waitFor(() =>
-      expect(canvas.getByRole('heading', { name: 'Bluewater River Cruises' })).toBeVisible(),
+      expect(canvas.getByRole('heading', { name: 'Willowmere River Cruises' })).toBeVisible(),
     )
-    await expect(canvas.queryByRole('heading', { name: 'Harbourline Cruises' })).toBeNull()
+    await expect(canvas.queryByRole('heading', { name: 'Quillmere Cruises' })).toBeNull()
   },
 }
 
@@ -248,7 +248,7 @@ export const NoResults: Story = {
     await userEvent.clear(canvas.getByRole('searchbox'))
 
     await waitFor(() =>
-      expect(canvas.getByRole('heading', { name: 'Maple Crest Air' })).toBeVisible(),
+      expect(canvas.getByRole('heading', { name: 'Ambervale Air' })).toBeVisible(),
     )
   },
 }

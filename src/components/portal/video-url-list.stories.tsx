@@ -100,7 +100,7 @@ export const RefusesAChannel: Story = {
     const canvas = within(canvasElement)
     const box = canvas.getByRole('textbox', { name: /paste a youtube or vimeo link/i })
 
-    await userEvent.type(box, 'https://www.youtube.com/@sofitelstjameslondon5902{Enter}')
+    await userEvent.type(box, 'https://www.youtube.com/@kingsmerelondon{Enter}')
     expect(canvas.getByRole('alert')).toHaveTextContent(/not a single video/)
     expect(box).toHaveAttribute('aria-invalid', 'true')
     expect(canvas.queryByRole('list')).toBeNull()
@@ -113,7 +113,7 @@ export const RefusesAChannel: Story = {
  */
 export const StoredLinkThatIsNotAVideo: Story = {
   args: {
-    value: ['https://royal-mansour.keepeek.com/b1yCZA5uX', 'https://vimeo.com/76979871'],
+    value: ['https://media.opaline.example/library', 'https://vimeo.com/76979871'],
   },
   play: ({ canvasElement }) => {
     const canvas = within(canvasElement)

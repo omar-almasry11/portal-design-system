@@ -36,7 +36,7 @@ export const Default: Story = {
   render: () => (
     <HoverCard>
       <HoverCardTrigger href="#partner" className="text-link link-hover-underline">
-        AmaWaterways
+        Riverwyn Waterways
       </HoverCardTrigger>
       <HoverCardContent className="text-copy-14">
         Award-winning river cruise line — 25+ ships across Europe, Asia, and Africa.

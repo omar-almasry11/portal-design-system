@@ -6,22 +6,22 @@ import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious
 
 const offers = [
   {
-    partner: 'Aurelia Cruises',
+    partner: 'Velmora Cruises',
     title: 'Mediterranean spring sailings',
     detail: 'Bonus commission on balcony suites booked before the end of March.',
   },
   {
-    partner: 'Harbourline Hotels',
+    partner: 'Quillmere Hotels',
     title: 'Third night on the house',
     detail: 'For advisors booking city stays of three nights or more.',
   },
   {
-    partner: 'Summit Rail Journeys',
+    partner: 'Highmoor Rail Journeys',
     title: 'Alpine routes for groups',
     detail: 'Group rates from eight travellers, with a dedicated partner contact.',
   },
   {
-    partner: 'Solstice Expeditions',
+    partner: 'Glimmerfjord Expeditions',
     title: 'Early access to polar departures',
     detail: 'Hold cabins for your clients a week before general release.',
   },

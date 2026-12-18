@@ -83,7 +83,7 @@ export const WithToneAndAction: StoryObj = {
         tone="neutral"
         icon={<CircleAlert />}
         label="Top Opportunities"
-        value={<span className="text-label-16">Meridian River Journeys</span>}
+        value={<span className="text-label-16">Meridale River Journeys</span>}
         action={{ label: 'View', href: '#opportunities' }}
       />
     </StatRow>

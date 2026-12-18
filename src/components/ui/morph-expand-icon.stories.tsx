@@ -92,9 +92,9 @@ export const FromTrigger: Story = {
         <MorphExpandIconFromTrigger triggerSlot="collapsible-trigger" />
       </CollapsibleTrigger>
       <CollapsibleContent className="text-copy-14 mt-1 flex flex-col gap-1 ps-3">
-        <span className="py-1">Aurelia Cruises</span>
-        <span className="py-1">Harbourline Hotels</span>
-        <span className="py-1">Summit Rail Journeys</span>
+        <span className="py-1">Velmora Cruises</span>
+        <span className="py-1">Quillmere Hotels</span>
+        <span className="py-1">Highmoor Rail Journeys</span>
       </CollapsibleContent>
     </Collapsible>
   ),
@@ -104,7 +104,7 @@ export const FromTrigger: Story = {
     const collapsed = path?.getAttribute('d')
 
     await userEvent.click(trigger)
-    await expect(await canvas.findByText('Aurelia Cruises')).toBeVisible()
+    await expect(await canvas.findByText('Velmora Cruises')).toBeVisible()
     await waitFor(() => expect(path).not.toHaveAttribute('d', collapsed))
   },
 }

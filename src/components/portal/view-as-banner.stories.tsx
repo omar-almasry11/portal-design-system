@@ -32,7 +32,7 @@ eye icon is hidden from screen readers, and the end time is shown in the browser
     a11y: { test: 'error' },
   },
   args: {
-    name: 'Jordan Lee',
+    name: 'Casey Morrow',
     company: 'Northwind Travel (100234)',
     expiresAt: IN_TWENTY_MINUTES,
   },
@@ -47,7 +47,7 @@ export const Default: Story = {
     const canvas = within(canvasElement)
     const banner = canvas.getByRole('status')
     await expect(banner).toHaveTextContent(
-      'You are viewing the portal as Jordan Lee, Northwind Travel (100234).',
+      'You are viewing the portal as Casey Morrow, Northwind Travel (100234).',
     )
     await expect(banner).toHaveTextContent('This session ends at')
     await expect(canvas.queryByRole('button')).toBeNull()
@@ -59,7 +59,7 @@ export const WithoutCompany: Story = {
   args: { company: undefined },
   play: async ({ canvasElement }) => {
     await expect(within(canvasElement).getByRole('status')).toHaveTextContent(
-      'You are viewing the portal as Jordan Lee. Read-only',
+      'You are viewing the portal as Casey Morrow. Read-only',
     )
   },
 }
@@ -68,7 +68,7 @@ export const French: Story = {
   globals: { locale: 'fr' },
   play: async ({ canvasElement }) => {
     const banner = within(canvasElement).getByRole('status')
-    await expect(banner).toHaveTextContent('Vous consultez le portail en tant que Jordan Lee')
+    await expect(banner).toHaveTextContent('Vous consultez le portail en tant que Casey Morrow')
     await expect(banner).toHaveTextContent('Cette session se termine à')
   },
 }

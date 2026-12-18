@@ -13,16 +13,16 @@ import {
 } from './table'
 
 const advisors = [
-  { name: 'Camille Fontaine', role: 'Agency owner', email: 'camille@northwind.example' },
-  { name: 'Idris Okafor', role: 'Advisor', email: 'idris@northwind.example' },
-  { name: 'Marta Lindqvist', role: 'Advisor', email: 'marta@northwind.example' },
-  { name: 'Tomas Rivera', role: 'Agency manager', email: 'tomas@northwind.example' },
+  { name: 'Odette Laurier', role: 'Agency owner', email: 'odette@northwind.example' },
+  { name: 'Tobi Adeyemi', role: 'Advisor', email: 'tobi@northwind.example' },
+  { name: 'Sigrid Ekholm', role: 'Advisor', email: 'sigrid@northwind.example' },
+  { name: 'Mateo Salas', role: 'Agency manager', email: 'mateo@northwind.example' },
 ]
 
 const sales = [
-  { partner: 'Aurelia Cruises', bookings: 42, sales: '$318,400' },
-  { partner: 'Harbourline Hotels', bookings: 67, sales: '$96,250' },
-  { partner: 'Summit Rail Journeys', bookings: 18, sales: '$54,900' },
+  { partner: 'Velmora Cruises', bookings: 42, sales: '$318,400' },
+  { partner: 'Quillmere Hotels', bookings: 67, sales: '$96,250' },
+  { partner: 'Highmoor Rail Journeys', bookings: 18, sales: '$54,900' },
 ]
 
 function AdvisorRows({ selected }: { selected?: string }) {
@@ -155,11 +155,11 @@ export const WithFooter: Story = {
 export const SelectedRow: Story = {
   render: (args) => (
     <Table {...args}>
-      <AdvisorRows selected="Idris Okafor" />
+      <AdvisorRows selected="Tobi Adeyemi" />
     </Table>
   ),
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole('row', { name: /Idris Okafor/ })).toHaveAttribute(
+    await expect(canvas.getByRole('row', { name: /Tobi Adeyemi/ })).toHaveAttribute(
       'data-state',
       'selected',
     )
@@ -204,13 +204,13 @@ export const WideContent: Story = {
         <TableBody>
           <TableRow>
             <TableCell>Mediterranean spring sailings with bonus commission</TableCell>
-            <TableCell>Aurelia Cruises</TableCell>
+            <TableCell>Velmora Cruises</TableCell>
             <TableCell>1 April to 31 October</TableCell>
             <TableCell>New balcony and suite bookings only, not combinable with groups</TableCell>
           </TableRow>
           <TableRow>
             <TableCell>Third night on the house</TableCell>
-            <TableCell>Harbourline Hotels</TableCell>
+            <TableCell>Quillmere Hotels</TableCell>
             <TableCell>All year</TableCell>
             <TableCell>City stays of three nights or more</TableCell>
           </TableRow>

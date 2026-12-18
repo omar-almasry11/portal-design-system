@@ -14,15 +14,15 @@ const offers = [
     mediaLabel: 'Bedsonline',
   },
   {
-    title: 'Crystal’s Partner of the Month Ensemble Exclusives',
+    title: 'Opaline’s Partner of the Month Ensemble Exclusives',
     description:
-      'Celebrate Crystal as Ensemble’s Partner of the Month and give your clients more reasons to sail in luxury.',
-    mediaLabel: 'Crystal',
+      'Celebrate Opaline as Ensemble’s Partner of the Month and give your clients more reasons to sail in luxury.',
+    mediaLabel: 'Opaline',
   },
   {
-    title: 'Ensemble Horizons',
+    title: 'Autumn Partner Showcase',
     description: 'Don’t miss the boat. Staterooms are filling fast.',
-    mediaLabel: 'Ensemble Horizons',
+    mediaLabel: 'Autumn Partner Showcase',
   },
 ]
 

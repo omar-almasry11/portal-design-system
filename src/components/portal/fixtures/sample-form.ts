@@ -196,7 +196,7 @@ export function sampleFields(variant: SampleVariant) {
 }
 
 const shared = {
-  name: 'Harbourline Collection',
+  name: 'Quillmere Collection',
   about: '<p>Boutique stays and small-group journeys along the coast.</p>',
   logo: '',
   phone: '+1 416 555 0134',
@@ -204,7 +204,7 @@ const shared = {
   website: 'https://example.com',
   social_instagram: 'https://www.instagram.com/example',
   media_videos: [],
-  contacts: [{ first_name: 'Jordan', last_name: 'Avery', email: 'jordan@example.com' }],
+  contacts: [{ first_name: 'Sam', last_name: 'Calloway', email: 'sam@example.com' }],
 }
 
 export const hotelSample: Record<string, unknown> = {
@@ -217,7 +217,7 @@ export const hotelSample: Record<string, unknown> = {
 
 export const tourSample: Record<string, unknown> = {
   ...shared,
-  name: 'Harbourline Journeys',
+  name: 'Quillmere Journeys',
   tagline: 'Small groups, long coastlines',
   payment_methods: ['visa', 'mastercard'],
   highlights: '<ul><li><p>Twelve guests at most</p></li></ul>',

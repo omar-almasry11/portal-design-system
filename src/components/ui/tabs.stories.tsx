@@ -41,7 +41,7 @@ export const Default: Story = {
         <TabsTrigger value="terms">Terms</TabsTrigger>
       </TabsList>
       <TabsContent value="summary" className="text-copy-14">
-        Mediterranean spring sailings from Aurelia Cruises, with seven and ten night routes.
+        Mediterranean spring sailings from Velmora Cruises, with seven and ten night routes.
       </TabsContent>
       <TabsContent value="commission" className="text-copy-14">
         Bonus commission on balcony suites booked before the end of March.
@@ -81,7 +81,7 @@ export const WithDisabledTab: Story = {
         <TabsTrigger value="terms">Terms</TabsTrigger>
       </TabsList>
       <TabsContent value="summary" className="text-copy-14">
-        Third night on the house at Harbourline Hotels, for city stays of three nights or more.
+        Third night on the house at Quillmere Hotels, for city stays of three nights or more.
       </TabsContent>
       <TabsContent value="documents" className="text-copy-14">
         The partner has not shared any documents for this offer.

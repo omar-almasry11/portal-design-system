@@ -8,7 +8,7 @@ const day = (d: number) => new Date(now.getFullYear(), now.getMonth(), d).toISOS
 const events: CalendarEvent[] = [
   { id: '1', title: 'Cruise Ambassador Training', start: day(4), color: 'var(--action)' },
   { id: '2', title: 'ADX Webinar', start: day(9), color: 'var(--info)' },
-  { id: '3', title: 'Ensemble Skyline', start: day(12), end: day(15), color: 'var(--primary)' },
+  { id: '3', title: 'Spring Advisor Forum', start: day(12), end: day(15), color: 'var(--primary)' },
   { id: '4', title: 'Marketing Range drop', start: day(20), color: 'var(--inverse)' },
 ]
 

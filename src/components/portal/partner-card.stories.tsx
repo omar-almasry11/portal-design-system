@@ -31,11 +31,11 @@ const meta = {
     ),
   ],
   args: {
-    name: 'AmaWaterways',
+    name: 'Riverwyn Waterways',
     typeLabel: 'Cruise',
-    tagline: 'Journeys That Move You.',
+    tagline: 'Slow rivers, long views.',
     href: '#',
-    logo: <PlaceholderLogo name="AmaWaterways" />,
+    logo: <PlaceholderLogo name="Riverwyn Waterways" />,
   },
 } satisfies Meta<typeof PartnerCard>
 
@@ -57,7 +57,7 @@ export const AllPillBadges: Story = {
 
 /** No tagline and no link. */
 export const Minimal: Story = {
-  args: { tagline: undefined, href: undefined, name: 'Delta Air Lines', typeLabel: 'Air' },
+  args: { tagline: undefined, href: undefined, name: 'Cobaltwing Airlines', typeLabel: 'Air' },
 }
 
 /** A directory row: the spotlight card first, then partners with and without badges. */
@@ -67,8 +67,8 @@ export const DirectoryRow: Story = {
       <div className="grid w-[56rem] grid-cols-3 gap-4">
         <PartnerSpotlightCard
           href="#"
-          name="Scenic Group"
-          description="Turn your Scenic and Emerald bookings into an unforgettable reward."
+          name="Vistamere Group"
+          description="Turn your Vistamere and Jadeline bookings into an unforgettable reward."
           image={
             <Image
               src="/placeholders/partners/partner-of-the-month.jpg"
@@ -82,18 +82,18 @@ export const DirectoryRow: Story = {
         />
         <PartnerCard
           href="#"
-          name="AmaWaterways"
+          name="Riverwyn Waterways"
           typeLabel="Cruise"
-          tagline="Journeys That Move You."
+          tagline="Slow rivers, long views."
           badges={['strategic-partner']}
-          logo={<PlaceholderLogo name="AmaWaterways" />}
+          logo={<PlaceholderLogo name="Riverwyn Waterways" />}
         />
         <PartnerCard
           href="#"
-          name="Omni Fort Lauderdale Hotel"
+          name="Quillmere Bayfront Hotel"
           typeLabel="Hotel/Resort"
-          tagline="Designed for Coastal Indulgence."
-          logo={<PlaceholderLogo name="Omni Fort Lauderdale Hotel" />}
+          tagline="Coastal stays, done properly."
+          logo={<PlaceholderLogo name="Quillmere Bayfront Hotel" />}
         />
       </div>
     ),

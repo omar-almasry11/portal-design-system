@@ -19,7 +19,12 @@ import { Popover, PopoverContent, PopoverTrigger } from './popover'
 
 const onSelect = fn()
 
-const partners = ['Aurelia Cruises', 'Harbourline Hotels', 'Solstice Expeditions', 'Summit Rail']
+const partners = [
+  'Velmora Cruises',
+  'Quillmere Hotels',
+  'Glimmerfjord Expeditions',
+  'Highmoor Rail',
+]
 
 function PortalCommands() {
   return (
@@ -169,12 +174,12 @@ export const InAPopover: Story = {
   play: async ({ canvas, canvasElement, userEvent }) => {
     const page = within(canvasElement.ownerDocument.body)
 
-    await userEvent.click(canvas.getByRole('button', { name: 'Aurelia Cruises' }))
-    await userEvent.type(await page.findByRole('combobox'), 'harb')
-    await userEvent.click(await page.findByRole('option', { name: 'Harbourline Hotels' }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Velmora Cruises' }))
+    await userEvent.type(await page.findByRole('combobox'), 'quill')
+    await userEvent.click(await page.findByRole('option', { name: 'Quillmere Hotels' }))
 
     await waitFor(() => expect(page.queryByRole('listbox')).toBeNull())
-    await expect(canvas.getByRole('button', { name: 'Harbourline Hotels' })).toBeVisible()
+    await expect(canvas.getByRole('button', { name: 'Quillmere Hotels' })).toBeVisible()
   },
 }
 

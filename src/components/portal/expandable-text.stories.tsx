@@ -7,12 +7,12 @@ import { ExpandableText } from './expandable-text'
 
 const longBio = (
   <p className="text-copy-14">
-    Harbourline Travel has planned river cruises, rail journeys and family safaris for clients
-    across the Maritimes since 1998. Our eight advisors each specialise in a region, from the Douro
-    valley to the Okavango delta, and travel there every year to visit the hotels and ships we
-    recommend. We work with a small circle of preferred partners so that every client is known by
-    name before they arrive, and we stay on call for the whole trip. Ask us about small-ship
-    expeditions, multi-generation villas and slow itineraries by train.
+    Quillmere Travel has planned river cruises, rail journeys and family safaris for clients across
+    the Maritimes since 1998. Our eight advisors each specialise in a region, from the Douro valley
+    to the Okavango delta, and travel there every year to visit the hotels and ships we recommend.
+    We work with a small circle of preferred partners so that every client is known by name before
+    they arrive, and we stay on call for the whole trip. Ask us about small-ship expeditions,
+    multi-generation villas and slow itineraries by train.
   </p>
 )
 

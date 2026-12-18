@@ -37,9 +37,9 @@ Alternative text for \`media\` is the caller's to supply.`,
     ),
   ],
   args: {
-    title: 'Omni Fort Lauderdale Hotel',
-    mediaLabel: 'Omni',
-    description: 'Designed for Coastal Indulgence.',
+    title: 'Quillmere Bayfront Hotel',
+    mediaLabel: 'Quillmere',
+    description: 'Coastal stays, done properly.',
   },
 } satisfies Meta<typeof ContentCard>
 
@@ -71,10 +71,10 @@ export const Clickable: Story = {
 /** Logo card — media padded/contained on cream. */
 export const Logo: Story = {
   args: {
-    title: 'AmaWaterways',
-    mediaLabel: 'AmaWaterways',
+    title: 'Riverwyn Waterways',
+    mediaLabel: 'Riverwyn Waterways',
     mediaFit: 'contain',
-    description: 'Journeys That Move You.',
+    description: 'Slow rivers, long views.',
   },
 }
 
@@ -82,10 +82,10 @@ export const Logo: Story = {
 export const Featured: Story = {
   args: {
     featured: true,
-    title: 'Scenic Group — Partner of the Month',
-    mediaLabel: 'Scenic & Emerald',
+    title: 'Vistamere Group — Partner of the Month',
+    mediaLabel: 'Vistamere & Jadeline',
     badge: <Tag variant="promo">Partner of the Month</Tag>,
-    description: 'Turn your Scenic and Emerald bookings into an unforgettable reward.',
+    description: 'Turn your Vistamere and Jadeline bookings into an unforgettable reward.',
   },
   decorators: [
     (Story) => (
@@ -105,7 +105,7 @@ export const WithoutTitle: Story = {
     title: undefined,
     eyebrow: undefined,
     badge: undefined,
-    mediaLabel: 'Ensemble Horizons',
+    mediaLabel: 'Autumn Partner Showcase',
     description: 'Don’t miss the boat. Staterooms are filling fast.',
     footer: (
       <div>
@@ -125,13 +125,13 @@ export const WithoutTitle: Story = {
 /** A full-width promotion shows its whole description (the legacy Partner of the Month). */
 export const FullDescription: Story = {
   args: {
-    title: 'Crystal’s Partner of the Month Ensemble Exclusives',
+    title: 'Opaline’s Partner of the Month Ensemble Exclusives',
     eyebrow: undefined,
     badge: undefined,
-    mediaLabel: 'Crystal',
+    mediaLabel: 'Opaline',
     clampDescription: false,
     description:
-      'Celebrate Crystal as Ensemble’s Partner of the Month and give your clients more reasons to sail in luxury. Enjoy Ensemble Exclusive savings, plus onboard credit or a Hosted Cruise Experience on select voyages. Plus, for every Crystal booking you make in October, you’ll be entered for a chance to win a gift basket and gift card!',
+      'Celebrate Opaline as Ensemble’s Partner of the Month and give your clients more reasons to sail in luxury. Enjoy Ensemble Exclusive savings, plus onboard credit or a Hosted Cruise Experience on select voyages. Plus, for every Opaline booking you make in October, you’ll be entered for a chance to win a gift basket and gift card!',
     footer: (
       <div>
         <Button>Learn more</Button>

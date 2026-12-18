@@ -90,13 +90,13 @@ export const UnframeableUrlsDegradeToLinks: Story = {
     videos: [
       {
         id: 'channel',
-        title: 'Sofitel London St James on YouTube',
-        url: 'https://www.youtube.com/@sofitelstjameslondon5902',
+        title: 'Kingsmere London on YouTube',
+        url: 'https://www.youtube.com/@kingsmerelondon',
       },
       {
         id: 'library',
-        title: 'Royal Mansour media library',
-        url: 'https://royal-mansour.keepeek.com/b1yCZA5uX',
+        title: 'Opaline media library',
+        url: 'https://media.opaline.example/library',
       },
     ],
   },

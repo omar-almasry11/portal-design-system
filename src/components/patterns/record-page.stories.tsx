@@ -44,8 +44,8 @@ type Agency = {
 }
 
 const FULL_AGENCY: Agency = {
-  name: 'Juniper & Vale Travel',
-  initials: 'JV',
+  name: 'Fernhaven & Pike Travel',
+  initials: 'FP',
   level: 'Member agency',
   tagline: 'Tailor-made journeys for curious travellers, planned by advisors who have been there.',
   badges: ['Member since 2014', 'Luxury', 'Cruise'],
@@ -58,14 +58,14 @@ const FULL_AGENCY: Agency = {
     'We are a team of twelve advisors in Halifax who plan river cruises, safaris and slow journeys through Europe. Every itinerary starts with a conversation, and most of our clients come back year after year.',
   specialities: ['River cruising', 'Safari', 'Honeymoons', 'Multi-generational travel'],
   destinations: ['Italy', 'Kenya', 'Portugal', 'Canada'],
-  email: 'hello@junipervale.example.com',
+  email: 'hello@fernhavenpike.example.com',
   phone: '(555) 010-2260',
-  website: 'https://junipervale.example.com',
+  website: 'https://fernhavenpike.example.com',
   mainContact: {
-    name: 'Priya Castellan',
+    name: 'Anaya Verma',
     title: 'Agency owner',
     phone: '(555) 010-2261',
-    email: 'priya@junipervale.example.com',
+    email: 'anaya@fernhavenpike.example.com',
   },
   address: ['48 Lantern Quay, Suite 3', 'Halifax, Nova Scotia B3J 0A1', 'Canada'],
   hours: [
@@ -77,10 +77,10 @@ const FULL_AGENCY: Agency = {
 }
 
 const SPARSE_AGENCY: Agency = {
-  name: 'Tidewater Travel Co.',
-  initials: 'TT',
+  name: 'Kestrelby Travel Co.',
+  initials: 'KT',
   level: 'Member agency',
-  email: 'info@tidewatertravel.example.com',
+  email: 'info@kestrelbytravel.example.com',
 }
 
 /** An agency's record page: the hero, then the two columns straight under it. */
@@ -262,7 +262,7 @@ type Story = StoryObj<typeof meta>
 /** A complete record: four contact cards in the right column, the other cards packed beside them. */
 export const Default: Story = {
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole('heading', { name: 'Juniper & Vale Travel' })).toBeVisible()
+    await expect(canvas.getByRole('heading', { name: 'Fernhaven & Pike Travel' })).toBeVisible()
     for (const title of ['Contact Information', 'Main Contact', 'Address', 'Business Hours']) {
       await expect(canvas.getByRole('region', { name: title })).toBeVisible()
     }
@@ -278,7 +278,7 @@ export const SparseRecord: Story = {
   name: 'Sparse record',
   args: { agency: SPARSE_AGENCY, actions: undefined },
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole('heading', { name: 'Tidewater Travel Co.' })).toBeVisible()
+    await expect(canvas.getByRole('heading', { name: 'Kestrelby Travel Co.' })).toBeVisible()
     await expect(canvas.getByRole('region', { name: 'Contact Information' })).toBeVisible()
     await expect(canvas.queryByRole('region', { name: 'Profile Details' })).toBeNull()
   },

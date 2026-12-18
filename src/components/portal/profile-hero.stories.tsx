@@ -39,7 +39,7 @@ The identity card at the top of every profile page: a partner's (\`/partner-prof
   },
   tags: ['autodocs'],
   args: {
-    name: 'Northstar Air',
+    name: 'Starwick Air',
     tagline: 'Connecting advisors and travellers across North America.',
     category: 'Air',
     badges: ['Preferred Partner', 'North America'],
@@ -73,8 +73,8 @@ export const PartnerOfTheMonth: Story = {
  */
 export const Person: Story = {
   args: {
-    name: 'Jordan Rivera',
-    category: 'Harbourfront Travel',
+    name: 'Riley Ashford',
+    category: 'Gullhaven Travel',
     tagline: 'Senior Travel Advisor',
     badges: ['Member since March 2019'],
     imageShape: 'round',
@@ -88,7 +88,7 @@ export const Person: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    await expect(canvas.getByRole('heading', { level: 2 })).toHaveTextContent('Jordan Rivera')
+    await expect(canvas.getByRole('heading', { level: 2 })).toHaveTextContent('Riley Ashford')
     await expect(canvas.getByText('Verified profile')).toBeInTheDocument()
   },
 }

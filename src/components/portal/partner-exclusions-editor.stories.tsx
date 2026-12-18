@@ -28,7 +28,7 @@ const meta = {
   tags: ['autodocs'],
   args: {
     candidates: [
-      { id: '11111111-1111-4111-8111-111111111111', name: 'Crystal Cruises' },
+      { id: '11111111-1111-4111-8111-111111111111', name: 'Opaline Cruises' },
       { id: '22222222-2222-4222-8222-222222222222', name: 'Example Hotels' },
       { id: '33333333-3333-4333-8333-333333333333', name: 'Sample Tours' },
     ],
@@ -67,7 +67,7 @@ export const ExcludeAPartner: Story = {
     const canvas = within(canvasElement)
     await userEvent.click(canvas.getByRole('button', { name: /^Partners to exclude/ }))
     await userEvent.click(
-      await within(document.body).findByRole('option', { name: /Crystal Cruises/ }),
+      await within(document.body).findByRole('option', { name: /Opaline Cruises/ }),
     )
     await waitFor(() =>
       expect(args.onExclude).toHaveBeenCalledWith('11111111-1111-4111-8111-111111111111'),
@@ -87,7 +87,7 @@ export const Refused: Story = {
     const canvas = within(canvasElement)
     await userEvent.click(canvas.getByRole('button', { name: /^Partners to exclude/ }))
     await userEvent.click(
-      await within(document.body).findByRole('option', { name: /Crystal Cruises/ }),
+      await within(document.body).findByRole('option', { name: /Opaline Cruises/ }),
     )
     await expect(
       await canvas.findByText('Only an administrator of the agency changes its record.'),

@@ -14,17 +14,29 @@ type User = {
 }
 
 const users: User[] = [
-  { id: '1', name: 'Arleen Rios', company: 'Voyage Co', role: 'Advisor', status: 'Active' },
-  { id: '2', name: 'Bianca Prasad', company: 'Trippa Travel', role: 'Owner', status: 'Active' },
+  {
+    id: '1',
+    name: 'Maren Holloway',
+    company: 'Brindlecove Travel',
+    role: 'Advisor',
+    status: 'Active',
+  },
+  { id: '2', name: 'Tessa Varga', company: 'Oakhollow Journeys', role: 'Owner', status: 'Active' },
   {
     id: '3',
-    name: 'Carlos Mendez',
-    company: 'Summit Journeys',
+    name: 'Rafael Quintero',
+    company: 'Larkmoor Travel',
     role: 'Advisor',
     status: 'Invited',
   },
-  { id: '4', name: 'Dana Whitfield', company: 'Blue Horizon', role: 'Admin', status: 'Active' },
-  { id: '5', name: 'Evan Cole', company: 'Wander & Co', role: 'Advisor', status: 'Invited' },
+  { id: '4', name: 'Noor Haddad', company: 'Copperwick Travel', role: 'Admin', status: 'Active' },
+  {
+    id: '5',
+    name: 'Felix Brandt',
+    company: 'Thistlewick & Co',
+    role: 'Advisor',
+    status: 'Invited',
+  },
 ]
 
 const columns: DataTableColumn<User>[] = [
@@ -126,13 +138,13 @@ export const ClickableRows: StoryObj = {
     )
   },
   play: async ({ canvas, userEvent }) => {
-    const row = canvas.getByRole('row', { name: /Bianca Prasad/ })
+    const row = canvas.getByRole('row', { name: /Tessa Varga/ })
     row.focus()
     await expect(row).toHaveFocus()
     await userEvent.keyboard('{Enter}')
-    await expect(canvas.getByRole('status')).toHaveTextContent('Opened Bianca Prasad')
-    await userEvent.click(canvas.getByRole('row', { name: /Evan Cole/ }))
-    await expect(canvas.getByRole('status')).toHaveTextContent('Opened Evan Cole')
+    await expect(canvas.getByRole('status')).toHaveTextContent('Opened Tessa Varga')
+    await userEvent.click(canvas.getByRole('row', { name: /Felix Brandt/ }))
+    await expect(canvas.getByRole('status')).toHaveTextContent('Opened Felix Brandt')
   },
 }
 export const Loading: Story = { args: { status: 'loading' } }
@@ -172,10 +184,10 @@ export const Grouped: StoryObj = {
     const canvas = within(canvasElement)
     const toggle = canvas.getByRole('button', { name: /Advisors/ })
     expect(toggle).toHaveAttribute('aria-expanded', 'true')
-    expect(canvas.getByText('Arleen Rios')).toBeVisible()
+    expect(canvas.getByText('Maren Holloway')).toBeVisible()
     await userEvent.click(toggle)
     expect(toggle).toHaveAttribute('aria-expanded', 'false')
-    expect(canvas.queryByText('Arleen Rios')).not.toBeVisible()
-    expect(canvas.getByText('Dana Whitfield')).toBeVisible()
+    expect(canvas.queryByText('Maren Holloway')).not.toBeVisible()
+    expect(canvas.getByText('Noor Haddad')).toBeVisible()
   },
 }

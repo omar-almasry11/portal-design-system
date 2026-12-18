@@ -90,7 +90,7 @@ const HIERARCHY: Array<LegendItem & { className: string; sample: string }> = [
     token: 'text-heading-24',
     note: 'A card, dialog or subsection heading.',
     className: 'text-heading-24 text-foreground',
-    sample: 'Harbourline Cruises',
+    sample: 'Quillmere Cruises',
   },
   {
     token: 'text-copy-16',
@@ -108,7 +108,7 @@ const HIERARCHY: Array<LegendItem & { className: string; sample: string }> = [
     token: 'text-copy-14',
     note: 'Supporting text and dense content.',
     className: 'text-copy-14 text-foreground-secondary',
-    sample: 'Jordan Avery, Partner Relations',
+    sample: 'Sam Calloway, Partner Relations',
   },
   {
     token: 'text-button-14',

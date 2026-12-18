@@ -8,10 +8,10 @@ import type { FilterDef, SearchFilterState } from './search-filter-bar'
 type Partner = { id: string; name: string; tagline: string }
 
 const partners: Partner[] = [
-  { id: 'omni', name: 'Omni Fort Lauderdale Hotel', tagline: 'Designed for Coastal Indulgence.' },
-  { id: 'ama', name: 'AmaWaterways', tagline: 'Journeys That Move You.' },
-  { id: 'crystal', name: 'Crystal Cruises', tagline: 'Exceptional at Sea.' },
-  { id: 'amtrak', name: 'Amtrak', tagline: 'See more. Do more.' },
+  { id: 'quillmere', name: 'Quillmere Bayfront Hotel', tagline: 'Coastal stays, done properly.' },
+  { id: 'riverwyn', name: 'Riverwyn Waterways', tagline: 'Slow rivers, long views.' },
+  { id: 'opaline', name: 'Opaline Cruises', tagline: 'Quiet luxury at sea.' },
+  { id: 'ironvale', name: 'Ironvale Rail', tagline: 'Ride the long way.' },
 ]
 
 const filterDefs: FilterDef[] = [

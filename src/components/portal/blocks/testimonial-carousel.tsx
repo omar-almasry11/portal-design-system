@@ -160,19 +160,19 @@ export const dummyTestimonials: Testimonial[] = [
   {
     quote:
       'I used to avoid booking flights because I had little time to learn. After a short training session I booked my first clients on my own. The tool is easy to pick up, and with some practice anyone can do it.',
-    author: 'Elena Marsh',
-    organization: 'Lantern Bay Travel',
+    author: 'Clara Wendt',
+    organization: 'Marrowdale Travel',
   },
   {
     quote:
       'The support from the team has been outstanding. Our bookings are up and my advisors feel confident using the platform every single day. It has genuinely changed how we run the agency.',
-    author: 'Marcus Chen',
-    organization: 'Horizon Travel Collective',
+    author: 'Julian Park',
+    organization: 'Wrenfield Travel Collective',
   },
   {
     quote:
       'What used to take hours now takes minutes. The tools are intuitive, the training is excellent, and the community of advisors makes every question easy to answer.',
-    author: 'Priya Nair',
-    organization: 'Wanderlust Journeys',
+    author: 'Leena Kapoor',
+    organization: 'Sablecrest Journeys',
   },
 ]

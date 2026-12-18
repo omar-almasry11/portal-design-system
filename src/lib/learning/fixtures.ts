@@ -28,11 +28,11 @@ const session = (
 export const exampleSessions: LearningSession[] = [
   session(
     'new-ship-preview',
-    '2026-10-21 - US Only - Meet the Coral Horizon: A New Ship for a New Season - 200 Points',
+    '2026-10-21 - US Only - Meet the Willowmere Lark: A New Ship for a New Season - 200 Points',
     '2026-10-21T15:00:00-04:00',
     '2026-10-21T15:30:00-04:00',
     200,
-    'Bluewater Cruises',
+    'Willowmere Cruises',
     ['cruise-at-sunset.jpg', 'Cruise ship docked at a pier under a sunset sky'],
   ),
   session(
@@ -46,11 +46,11 @@ export const exampleSessions: LearningSession[] = [
   ),
   session(
     'safari-specialists',
-    '2026-10-28 - Beyond the Basics: Insider Knowledge from the Experts at Savanna Trails - 200 Points',
+    '2026-10-28 - Beyond the Basics: Insider Knowledge from the Experts at Ochreland Trails - 200 Points',
     '2026-10-28T15:00:00-04:00',
     '2026-10-28T15:30:00-04:00',
     200,
-    'Savanna Trails',
+    'Ochreland Trails',
     ['safari.jpg', 'Safari vehicle on a dirt track through open grassland'],
   ),
   session(
@@ -59,7 +59,7 @@ export const exampleSessions: LearningSession[] = [
     '2026-10-29T15:00:00-04:00',
     '2026-10-29T15:30:00-04:00',
     200,
-    'Harbourview Hotels',
+    'Pebblemoor Hotels',
     ['resort-pool.jpg', 'Palm-lined pool at a tropical resort'],
   ),
   session(
@@ -68,7 +68,7 @@ export const exampleSessions: LearningSession[] = [
     '2026-11-03T15:00:00-05:00',
     '2026-11-03T15:30:00-05:00',
     500,
-    'Northstar Voyages',
+    'Starwick Voyages',
     ['open-sea.jpg', 'Boat cutting a wake across the open sea'],
   ),
   session(
@@ -82,11 +82,11 @@ export const exampleSessions: LearningSession[] = [
   ),
   session(
     'tour-planning',
-    '2026-11-10 - Earn More with Meridian Tours: Easy Sales and the Latest Travel Trends - 500 Points',
+    '2026-11-10 - Earn More with Meridale Tours: Easy Sales and the Latest Travel Trends - 500 Points',
     '2026-11-10T15:00:00-05:00',
     '2026-11-10T15:30:00-05:00',
     500,
-    'Meridian Tours',
+    'Meridale Tours',
     ['resort-pool.jpg', 'Palm-lined pool at a tropical resort'],
   ),
   session(

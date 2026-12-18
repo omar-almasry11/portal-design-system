@@ -79,9 +79,9 @@ export const RecordSwitcher: Story = {
     param: 'partner',
     ariaLabel: 'Partner profile',
     options: [
-      { value: 'p-117', label: 'Azure Coast River Cruises' },
+      { value: 'p-117', label: 'Azurine Coast River Cruises' },
       { value: 'p-204', label: 'Northwind Expedition Voyages' },
-      { value: 'p-318', label: 'Saffron Trails Rail Journeys' },
+      { value: 'p-318', label: 'Saffronwick Rail Journeys' },
     ],
   },
   play: async ({ canvas, userEvent }) => {
@@ -89,7 +89,9 @@ export const RecordSwitcher: Story = {
     await expect(trigger).toHaveTextContent('Northwind Expedition Voyages')
 
     await userEvent.click(trigger)
-    await userEvent.click(await screen.findByRole('option', { name: 'Azure Coast River Cruises' }))
+    await userEvent.click(
+      await screen.findByRole('option', { name: 'Azurine Coast River Cruises' }),
+    )
     // The sub-route is kept: only the query string changes.
     await expect(getRouter().push).toHaveBeenCalledWith('/partner-profile/offers?partner=p-117')
   },
@@ -103,9 +105,9 @@ export const LongLabels: Story = {
     options: [
       {
         value: 'p-501',
-        label: 'Meridian Collection of Boutique Hotels, Resorts and Private Island Retreats',
+        label: 'Meridale Collection of Boutique Hotels, Resorts and Private Island Retreats',
       },
-      { value: 'p-502', label: 'Larkspur Lodges' },
+      { value: 'p-502', label: 'Larkwhistle Lodges' },
     ],
   },
 }

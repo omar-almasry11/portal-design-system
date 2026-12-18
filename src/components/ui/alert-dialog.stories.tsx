@@ -71,7 +71,7 @@ export const Default: Story = {
         <AlertDialogHeader>
           <AlertDialogTitle>Remove this advisor?</AlertDialogTitle>
           <AlertDialogDescription>
-            Camille Fontaine will lose access to the Member Portal for Northwind Travel.
+            Odette Laurier will lose access to the Member Portal for Northwind Travel.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
@@ -145,7 +145,7 @@ export const WithMedia: Story = {
           </AlertDialogMedia>
           <AlertDialogTitle>Withdraw this offer?</AlertDialogTitle>
           <AlertDialogDescription>
-            Advisors will no longer see the Aurelia Cruises spring offer. Bookings already made are
+            Advisors will no longer see the Velmora Cruises spring offer. Bookings already made are
             not affected.
           </AlertDialogDescription>
         </AlertDialogHeader>

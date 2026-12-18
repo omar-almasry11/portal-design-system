@@ -22,15 +22,15 @@ const meta = {
 **Accessibility** The title is the page's \`h1\` inside a \`header\`. Breadcrumbs are a \`nav\` whose last item is marked \`aria-current="page"\`. Tabs are a \`nav\` of links named by \`tabsAriaLabel\`, the active one marked \`aria-current="page"\`; they are not an ARIA tablist.`,
       },
     },
-    nextjs: { appDirectory: true, navigation: { pathname: '/partner/ama' } },
+    nextjs: { appDirectory: true, navigation: { pathname: '/partner/riverwyn' } },
   },
   tags: ['autodocs'],
   args: {
-    title: 'AmaWaterways',
+    title: 'Riverwyn Waterways',
     eyebrow: 'Cruise',
     media: (
       <Avatar className="size-14 rounded-lg">
-        <AvatarFallback className="rounded-lg">AW</AvatarFallback>
+        <AvatarFallback className="rounded-lg">RW</AvatarFallback>
       </Avatar>
     ),
     meta: 'Preferred Partner · River Cruise · 25+ ships',
@@ -42,19 +42,19 @@ const meta = {
         <Button size="sm">Book now</Button>
       </>
     ),
-    breadcrumbs: [{ label: 'Partners', href: '/partners' }, { label: 'AmaWaterways' }],
+    breadcrumbs: [{ label: 'Partners', href: '/partners' }, { label: 'Riverwyn Waterways' }],
     tabs: [
-      { label: 'Details', href: '/partner/ama' },
-      { label: 'Offers', href: '/partner/ama/offers' },
-      { label: 'Training', href: '/partner/ama/training' },
-      { label: 'Documents', href: '/partner/ama/documents' },
+      { label: 'Details', href: '/partner/riverwyn' },
+      { label: 'Offers', href: '/partner/riverwyn/offers' },
+      { label: 'Training', href: '/partner/riverwyn/training' },
+      { label: 'Documents', href: '/partner/riverwyn/documents' },
     ],
     children: (
       <Card>
         <CardContent>
           <p className="text-muted-foreground text-copy-14">
-            Journeys That Move You. Award-winning river cruises across Europe, Asia, Egypt, and
-            Colombia — the active tab’s content renders here.
+            Slow rivers, long views. River cruises across Europe, Asia and Africa — the active tab’s
+            content renders here.
           </p>
           <div className="mt-3 flex gap-2">
             <Tag variant="secondary">River</Tag>
@@ -73,6 +73,6 @@ export const Default: Story = {}
 
 export const OnOffersTab: Story = {
   parameters: {
-    nextjs: { appDirectory: true, navigation: { pathname: '/partner/ama/offers' } },
+    nextjs: { appDirectory: true, navigation: { pathname: '/partner/riverwyn/offers' } },
   },
 }

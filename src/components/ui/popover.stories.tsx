@@ -217,7 +217,7 @@ export const LongContent: Story = {
       </PopoverTrigger>
       <PopoverContent aria-label="Offer terms">
         <PopoverHeader>
-          <PopoverTitle>Aurelia Cruises spring offer: terms for advisors</PopoverTitle>
+          <PopoverTitle>Velmora Cruises spring offer: terms for advisors</PopoverTitle>
           <PopoverDescription>
             Bonus commission applies to new balcony and suite bookings made between 1 and 31 March
             for sailings that depart before the end of October. It cannot be combined with group

@@ -30,7 +30,7 @@ A stand-in logo for preview data: a monogram of up to two initials in a ring, wi
       </div>
     ),
   ],
-  args: { name: 'Omni Fort Lauderdale Hotel' },
+  args: { name: 'Quillmere Bayfront Hotel' },
 } satisfies Meta<typeof PlaceholderLogo>
 
 export default meta
@@ -43,11 +43,13 @@ export const Tones: Story = {
   decorators: [
     () => (
       <div className="grid grid-cols-2 gap-4">
-        {['AmaWaterways', 'Crystal Cruises', 'St. Pancras London', 'Amtrak'].map((name) => (
-          <div key={name} className="bg-brand-surface flex aspect-video w-60 p-6">
-            <PlaceholderLogo name={name} />
-          </div>
-        ))}
+        {['Riverwyn Waterways', 'Opaline Cruises', 'Kingsmere London', 'Ironvale Rail'].map(
+          (name) => (
+            <div key={name} className="bg-brand-surface flex aspect-video w-60 p-6">
+              <PlaceholderLogo name={name} />
+            </div>
+          ),
+        )}
       </div>
     ),
   ],
@@ -60,10 +62,10 @@ export const InContentCard: Story = {
       <div className="w-80">
         <ContentCard
           href="#"
-          title="AmaWaterways"
-          description="Journeys That Move You."
+          title="Riverwyn Waterways"
+          description="Slow rivers, long views."
           mediaFit="contain"
-          media={<PlaceholderLogo name="AmaWaterways" />}
+          media={<PlaceholderLogo name="Riverwyn Waterways" />}
         />
       </div>
     ),

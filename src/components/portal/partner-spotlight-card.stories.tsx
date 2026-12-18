@@ -31,8 +31,8 @@ const meta = {
   ],
   args: {
     href: '#',
-    name: 'Scenic Group',
-    description: 'Turn your Scenic and Emerald bookings into an unforgettable reward.',
+    name: 'Vistamere Group',
+    description: 'Turn your Vistamere and Jadeline bookings into an unforgettable reward.',
     image: (
       <Image
         src="/placeholders/partners/partner-of-the-month.jpg"
